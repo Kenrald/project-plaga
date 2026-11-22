@@ -45,7 +45,7 @@ func _input(event: InputEvent) -> void:
 
 	if Input.is_action_just_pressed("middle_mouse"):
 		rotating = true
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif Input.is_action_just_released("middle_mouse"):
 		rotating = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

@@ -53,10 +53,6 @@ func quest_end():
 				var label = Label.new()
 				label.text = str(seats_info[seat]["name"] + " - Assault")
 				$MissionResultsWindow/PersonnelStatusBG/AssaultStatus.add_child(label)
-
-			#if seats_info[&"assault_seat_4"]["name"] == null:
-				#pass
-			#else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_4.text = str(seats_info[&"assault_seat_4"]["name"]) + " - Assault"
 		if seat == "medic_seat":
 			if seats_info[&"medic_seat"]["name"] == null:
 				pass
