@@ -35,123 +35,113 @@ offset_top = 103.0
 offset_right = 384.0
 offset_bottom = 423.0
 
-[node name="PersonnelStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=573971683]
+[node name="VIPStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1550781969]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 17.0
 offset_right = 194.0
-offset_bottom = 310.0
+offset_bottom = 42.0
 
-[node name="VIP" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=1310033397]
+[node name="VIP" type="Label" parent="PersonnelStatusBG/VIPStatus" unique_id=1310033397]
 custom_minimum_size = Vector2(177, 23)
 layout_mode = 2
 text = "VIP - Alive"
 
-[node name="MarginContainer" type="MarginContainer" parent="PersonnelStatusBG/PersonnelStatus" unique_id=533742026]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-
-[node name="Assault_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=1393777365]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="Assault_2" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=420297803]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="Assault_3" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=258315892]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="Assault_4" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=824306478]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="MarginContainer2" type="MarginContainer" parent="PersonnelStatusBG/PersonnelStatus" unique_id=145752803]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-
-[node name="Medic_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=653146664]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="AssistantMedic_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=125539933]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="MarginContainer3" type="MarginContainer" parent="PersonnelStatusBG/PersonnelStatus" unique_id=789192270]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-
-[node name="Pilot_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=70953473]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "VIP - Alive"
-
-[node name="ExperienceTable" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1693458986]
+[node name="AssaultStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1766088693]
 layout_mode = 0
-offset_left = 185.0
-offset_top = 17.0
-offset_right = 362.0
+offset_left = 17.0
+offset_top = 71.0
+offset_right = 194.0
+offset_bottom = 179.0
+
+[node name="MedicStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1564336069]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 206.0
+offset_right = 194.0
+offset_bottom = 256.0
+
+[node name="Medic_1" type="Label" parent="PersonnelStatusBG/MedicStatus" unique_id=653146664]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="AssistantMedic_1" type="Label" parent="PersonnelStatusBG/MedicStatus" unique_id=125539933]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="PilotStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1500644222]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 287.0
+offset_right = 194.0
 offset_bottom = 310.0
 
-[node name="VIP_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1098285168]
+[node name="Pilot_1" type="Label" parent="PersonnelStatusBG/PilotStatus" unique_id=70953473]
 custom_minimum_size = Vector2(177, 23)
 layout_mode = 2
-text = "+400"
+text = "VIP - Alive"
 
-[node name="MarginContainer" type="MarginContainer" parent="PersonnelStatusBG/ExperienceTable" unique_id=1499838179]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
+[node name="VIPExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1812323044]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 17.0
+offset_right = 306.0
+offset_bottom = 57.0
 
-[node name="Assault1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=410489572]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label" type="Label" parent="PersonnelStatusBG/VIPExperience" unique_id=410981694]
 layout_mode = 2
-text = "+400"
+text = "+100"
 
-[node name="Assault1_experience2" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=557098549]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "+400"
+[node name="AssaultExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1146968846]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 71.0
+offset_right = 306.0
+offset_bottom = 179.0
 
-[node name="Assault1_experience3" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1908558970]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=294627194]
 layout_mode = 2
-text = "+400"
+text = "+100"
 
-[node name="Assault1_experience4" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1447068050]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label2" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=1301801348]
 layout_mode = 2
-text = "+400"
+text = "+100"
 
-[node name="MarginContainer2" type="MarginContainer" parent="PersonnelStatusBG/ExperienceTable" unique_id=1935492332]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label3" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=361519738]
 layout_mode = 2
+text = "+100"
 
-[node name="Medic1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=646242091]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label4" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=615153264]
 layout_mode = 2
-text = "+400"
+text = "+100"
 
-[node name="AssistantMedic1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=941183251]
-custom_minimum_size = Vector2(177, 23)
-layout_mode = 2
-text = "+400"
+[node name="MedicExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=990422931]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 206.0
+offset_right = 306.0
+offset_bottom = 256.0
 
-[node name="MarginContainer3" type="MarginContainer" parent="PersonnelStatusBG/ExperienceTable" unique_id=386152300]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=490125539]
 layout_mode = 2
+text = "+100"
 
-[node name="Pilot_1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1577398453]
-custom_minimum_size = Vector2(177, 23)
+[node name="Label2" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=1031095321]
 layout_mode = 2
-text = "+400"
+text = "+100"
+
+[node name="PilotExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=639181018]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 287.0
+offset_right = 306.0
+offset_bottom = 310.0
+
+[node name="Label" type="Label" parent="PersonnelStatusBG/PilotExperience" unique_id=1944896455]
+layout_mode = 2
+text = "+100"
 
 [node name="MoneyResults" type="Panel" parent="." unique_id=1956442564]
 layout_mode = 0

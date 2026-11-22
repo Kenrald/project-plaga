@@ -6,3 +6,4 @@ extends Resource
 @export var score_change: int = 0
 @export var earnings: Dictionary[String, int] = {}
 @export var expenses: Dictionary[String, int] = {}
+@export var experience: Dictionary[String, int] = {}

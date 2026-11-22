@@ -12,6 +12,7 @@ var total_expenses: int = 0
 
 var mission_earnings: Dictionary[String, int] = {}
 var mission_expenses: Dictionary[String, int] = {}
+var mission_experience: Dictionary[String, int] = {"pilot_xp": 0, "assault_xp": 0, "medic_xp": 0}
 
 var seats_info: Dictionary
 
@@ -46,28 +47,24 @@ func quest_end():
 		if seat == "pilot_seat":
 			if seats_info[&"pilot_seat"]["name"] == null:
 				continue
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Pilot_1.text = str(seats_info[&"pilot_seat"]["name"]) + " - Pilot"
+			else: $MissionResultsWindow/PersonnelStatusBG/PilotStatus/Pilot_1.text = str(seats_info[&"pilot_seat"]["name"]) + " - Pilot"
 		if seat == "assault_seat_1" or "assault_seat_2" or "assault_seat_3" or "assault_seat_4":
-			if seats_info[&"assault_seat_1"]["name"] == null:
-				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_1.text = str(seats_info[&"assault_seat_1"]["name"]) + " - Assault"
-			if seats_info[&"assault_seat_2"]["name"] == null:
-				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_2.text = str(seats_info[&"assault_seat_2"]["name"]) + " - Assault"
-			if seats_info[&"assault_seat_3"]["name"] == null:
-				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_3.text = str(seats_info[&"assault_seat_3"]["name"]) + " - Assault"
-			if seats_info[&"assault_seat_4"]["name"] == null:
-				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_4.text = str(seats_info[&"assault_seat_4"]["name"]) + " - Assault"
+			if seats_info[seat]["role"] == "Assault":
+				var label = Label.new()
+				label.text = str(seats_info[seat]["name"] + " - Assault")
+				$MissionResultsWindow/PersonnelStatusBG/AssaultStatus.add_child(label)
+
+			#if seats_info[&"assault_seat_4"]["name"] == null:
+				#pass
+			#else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_4.text = str(seats_info[&"assault_seat_4"]["name"]) + " - Assault"
 		if seat == "medic_seat":
 			if seats_info[&"medic_seat"]["name"] == null:
 				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Medic_1.text = str(seats_info[&"medic_seat"]["name"]) + " - Medic"
+			else: $MissionResultsWindow/PersonnelStatusBG/MedicStatus/Medic_1.text = str(seats_info[&"medic_seat"]["name"]) + " - Medic"
 		if seat == "assistant_medic":
 			if seats_info[&"assistant_seat"]["name"] == null:
 				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
+			else: $MissionResultsWindow/PersonnelStatusBG/MedicStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
 	
 	var target_size = Vector2.ZERO
 	var target_larger_size = Vector2(1.1, 1.1)
@@ -85,7 +82,9 @@ func quest_end():
 	add_money_labels($MissionResultsWindow/MoneyResults/EarningsTable, mission_earnings, "+")
 	add_money_labels($MissionResultsWindow/MoneyResults/ExpensesTable, mission_expenses, "-")
 	$MissionResultsWindow/MoneyResults/Total.text = str("Total: $" + str(total_earnings - total_expenses))
-
+	
+	
+	
 func get_net_earnings() -> int:
 	total_earnings = 0
 	total_expenses = 0
@@ -115,6 +114,11 @@ func apply_choices_finances(choice):
 	for source: String in choice.expenses.keys():
 		var amount: int = choice.expenses[source]
 		mission_expenses[source] = mission_expenses.get(source, 0) + amount
+
+func apply_choices_experience(choice):
+	for source: String in choice.experience.keys():
+		var amount: int = choice.experience[source]
+		mission_experience[source] = mission_experience.get(source, 0) + amount
 
 
 func _process(delta: float) -> void:
@@ -193,6 +197,7 @@ func _on_choice_pressed(button_index: int):
 	
 	mission_score += choice.score_change
 	apply_choices_finances(choice)
+	apply_choices_experience(choice)
 	
 	#print("Накопленные доходы: ", mission_earnings)
 	#print("Накопленные расходы: ", mission_expenses)
