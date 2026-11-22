@@ -85,6 +85,27 @@ offset_top = -510.0
 offset_right = -2.0
 offset_bottom = -648.0
 
+[node name="Assault_1" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="2" unique_id=1393777365]
+text = ""
+
+[node name="Assault_2" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="3" unique_id=420297803]
+text = ""
+
+[node name="Assault_3" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="4" unique_id=258315892]
+text = ""
+
+[node name="Assault_4" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="5" unique_id=824306478]
+text = ""
+
+[node name="Medic_1" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="7" unique_id=653146664]
+text = ""
+
+[node name="AssistantMedic_1" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="8" unique_id=125539933]
+text = ""
+
+[node name="Pilot_1" parent="MissionResultsWindow/PersonnelStatusBG/PersonnelStatus" parent_id_path=PackedInt32Array(2025563210, 573971683) index="10" unique_id=70953473]
+text = ""
+
 [connection signal="pressed" from="MissionResultsWindow/CloseButton" to="." method="_on_close_button_pressed"]
 
 [editable path="MissionResultsWindow"]

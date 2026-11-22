@@ -26,6 +26,16 @@ var call_sprite : Texture2D = null
 	$HBoxContainer/card_slot7
 ]
 
+var seat_keys: Array = [
+	"pilot_seat",
+	"assault_seat_1",
+	"assault_seat_2",
+	"assault_seat_3",
+	"assault_seat_4",
+	"medic_seat",
+	"assistant_seat"
+]
+
 var pilot_seat: Dictionary = {
 	"name": null,
 	"role": null,
@@ -130,14 +140,17 @@ func _on_close_button_pressed() -> void:
 	queue_free()
 
 func _on_send_squad_button_pressed() -> void:
-	get_tree().paused = false
-	
-	var current_slot_index = 0
-	for card_slot in card_slots:
-		seats.keys()[current_slot_index] = card_slot.operative_info
-		current_slot_index += 1
+	for i in range(card_slots.size()):
+		var card_slot = card_slots[i]
+		var seat_key = seat_keys[i]
 		
-	
+		if card_slot == null:
+			push_error("Не найден слот с индексом " + str(i))
+			continue
+			
+		seats[seat_key] = card_slot.operative_info
+		
+	get_tree().paused = false
 	#gathers all operatives stats
 	var team_data = {
 		"assault_attack": assault_squad_attack_stat,
@@ -151,6 +164,7 @@ func _on_send_squad_button_pressed() -> void:
 	
 
 	send_squad_requested.emit(team_data, seats)
+	print("Отправлена информация 123: " + str(seats))
 	queue_free()
 
 

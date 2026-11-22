@@ -54,6 +54,7 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	
 	$Timer.stop()
 	dispatched_team = team_data
+	print("Получена информация оперативников: " + str(seats_data))
 	dispatched_team_info = seats_data
 	is_dispatched = true
 	$VisualAnchor/Area3D.input_ray_pickable = false
@@ -71,7 +72,7 @@ func dispatch_team(team_data: Dictionary, seats_data):
 func on_av_arrived():
 	var quest_window_instance = quest_window.instantiate()
 	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-	#print(str("Информация при отправлении: " + str(dispatched_team_info)))
+	print(str("Информация при отправлении: " + str(dispatched_team_info)))
 	quest_window_instance.seats_info = dispatched_team_info
 	add_child(quest_window_instance)
 	get_tree().paused = true

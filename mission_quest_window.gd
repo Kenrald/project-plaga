@@ -44,9 +44,30 @@ func quest_end():
 	
 	for seat in seats_info:
 		if seat == "pilot_seat":
-			print("got pilot seat: " + seat)
-			#$MissionResultsWindow/PersonnelStatusBG/ExperienceTable/Pilot_1_experience.text = seats_info[seat[name]]
-			
+			if seats_info[&"pilot_seat"]["name"] == null:
+				continue
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Pilot_1.text = str(seats_info[&"pilot_seat"]["name"]) + " - Pilot"
+		if seat == "assault_seat_1" or "assault_seat_2" or "assault_seat_3" or "assault_seat_4":
+			if seats_info[&"assault_seat_1"]["name"] == null:
+				pass
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_1.text = str(seats_info[&"assault_seat_1"]["name"]) + " - Assault"
+			if seats_info[&"assault_seat_2"]["name"] == null:
+				pass
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_2.text = str(seats_info[&"assault_seat_2"]["name"]) + " - Assault"
+			if seats_info[&"assault_seat_3"]["name"] == null:
+				pass
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_3.text = str(seats_info[&"assault_seat_3"]["name"]) + " - Assault"
+			if seats_info[&"assault_seat_4"]["name"] == null:
+				pass
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Assault_4.text = str(seats_info[&"assault_seat_4"]["name"]) + " - Assault"
+		if seat == "medic_seat":
+			if seats_info[&"medic_seat"]["name"] == null:
+				pass
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/Medic_1.text = str(seats_info[&"medic_seat"]["name"]) + " - Medic"
+		if seat == "assistant_medic":
+			if seats_info[&"assistant_seat"]["name"] == null:
+				pass
+			else: $MissionResultsWindow/PersonnelStatusBG/PersonnelStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
 	
 	var target_size = Vector2.ZERO
 	var target_larger_size = Vector2(1.1, 1.1)
@@ -81,6 +102,7 @@ func get_net_earnings() -> int:
 		#$MissionResultsWindow/MoneyResults/ExpensesTable.add_child(new_earnings_label)
 	
 func _on_close_button_pressed() -> void:
+	get_tree().paused = false
 	queue_free()
 
 func apply_choices_finances(choice):
