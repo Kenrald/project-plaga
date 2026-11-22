@@ -79,9 +79,6 @@ transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.8
 [node name="Marker3D8" type="Marker3D" parent="mission_marker_collection" unique_id=451746878]
 transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -4.254082, 0.6898649, -0.010647178)
 
-[node name="Marker3D9" type="Marker3D" parent="mission_marker_collection" unique_id=940344296]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -4.254082, -0.6000571, 1.6771764)
-
 [node name="UI Scene" type="Control" parent="." unique_id=624002709]
 z_index = -1
 layout_mode = 3
@@ -101,6 +98,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="MoneyCounter" type="Label" parent="UI Scene/CanvasLayer/MainUI" unique_id=649367260]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 16.0
+offset_right = 1122.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 20
+text = "$5000"
+horizontal_alignment = 2
 
 [node name="Hand" parent="UI Scene/CanvasLayer/MainUI" unique_id=208213892 instance=ExtResource("4_aqk2v")]
 process_mode = 3

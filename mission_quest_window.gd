@@ -106,7 +106,12 @@ func quest_end():
 	add_money_labels($MissionResultsWindow/MoneyResults/ExpensesTable, mission_expenses, "-")
 	$MissionResultsWindow/MoneyResults/Total.text = str("Total: $" + str(total_earnings - total_expenses))
 	
-	
+	var scene_tree = get_tree().current_scene
+	if scene_tree.name == "world":
+		scene_tree.money += total_earnings - total_expenses
+		scene_tree.update_money()
+	else:
+		push_error("world scene not found when updating money counter")
 	
 func get_net_earnings() -> int:
 	total_earnings = 0
@@ -115,7 +120,7 @@ func get_net_earnings() -> int:
 	for source: String in mission_earnings.keys():
 		total_earnings += mission_earnings[source]
 	for source: String in mission_expenses.keys():
-		total_earnings += mission_expenses[source]
+		total_expenses += mission_expenses[source]
 	return total_earnings - total_expenses
 
 
