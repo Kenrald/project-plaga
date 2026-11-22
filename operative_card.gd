@@ -141,10 +141,11 @@ func _process(delta: float) -> void:
 
 func card_block():
 	if is_in_group("operatives_selected_for_mission"):
+		is_blocked = true
 		$MouseCollisionShape/PanelFront.visible = true
-		print("operative state blocked")
 	else:
-		print("operative state not found")
+		is_blocked = false
+		$MouseCollisionShape/PanelFront.visible = false
 
 func change_bg_color():
 	panel_style.set_corner_radius_all(3)

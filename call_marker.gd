@@ -71,12 +71,23 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	
 func on_av_arrived():
 	var quest_window_instance = quest_window.instantiate()
+	quest_window_instance.quest_finished.connect(on_finished_quest)
 	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-	print(str("Информация при отправлении: " + str(dispatched_team_info)))
 	quest_window_instance.seats_info = dispatched_team_info
 	add_child(quest_window_instance)
 	get_tree().paused = true
 
+func on_finished_quest():
+	for seat_key in dispatched_team_info.keys():
+		var seat_info: Dictionary = dispatched_team_info[seat_key]
+		var card = seat_info.get("node")
+		if not is_instance_valid(card):
+			continue
+
+		card.remove_from_group("operatives_selected_for_mission")
+		card.card_block()
+		print("Оперативник разблокирован: ", seat_key)
+	queue_free()
 
 func _on_lifetime_out():
 	expired.emit(assigned_marker, self)

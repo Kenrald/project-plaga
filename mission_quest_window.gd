@@ -103,6 +103,7 @@ func get_net_earnings() -> int:
 	
 func _on_close_button_pressed() -> void:
 	get_tree().paused = false
+	quest_finished.emit()
 	queue_free()
 
 func apply_choices_finances(choice):
