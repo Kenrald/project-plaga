@@ -101,22 +101,6 @@ offset_top = 71.0
 offset_right = 306.0
 offset_bottom = 179.0
 
-[node name="Label" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=294627194]
-layout_mode = 2
-text = "+100"
-
-[node name="Label2" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=1301801348]
-layout_mode = 2
-text = "+100"
-
-[node name="Label3" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=361519738]
-layout_mode = 2
-text = "+100"
-
-[node name="Label4" type="Label" parent="PersonnelStatusBG/AssaultExperience" unique_id=615153264]
-layout_mode = 2
-text = "+100"
-
 [node name="MedicExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=990422931]
 layout_mode = 0
 offset_left = 194.0
@@ -124,11 +108,11 @@ offset_top = 206.0
 offset_right = 306.0
 offset_bottom = 256.0
 
-[node name="Label" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=490125539]
+[node name="MedicExperience" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=490125539]
 layout_mode = 2
 text = "+100"
 
-[node name="Label2" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=1031095321]
+[node name="AssistantMedicExperience" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=1031095321]
 layout_mode = 2
 text = "+100"
 
@@ -139,7 +123,7 @@ offset_top = 287.0
 offset_right = 306.0
 offset_bottom = 310.0
 
-[node name="Label" type="Label" parent="PersonnelStatusBG/PilotExperience" unique_id=1944896455]
+[node name="PilotExperienceLabel" type="Label" parent="PersonnelStatusBG/PilotExperience" unique_id=1944896455]
 layout_mode = 2
 text = "+100"
 

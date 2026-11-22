@@ -6,6 +6,7 @@ var distance_to_mission
 
 @export var flight_height = 0.2
 @export var flight_speed = 1
+@export var takeoff_landing_time = 5
 var pilot_experience: int
 var pilot_experience_modifier: float
 
@@ -46,7 +47,7 @@ func fly_to(mission_position: Vector3, floating_value):
 	#liftoff
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", takeoff_target, float(5 - pilot_experience_modifier))
+	tween.tween_property(self, "global_position", takeoff_target, float(takeoff_landing_time - pilot_experience_modifier))
 	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, float(5 - pilot_experience_modifier))
 	
 	tween.chain()
@@ -61,7 +62,7 @@ func fly_to(mission_position: Vector3, floating_value):
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float(5 - pilot_experience_modifier))
+	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float(takeoff_landing_time - pilot_experience_modifier))
 	await tween.finished
 	
 	av_arrived.emit()	

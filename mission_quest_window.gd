@@ -62,6 +62,33 @@ func quest_end():
 				pass
 			else: $MissionResultsWindow/PersonnelStatusBG/MedicStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
 	
+	for exp in mission_experience:
+		print(str(mission_experience[exp]))
+		if exp == null:
+			continue
+		if exp == "pilot_xp":
+			var pilot_xp = int(mission_experience[exp] / 2)
+			$MissionResultsWindow/PersonnelStatusBG/PilotExperience/PilotExperienceLabel.text = "+" + str(pilot_xp)
+		if exp == "assault_xp":
+			for child in $MissionResultsWindow/PersonnelStatusBG/AssaultStatus.get_children():
+				var assault_slots = $MissionResultsWindow/PersonnelStatusBG/AssaultStatus.get_child_count()
+				var assault_xp = int(mission_experience[exp] / assault_slots)
+				var label = Label.new()
+				label.name = "AssaultExperience"
+				label.text = str("+" + str(assault_xp))
+				$MissionResultsWindow/PersonnelStatusBG/AssaultExperience.add_child(label)
+		if exp == "medic_xp":
+			var medic_xp = int(mission_experience[exp])
+			$MissionResultsWindow/PersonnelStatusBG/MedicExperience/MedicExperience.text = str("+" + str(medic_xp))
+			var assistant_medic_seat = seats_info[&"assistant_seat"]
+			var assistant_medic = assistant_medic_seat.keys()[0]
+			if assistant_medic == null:
+				continue
+			else:
+				var assistant_xp = int(medic_xp / 2)
+				$MissionResultsWindow/PersonnelStatusBG/MedicExperience/AssistantMedicExperience.text = str("+" + str(medic_xp))
+				
+	
 	var target_size = Vector2.ZERO
 	var target_larger_size = Vector2(1.1, 1.1)
 	var tween = get_tree().create_tween()
