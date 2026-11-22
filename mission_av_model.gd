@@ -6,6 +6,8 @@ var distance_to_mission
 
 @export var flight_height = 0.2
 @export var flight_speed = 1
+var pilot_experience: int
+var pilot_experience_modifier: float
 
 signal av_arrived
 
@@ -21,7 +23,7 @@ func _process(delta: float) -> void:
 func fly_to(mission_position: Vector3, floating_value):
 	var direction = mission_position - global_position
 	direction.y = 0.0
-	
+	pilot_experience_modifier = float(pilot_experience) / 100
 	
 	if direction.length_squared() == 0.0:
 		return
@@ -37,24 +39,29 @@ func fly_to(mission_position: Vector3, floating_value):
 	
 	var tween = create_tween()
 	
+	print("Pilot experience: " + str(pilot_experience))
+	print("Pilot experience modifier: " + str(pilot_experience_modifier))
+	print("FLY TIME IS " + str(5 - pilot_experience_modifier))
+	
+	#liftoff
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", takeoff_target, 2.5)
-	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, flight_time)
+	tween.tween_property(self, "global_position", takeoff_target, float(5 - pilot_experience_modifier))
+	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, float(5 - pilot_experience_modifier))
 	
 	tween.chain()
-
+	#travel to misison
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
 	tween.tween_property(self, "global_position", flight_target, flight_time)
 
 	tween.chain()
-	
+	#landing
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), 2.5)
+	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float(5 - pilot_experience_modifier))
 	await tween.finished
 	
 	av_arrived.emit()	

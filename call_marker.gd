@@ -62,6 +62,15 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	text_label.text = "TEAM EN ROUTE"
 	distance_to_mission = hq_coordinates.distance_to(mission_coordinates)
 	print(str(distance_to_mission))
+	#spawns AV and handles its logic
+	var pilot_info: Dictionary = seats_data.get(&"pilot_seat", {})
+	var pilot_skill = pilot_info.get("main_skill")
+	if pilot_skill == null:
+		push_error("Pilot skill not found when spawning AV")
+		av_model_instance.pilot_experience = 0
+	else:
+		av_model_instance.pilot_experience = pilot_skill
+	
 	av_model_instance.mission_coordinates = global_position
 	av_model_instance.av_arrived.connect(on_av_arrived)
 	add_child(av_model_instance)
