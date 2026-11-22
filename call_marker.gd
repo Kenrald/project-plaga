@@ -1,0 +1,82 @@
+extends Node3D
+
+signal selected(description: String, patient_status: String, image: Texture2D, marker: Node3D)
+
+@export_multiline var description := ""
+@export_multiline var patient_status := ""
+@export var image: Texture2D
+var assigned_marker : Marker3D
+
+@onready var text_label = $VisualAnchor/IconViewport/MarkerUI/Label
+
+var quest_window = preload("res://mission_quest_window.tscn")
+var av_model : PackedScene = preload("res://mission_av_model.tscn")
+
+var dispatched_team: Dictionary = {}
+var dispatched_team_info: Dictionary
+
+var is_dispatched = false
+
+signal expired
+
+var av_floating_value
+
+var is_countdown_text = true
+
+var distance_to_mission
+
+@export var lifetime_seconds = 30.0
+@onready var lifetime_timer: Timer = $Timer
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	lifetime_timer.one_shot = true
+	lifetime_timer.timeout.connect(_on_lifetime_out)
+	lifetime_timer.start(lifetime_seconds)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if is_countdown_text == true:
+		text_label.text = "0:" + str(int(lifetime_timer.time_left))
+
+func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	var image = preload("res://icon.svg")
+	if event is InputEventMouseButton \
+	and event.button_index == MOUSE_BUTTON_LEFT \
+	and event.pressed:
+		selected.emit("sosi", "bibu", image, self)
+
+func dispatch_team(team_data: Dictionary, seats_data):
+	var hq_coordinates = $"../../other_marker_collection/HQ_Marker".global_position
+	var mission_coordinates = global_position
+	var av_model_instance = av_model.instantiate()
+	
+	$Timer.stop()
+	dispatched_team = team_data
+	dispatched_team_info = seats_data
+	is_dispatched = true
+	$VisualAnchor/Area3D.input_ray_pickable = false
+	is_countdown_text = false
+	text_label.text = "TEAM EN ROUTE"
+	distance_to_mission = hq_coordinates.distance_to(mission_coordinates)
+	print(str(distance_to_mission))
+	av_model_instance.mission_coordinates = global_position
+	av_model_instance.av_arrived.connect(on_av_arrived)
+	add_child(av_model_instance)
+	av_model_instance.global_position = $"../../other_marker_collection/HQ_Marker".global_position
+	av_model_instance.fly_to(global_position, av_floating_value)
+	
+	
+func on_av_arrived():
+	var quest_window_instance = quest_window.instantiate()
+	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	#print(str("Информация при отправлении: " + str(dispatched_team_info)))
+	quest_window_instance.seats_info = dispatched_team_info
+	add_child(quest_window_instance)
+	get_tree().paused = true
+
+
+func _on_lifetime_out():
+	expired.emit(assigned_marker, self)
+	queue_free()

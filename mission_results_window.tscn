@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://dk0r0th0y5fb7"]
+
+[node name="MissionResultsWindow" type="Control" unique_id=2025563210]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -3.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="Panel" parent="." unique_id=373715767]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 41.0
+offset_right = 1047.0
+offset_bottom = 483.0
+
+[node name="MissionReport" type="Label" parent="." unique_id=814382479]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 41.0
+offset_right = 713.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 30
+text = "MISSION REPORT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PersonnelStatusBG" type="Panel" parent="." unique_id=1043189685]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 103.0
+offset_right = 384.0
+offset_bottom = 423.0
+
+[node name="PersonnelStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=573971683]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 194.0
+offset_bottom = 310.0
+
+[node name="VIP" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=1310033397]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="MarginContainer" type="MarginContainer" parent="PersonnelStatusBG/PersonnelStatus" unique_id=533742026]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+
+[node name="Assault_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=1393777365]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="Assault_2" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=420297803]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="Assault_3" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=258315892]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="Assault_4" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=824306478]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="MarginContainer2" type="MarginContainer" parent="PersonnelStatusBG/PersonnelStatus" unique_id=145752803]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+
+[node name="Medic_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=653146664]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="AssistantMedic_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=125539933]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="MarginContainer3" type="MarginContainer" parent="PersonnelStatusBG/PersonnelStatus" unique_id=789192270]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+
+[node name="Pilot_1" type="Label" parent="PersonnelStatusBG/PersonnelStatus" unique_id=70953473]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "VIP - Alive"
+
+[node name="ExperienceTable" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1693458986]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 17.0
+offset_right = 362.0
+offset_bottom = 310.0
+
+[node name="VIP_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1098285168]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="MarginContainer" type="MarginContainer" parent="PersonnelStatusBG/ExperienceTable" unique_id=1499838179]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+
+[node name="Assault1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=410489572]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="Assault1_experience2" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=557098549]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="Assault1_experience3" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1908558970]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="Assault1_experience4" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1447068050]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="MarginContainer2" type="MarginContainer" parent="PersonnelStatusBG/ExperienceTable" unique_id=1935492332]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+
+[node name="Medic1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=646242091]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="AssistantMedic1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=941183251]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="MarginContainer3" type="MarginContainer" parent="PersonnelStatusBG/ExperienceTable" unique_id=386152300]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+
+[node name="Pilot_1_experience" type="Label" parent="PersonnelStatusBG/ExperienceTable" unique_id=1577398453]
+custom_minimum_size = Vector2(177, 23)
+layout_mode = 2
+text = "+400"
+
+[node name="MoneyResults" type="Panel" parent="." unique_id=1956442564]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 103.0
+offset_right = 892.0
+offset_bottom = 423.0
+
+[node name="Total" type="Label" parent="MoneyResults" unique_id=1489406908]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 277.0
+offset_right = 450.0
+offset_bottom = 310.0
+text = "TOTAL: -$40592395235"
+vertical_alignment = 1
+
+[node name="EarningsTable" type="VBoxContainer" parent="MoneyResults" unique_id=1607829612]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 15.0
+offset_right = 238.0
+offset_bottom = 277.0
+
+[node name="Earnings" type="Label" parent="MoneyResults/EarningsTable" unique_id=457084232]
+custom_minimum_size = Vector2(226, 23)
+layout_mode = 2
+text = "Earnings"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/EarningsTable" unique_id=1547813141]
+custom_minimum_size = Vector2(224.99, 15)
+layout_mode = 2
+
+[node name="ExpensesTable" type="VBoxContainer" parent="MoneyResults" unique_id=1638476166]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 15.0
+offset_right = 464.0
+offset_bottom = 277.0
+
+[node name="Expenses" type="Label" parent="MoneyResults/ExpensesTable" unique_id=832891012]
+custom_minimum_size = Vector2(226, 23)
+layout_mode = 2
+text = "Expenses"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/ExpensesTable" unique_id=549953325]
+custom_minimum_size = Vector2(224.99, 15)
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="." unique_id=2049338444]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 429.0
+offset_right = 769.0
+offset_bottom = 468.0
+text = "CLOSE"

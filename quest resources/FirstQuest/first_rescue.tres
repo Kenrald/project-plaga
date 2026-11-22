@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://bsrqmvbufj3xu"]
+
+[ext_resource type="Script" uid="uid://gvnkertg0f67" path="res://quest resources/quest_node.gd" id="1_kg701"]
+[ext_resource type="Script" uid="uid://cswmpbfh5vvoi" path="res://quest resources/quest_definition.gd" id="2_ogqit"]
+[ext_resource type="Script" uid="uid://lfi61mduvnph" path="res://quest resources/quest_choise.gd" id="2_pr1ps"]
+
+[sub_resource type="Resource" id="Resource_loenm"]
+script = ExtResource("2_pr1ps")
+button_text = "Go through the main entrance"
+next_node_id = &"firefight"
+score_change = 5
+earnings = Dictionary[String, int]({
+"Loot": 245
+})
+expenses = Dictionary[String, int]({
+"Ammunition": 45
+})
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_eijbi"]
+script = ExtResource("2_pr1ps")
+button_text = "Go around the building"
+next_node_id = &"side_route"
+score_change = 10
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_pr1ps"]
+script = ExtResource("1_kg701")
+node_id = &"arrival"
+description = "The team arrived at the scene"
+choices = Array[ExtResource("2_pr1ps")]([SubResource("Resource_loenm"), SubResource("Resource_eijbi")])
+metadata/_custom_type_script = "uid://gvnkertg0f67"
+
+[sub_resource type="Resource" id="Resource_furtm"]
+script = ExtResource("2_pr1ps")
+button_text = "Get in cover"
+next_node_id = &"is_ending"
+score_change = 5
+expenses = Dictionary[String, int]({
+"Operative wounded": 200
+})
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_pqo64"]
+script = ExtResource("2_pr1ps")
+button_text = "Use superior firepower"
+next_node_id = &"is_ending"
+score_change = -10
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_ogqit"]
+script = ExtResource("1_kg701")
+node_id = &"firefight"
+description = "The enemy was prepared. The team walk in on a reinforced position. They are being suppressed."
+choices = Array[ExtResource("2_pr1ps")]([SubResource("Resource_furtm"), SubResource("Resource_pqo64")])
+metadata/_custom_type_script = "uid://gvnkertg0f67"
+
+[sub_resource type="Resource" id="Resource_p3skg"]
+script = ExtResource("2_pr1ps")
+button_text = "Strike the main forces from the back"
+next_node_id = &"is_ending"
+score_change = 9
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_prmey"]
+script = ExtResource("2_pr1ps")
+button_text = "Avoid the enemy"
+next_node_id = &"is_ending"
+score_change = 13
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_imj62"]
+script = ExtResource("1_kg701")
+node_id = &"side_route"
+description = "The team went through the back door. I sucadick"
+choices = Array[ExtResource("2_pr1ps")]([SubResource("Resource_p3skg"), SubResource("Resource_prmey")])
+metadata/_custom_type_script = "uid://gvnkertg0f67"
+
+[sub_resource type="Resource" id="Resource_e3c73"]
+script = ExtResource("1_kg701")
+node_id = &"is_ending"
+is_ending = true
+metadata/_custom_type_script = "uid://gvnkertg0f67"
+
+[resource]
+script = ExtResource("2_ogqit")
+start_node_id = &"arrival"
+nodes = Array[ExtResource("1_kg701")]([SubResource("Resource_pr1ps"), SubResource("Resource_ogqit"), SubResource("Resource_imj62"), SubResource("Resource_e3c73")])
+metadata/_custom_type_script = "uid://cswmpbfh5vvoi"

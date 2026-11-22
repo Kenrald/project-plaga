@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://h1dm83crlme3"]
+
+[ext_resource type="Script" uid="uid://d3bgehxsikqyd" path="res://call_marker.gd" id="1_bya4k"]
+[ext_resource type="PackedScene" uid="uid://cks7fm65x70hk" path="res://marker_ui.tscn" id="1_gl7vn"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g4v7s"]
+viewport_path = NodePath("VisualAnchor/IconViewport")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 0.7737966
+
+[node name="CallMarker" type="Node3D" unique_id=2068643494]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0, 0)
+script = ExtResource("1_bya4k")
+
+[node name="VisualAnchor" type="Node3D" parent="." unique_id=1256238095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80786353, 0)
+
+[node name="IconViewport" type="SubViewport" parent="VisualAnchor" unique_id=1130737765]
+physics_object_picking = true
+size = Vector2i(129, 158)
+
+[node name="MarkerUI" parent="VisualAnchor/IconViewport" unique_id=528555370 instance=ExtResource("1_gl7vn")]
+
+[node name="Sprite3D" type="Sprite3D" parent="VisualAnchor" unique_id=871723123]
+billboard = 1
+texture = SubResource("ViewportTexture_g4v7s")
+
+[node name="Area3D" type="Area3D" parent="VisualAnchor" unique_id=701336928]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualAnchor/Area3D" unique_id=1419549303]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="Timer" type="Timer" parent="." unique_id=451131234]
+
+[connection signal="input_event" from="VisualAnchor/Area3D" to="." method="_on_area_3d_input_event"]
+
+[editable path="VisualAnchor/IconViewport/MarkerUI"]

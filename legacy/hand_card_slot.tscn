@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cw7eqiuw8bbb"]
+
+[ext_resource type="PackedScene" uid="uid://cfj40ubejyqod" path="res://legacy/card_slot.tscn" id="1_mxvw6"]
+
+[node name="hand_card_slot" type="Control" unique_id=2071818172]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 3
+anchor_left = 0.054
+anchor_top = 0.135
+anchor_right = 0.054
+anchor_bottom = 0.135
+offset_left = -62.208
+offset_top = -87.48
+offset_right = 62.792
+offset_bottom = 87.52
+mouse_filter = 2
+
+[node name="CardSlot2" parent="." unique_id=596518768 instance=ExtResource("1_mxvw6")]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 19.0
+offset_right = 142.0
+offset_bottom = 59.0

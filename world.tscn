@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://23gx4rpmgvab"]
+
+[ext_resource type="Script" uid="uid://dfcb3bdmfxnnq" path="res://world.gd" id="1_dwbse"]
+[ext_resource type="PackedScene" uid="uid://rxnic5uhkxh" path="res://ground.tscn" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://xfdhbn0ye4m8" path="res://building_block.tscn" id="2_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://cxl38ix5jdy8j" path="res://camera.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://b5btoo7e7gdqs" path="res://hand.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://6jchygsxintq" path="res://operative_card.tscn" id="6_pkg7o"]
+[ext_resource type="Script" uid="uid://brdarrknjbpo1" path="res://call_handler.gd" id="7_pkg7o"]
+
+[node name="world" type="Node" unique_id=376790456]
+script = ExtResource("1_dwbse")
+
+[node name="city_layout" type="Node" parent="." unique_id=1964857048]
+
+[node name="StaticBody3D" parent="city_layout" unique_id=1435266698 instance=ExtResource("1_tlwt5")]
+
+[node name="buildings" type="Node" parent="." unique_id=1664127323]
+
+[node name="building_block6" parent="buildings" unique_id=2023010658 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.255, 0, 0, 0, 0.7177039, 0, 0, 0, 0.255, -4.252445, 0.32640642, 0)
+
+[node name="building_block7" parent="buildings" unique_id=627921723 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.255, 0, 0, 0, 0.7177039, 0, 0, 0, 0.255, -3.8678582, 0.32640642, 0)
+
+[node name="building_block8" parent="buildings" unique_id=1113024980 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.255, 0, 0, 0, 0.7177039, 0, 0, 0, 0.255, -3.8678582, 0.32640642, 0.3761909)
+
+[node name="building_block9" parent="buildings" unique_id=561790380 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.255, 0, 0, 0, 0.7177039, 0, 0, 0, 0.255, -4.248214, 0.32640642, 0.3761909)
+
+[node name="building_block5" parent="buildings" unique_id=821995852 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -4.21373, 0.61394876, 1.388517)
+
+[node name="building_block10" parent="buildings" unique_id=1284758498 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.40575212, 0, 0, 0, 1.0458184, 0, 0, 0, 0.30341834, -3.6570725, 0.44243068, 1.388517)
+
+[node name="building_block11" parent="buildings" unique_id=1858025669 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.3040082, 0, 0, 0, 0.75627506, -3.664537, 0.61394876, 2.6043062)
+
+[node name="building_block12" parent="buildings" unique_id=873881984 instance=ExtResource("2_aqk2v")]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341834, -3.664537, 0.61394876, 3.3458128)
+
+[node name="HQ" parent="buildings" unique_id=155479928 instance=ExtResource("2_aqk2v")]
+
+[node name="camera" parent="." unique_id=225126058 instance=ExtResource("3_tlwt5")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1412747367]
+transform = Transform3D(0.9659258, -1.131334e-08, 0.25881904, -0.25881904, -4.222196e-08, 0.9659258, 0, -1, -4.371139e-08, 0, 6, 0)
+
+[node name="other_marker_collection" type="Node" parent="." unique_id=1009263486]
+
+[node name="HQ_Marker" type="Marker3D" parent="other_marker_collection" unique_id=554994687]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, 0.03323424, 1.0373688, 0.028657794)
+
+[node name="mission_marker_collection" type="Node" parent="." unique_id=1226361982]
+
+[node name="Marker3D" type="Marker3D" parent="mission_marker_collection" unique_id=1622625611]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.664537, 1.537084, 3.3458128)
+
+[node name="Marker3D2" type="Marker3D" parent="mission_marker_collection" unique_id=1601280539]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.664537, 1.2663832, 2.555151)
+
+[node name="Marker3D3" type="Marker3D" parent="mission_marker_collection" unique_id=211007044]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.664537, 0.97338593, 1.394201)
+
+[node name="Marker3D4" type="Marker3D" parent="mission_marker_collection" unique_id=1644337362]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -4.234877, 1.2670534, 1.394201)
+
+[node name="Marker3D5" type="Marker3D" parent="mission_marker_collection" unique_id=806351465]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -4.2601676, 0.6898649, 0.37437987)
+
+[node name="Marker3D6" type="Marker3D" parent="mission_marker_collection" unique_id=35636698]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.8669963, 0.6898649, 0.37437987)
+
+[node name="Marker3D7" type="Marker3D" parent="mission_marker_collection" unique_id=1712437605]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.8669963, 0.6898649, -0.010647178)
+
+[node name="Marker3D8" type="Marker3D" parent="mission_marker_collection" unique_id=451746878]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -4.254082, 0.6898649, -0.010647178)
+
+[node name="Marker3D9" type="Marker3D" parent="mission_marker_collection" unique_id=940344296]
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -4.254082, -0.6000571, 1.6771764)
+
+[node name="UI Scene" type="Control" parent="." unique_id=624002709]
+z_index = -1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI Scene" unique_id=484612743]
+
+[node name="MainUI" type="Control" parent="UI Scene/CanvasLayer" unique_id=2092662308]
+z_index = -1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hand" parent="UI Scene/CanvasLayer/MainUI" unique_id=208213892 instance=ExtResource("4_aqk2v")]
+process_mode = 3
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.018000001
+anchor_top = 0.77900004
+anchor_right = 0.98200005
+anchor_bottom = 0.924
+offset_left = 0.26399803
+offset_top = 0.2079773
+offset_right = -0.2640381
+offset_bottom = 0.24798584
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cards" type="Node" parent="UI Scene/CanvasLayer/MainUI" unique_id=2033459791]
+process_mode = 3
+
+[node name="operative_card0" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1033567160 instance=ExtResource("6_pkg7o")]
+z_index = 1
+offset_left = 9.0
+offset_top = 629.0
+offset_right = 159.0
+offset_bottom = 834.0
+operative_class = "Pilot"
+operative_id = 0
+name_is_random = true
+base_scale = 0.545
+piloting = 50
+gunner = 20
+
+[node name="operative_card1" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1420810539 instance=ExtResource("6_pkg7o")]
+offset_left = 172.0
+offset_top = 629.0
+offset_right = 322.0
+offset_bottom = 834.0
+operative_class = "Medic"
+name_is_random = true
+base_scale = 0.545
+first_aid = 70
+combat = 30
+
+[node name="operative_card2" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1721635807 instance=ExtResource("6_pkg7o")]
+offset_left = 350.0
+offset_top = 629.0
+offset_right = 500.0
+offset_bottom = 834.0
+operative_class = "Medic"
+operative_id = 2
+name_is_random = true
+base_scale = 0.545
+first_aid = 40
+combat = 60
+
+[node name="operative_card3" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=2128170742 instance=ExtResource("6_pkg7o")]
+offset_left = 523.0
+offset_top = 629.0
+offset_right = 673.0
+offset_bottom = 834.0
+operative_id = 3
+name_is_random = true
+base_scale = 0.545
+attack = 60
+defence = 30
+
+[node name="operative_card4" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=499993169 instance=ExtResource("6_pkg7o")]
+offset_left = 688.0
+offset_top = 629.0
+offset_right = 838.0
+offset_bottom = 834.0
+operative_id = 4
+name_is_random = true
+base_scale = 0.545
+attack = 60
+defence = 30
+
+[node name="operative_card5" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1984609871 instance=ExtResource("6_pkg7o")]
+offset_left = 847.0
+offset_top = 629.0
+offset_right = 997.0
+offset_bottom = 834.0
+operative_id = 5
+name_is_random = true
+base_scale = 0.545
+attack = 30
+defence = 60
+
+[node name="operative_card6" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1691207208 instance=ExtResource("6_pkg7o")]
+offset_left = 986.0
+offset_top = 629.0
+offset_right = 1136.0
+offset_bottom = 834.0
+operative_id = 6
+name_is_random = true
+base_scale = 0.545
+attack = 30
+defence = 60
+
+[node name="Cards" type="Node" parent="UI Scene" unique_id=1755910406]
+
+[node name="CallHandler" type="Node" parent="." unique_id=379346188]
+script = ExtResource("7_pkg7o")
+
+[node name="CallSpawnTimer" type="Timer" parent="CallHandler" unique_id=1221742236]
+
+[editable path="UI Scene/CanvasLayer/MainUI/Hand"]

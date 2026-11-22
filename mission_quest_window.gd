@@ -1,0 +1,183 @@
+extends Control
+
+@export var quest_definition: QuestDefinition
+
+var mission_result_window = preload("res://mission_results_window.tscn")
+
+var current_node_id: StringName
+var mission_score: int = 0
+var current_node: QuestNode
+var total_earnings: int = 0
+var total_expenses: int = 0
+
+var mission_earnings: Dictionary[String, int] = {}
+var mission_expenses: Dictionary[String, int] = {}
+
+var seats_info: Dictionary
+
+signal quest_finished(final_score: int, result_name: String)
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:	
+	print(str(seats_info))
+	
+	$TextQuestWindow/Choice1.pressed.connect(_on_choice_pressed.bind(0))
+	$TextQuestWindow/Choice2.pressed.connect(_on_choice_pressed.bind(1))
+	$TextQuestWindow/Choice3.pressed.connect(_on_choice_pressed.bind(2))
+	$TextQuestWindow/Choice4.pressed.connect(_on_choice_pressed.bind(3))
+	
+	current_node_id = quest_definition.start_node_id
+	current_node = find_node(current_node_id)
+	
+	if current_node == null:
+		push_error("Не найден начальный узел квеста: " + str(current_node_id))
+		return
+		
+	show_current_node()
+	
+func quest_end():
+	
+	$TextQuestWindow/Choice1.disabled = true
+	$TextQuestWindow/Choice2.disabled = true
+	$TextQuestWindow/Choice3.disabled = true
+	$TextQuestWindow/Choice4.disabled = true
+	
+	for seat in seats_info:
+		if seat == "pilot_seat":
+			print("got pilot seat: " + seat)
+			#$MissionResultsWindow/PersonnelStatusBG/ExperienceTable/Pilot_1_experience.text = seats_info[seat[name]]
+			
+	
+	var target_size = Vector2.ZERO
+	var target_larger_size = Vector2(1.1, 1.1)
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($TextQuestWindow, "scale", target_larger_size, 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tween.chain()
+	tween.tween_property($TextQuestWindow, "scale", target_size, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2.ZERO, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	get_net_earnings()
+
+	add_money_labels($MissionResultsWindow/MoneyResults/EarningsTable, mission_earnings, "+")
+	add_money_labels($MissionResultsWindow/MoneyResults/ExpensesTable, mission_expenses, "-")
+	$MissionResultsWindow/MoneyResults/Total.text = str("Total: $" + str(total_earnings - total_expenses))
+
+func get_net_earnings() -> int:
+	total_earnings = 0
+	total_expenses = 0
+	
+	for source: String in mission_earnings.keys():
+		total_earnings += mission_earnings[source]
+	for source: String in mission_expenses.keys():
+		total_earnings += mission_expenses[source]
+	return total_earnings - total_expenses
+
+
+		#var new_expenses_label = Label.new()
+		#new_earnings_label.text
+		#$MissionResultsWindow/MoneyResults/ExpensesTable.add_child(new_earnings_label)
+	
+func _on_close_button_pressed() -> void:
+	queue_free()
+
+func apply_choices_finances(choice):
+	for source: String in choice.earnings.keys():
+		var amount: int = choice.earnings[source]
+		mission_earnings[source] = mission_earnings.get(source, 0) + amount
+
+
+	for source: String in choice.expenses.keys():
+		var amount: int = choice.expenses[source]
+		mission_expenses[source] = mission_expenses.get(source, 0) + amount
+
+
+func _process(delta: float) -> void:
+	pass
+
+func show_current_node():
+	if current_node == null:
+		return
+	if current_node.is_ending == true:
+		quest_end()
+		return
+	var choices = current_node.choices
+	var buttons = [
+		$TextQuestWindow/Choice1,
+		$TextQuestWindow/Choice2,
+		$TextQuestWindow/Choice3,
+		$TextQuestWindow/Choice4
+	]
+	
+	$TextQuestWindow/SituationText.text = current_node.description
+
+	for i in range(buttons.size()):
+		if i < choices.size():
+			buttons[i].text = choices[i].button_text
+			buttons[i].show()
+		else:
+			buttons[i].hide()
+			
+		
+
+
+
+func add_money_labels(container, amounts, sign):
+	#print("starting adding labels")
+	#print(amounts)
+	for source: String in amounts.keys():
+		#print("label_added")
+		var amount = amounts[source]
+		
+		var label = Label.new()
+		label.text = source + ": " + sign + "$" + str(amount)
+		container.add_child(label)
+	
+	
+	
+func find_node(id) -> QuestNode:
+	for quest_node in quest_definition.nodes:
+		if quest_node.node_id == id:
+			return quest_node
+			
+	return
+
+func _on_choice_pressed(button_index: int):
+	
+	#print(current_node.is_ending)
+	
+	if current_node == null:
+		return
+
+	#print("Нажата кнопка: ", button_index)
+	#print("Текущий этап: ", current_node.node_id)
+	#print("Вариантов на этапе: ", current_node.choices.size())
+
+
+	if current_node.is_ending == true:
+		quest_end()
+	
+	if button_index >= current_node.choices.size():
+		return
+	
+	var choice: QuestChoice = current_node.choices[button_index]
+	
+	#print("Выбран вариант: ", choice.button_text)
+	#print("Доходы выбора: ", choice.earnings)
+	#print("Расходы выбора: ", choice.expenses)
+	
+	mission_score += choice.score_change
+	apply_choices_finances(choice)
+	
+	#print("Накопленные доходы: ", mission_earnings)
+	#print("Накопленные расходы: ", mission_expenses)
+
+	current_node_id = choice.next_node_id
+	current_node = find_node(current_node_id)
+	
+	if current_node == null:
+		push_error("Не найден начальный узел квеста: " + str(current_node_id))
+		return
+	show_current_node()

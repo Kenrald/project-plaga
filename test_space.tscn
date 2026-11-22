@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://3yrejkhvl8jk"]
+
+[ext_resource type="PackedScene" uid="uid://ddb4jm63sn1r" path="res://card_slot.tscn" id="1_ea244"]
+[ext_resource type="PackedScene" uid="uid://6jchygsxintq" path="res://operative_card.tscn" id="2_xh7rh"]
+[ext_resource type="PackedScene" uid="uid://b5btoo7e7gdqs" path="res://hand.tscn" id="3_xh7rh"]
+[ext_resource type="PackedScene" uid="uid://h1dm83crlme3" path="res://call_marker.tscn" id="4_6qhfl"]
+
+[node name="Node" type="Node" unique_id=663490379]
+
+[node name="Hand" parent="." unique_id=208213892 instance=ExtResource("3_xh7rh")]
+offset_left = 33.0
+offset_top = 512.0
+offset_right = 1143.0
+offset_bottom = 606.0
+
+[node name="card_slot" parent="." unique_id=2075680984 instance=ExtResource("1_ea244")]
+offset_left = 911.88
+offset_top = 107.736
+offset_right = 912.12
+offset_bottom = 107.967995
+can_card_change_scale = false
+
+[node name="card_slot2" parent="." unique_id=1081907401 instance=ExtResource("1_ea244")]
+offset_left = 915.88
+offset_top = 369.736
+offset_right = 916.12
+offset_bottom = 369.96796
+card_slot_status = "static"
+can_card_change_scale = false
+
+[node name="card_slot3" parent="." unique_id=1211364404 instance=ExtResource("1_ea244")]
+offset_left = 702.88
+offset_top = 356.736
+offset_right = 703.12
+offset_bottom = 356.96796
+card_slot_status = "static"
+can_card_change_scale = false
+
+[node name="card_slot4" parent="." unique_id=213826512 instance=ExtResource("1_ea244")]
+offset_left = 695.88
+offset_top = 110.736
+offset_right = 696.12
+offset_bottom = 110.967964
+card_slot_status = "static"
+can_card_change_scale = false
+
+[node name="operative_card" parent="." unique_id=1033567160 instance=ExtResource("2_xh7rh")]
+offset_left = 61.0
+offset_top = 199.0
+offset_right = 211.0
+offset_bottom = 404.0
+base_scale = 0.33
+
+[node name="operative_card2" parent="." unique_id=1152636899 instance=ExtResource("2_xh7rh")]
+offset_left = 272.0
+offset_top = -9.0
+offset_right = 422.0
+offset_bottom = 196.0
+operative_id = 2
+base_scale = 0.33
+
+[node name="operative_card3" parent="." unique_id=1746075691 instance=ExtResource("2_xh7rh")]
+offset_left = 253.0
+offset_top = 267.0
+offset_right = 403.0
+offset_bottom = 472.0
+operative_id = 3
+base_scale = 0.33
+
+[node name="operative_card4" parent="." unique_id=1568477733 instance=ExtResource("2_xh7rh")]
+offset_left = 405.0
+offset_top = 209.0
+offset_right = 555.0
+offset_bottom = 414.0
+operative_id = 4
+base_scale = 0.33
+
+[node name="CallMarker" parent="." unique_id=2068643494 instance=ExtResource("4_6qhfl")]

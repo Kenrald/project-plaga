@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://6jchygsxintq"]
+
+[ext_resource type="Texture2D" uid="uid://cnx6kppevkcfj" path="res://icon.svg" id="1_7wyas"]
+[ext_resource type="Script" uid="uid://duwdaviemen3o" path="res://operative_card.gd" id="1_bs6bh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(22, 150)
+
+[node name="operative_card" type="Control" unique_id=1033567160]
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 205.0
+pivot_offset = Vector2(75, 102)
+script = ExtResource("1_bs6bh")
+
+[node name="Panel" type="Panel" parent="." unique_id=1782828562]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 205.0
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=804770049]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 11.0
+offset_right = 119.0
+offset_bottom = 99.0
+mouse_filter = 2
+texture = ExtResource("1_7wyas")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="." unique_id=930123022]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 102.0
+offset_right = 140.0
+offset_bottom = 125.0
+text = "Name"
+
+[node name="Skills" type="Label" parent="." unique_id=1510336557]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 158.0
+offset_right = 140.0
+offset_bottom = 202.0
+theme_override_font_sizes/font_size = 12
+text = "Attack - 10
+Defence - 10"
+
+[node name="Role" type="Label" parent="." unique_id=759513143]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 129.0
+offset_right = 129.0
+offset_bottom = 154.0
+theme_override_font_sizes/font_size = 11
+text = "Operative"
+
+[node name="MouseCollisionShape" type="Control" parent="." unique_id=1696943732]
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 205.0
+
+[node name="PanelFront" type="Panel" parent="MouseCollisionShape" unique_id=1881735354]
+visible = false
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="Area2D" type="Area2D" parent="." unique_id=559533221]
+position = Vector2(75, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=313670078]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="mouse_entered" from="MouseCollisionShape" to="." method="_on_mouse_collision_shape_mouse_entered"]
+[connection signal="mouse_exited" from="MouseCollisionShape" to="." method="_on_mouse_collision_shape_mouse_exited"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b3kgu3obil4na"]
+
+[ext_resource type="PackedScene" uid="uid://4eb8dc70baab" path="res://legacy/operative_card.tscn" id="1_r2nil"]
+[ext_resource type="PackedScene" uid="uid://cfj40ubejyqod" path="res://legacy/card_slot.tscn" id="2_bjasy"]
+[ext_resource type="PackedScene" uid="uid://b5c1m6co86gx5" path="res://legacy/hand.tscn" id="3_kykf8"]
+
+[node name="Node" type="Node" unique_id=1229869678]
+
+[node name="CardSlot" parent="." unique_id=1626069399 instance=ExtResource("1_r2nil")]
+offset_left = 223.056
+offset_top = 31.71199
+offset_right = 390.056
+offset_bottom = 265.71198
+
+[node name="CardSlot4" parent="." unique_id=1858849453 instance=ExtResource("1_r2nil")]
+offset_left = -18.944008
+offset_top = -16.28801
+offset_right = 148.056
+offset_bottom = 217.71199
+operative_id = 2
+
+[node name="CardSlot2" parent="." unique_id=596518768 instance=ExtResource("2_bjasy")]
+position = Vector2(259, 124)
+card_slot_status = "passive"
+
+[node name="CardSlot3" parent="." unique_id=1789301664 instance=ExtResource("2_bjasy")]
+position = Vector2(514, 152)
+card_slot_status = "passive"
+
+[node name="CardSlot5" parent="." unique_id=740454726 instance=ExtResource("2_bjasy")]
+position = Vector2(815, 354)
+
+[node name="CardSlot6" parent="." unique_id=1362427638 instance=ExtResource("2_bjasy")]
+position = Vector2(960, 96)
+
+[node name="CardSlot7" parent="." unique_id=1957852833 instance=ExtResource("2_bjasy")]
+position = Vector2(685, 424)
+
+[node name="Hand" parent="." unique_id=179430529 instance=ExtResource("3_kykf8")]
+
+[connection signal="area_entered" from="CardSlot2" to="CardSlot" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="CardSlot2" to="CardSlot" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="CardSlot3" to="CardSlot" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="CardSlot3" to="CardSlot" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="CardSlot5" to="CardSlot" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="CardSlot5" to="CardSlot" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="CardSlot6" to="CardSlot" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="CardSlot6" to="CardSlot" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="CardSlot7" to="CardSlot" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="CardSlot7" to="CardSlot" method="_on_area_2d_area_exited"]

@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://bqhlwxr552cig"]
+
+[ext_resource type="Script" uid="uid://db8h88bjtmaq3" path="res://call_window.gd" id="1_x075j"]
+[ext_resource type="PackedScene" uid="uid://jm62c1ubdrs" path="res://call_window_card_slot.tscn" id="2_x075j"]
+
+[node name="CallWindow" type="Control" unique_id=1880302845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x075j")
+
+[node name="bg" type="Panel" parent="." unique_id=577438082]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 18.0
+offset_right = 1133.0
+offset_bottom = 494.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1916570257]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 35.0
+offset_right = 249.0
+offset_bottom = 236.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1967810801]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 273.0
+offset_right = 1129.0
+offset_bottom = 419.0
+alignment = 1
+
+[node name="card_slot" parent="HBoxContainer" unique_id=2075680984 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Pilot"
+seat_type = "PilotSeat"
+slot_base_scale = 0.66
+
+[node name="pilot_label" type="Label" parent="HBoxContainer/card_slot" unique_id=634877214]
+layout_mode = 0
+offset_top = -29.0
+offset_right = 107.0
+offset_bottom = -2.0
+text = "Pilot Seat"
+
+[node name="pilot_stats_label" type="Label" parent="HBoxContainer" unique_id=1779958906]
+custom_minimum_size = Vector2(87.16, 145.52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Pilot Stats
+
+Piloting - XXX
+Gunner - XXX"
+
+[node name="card_slot2" parent="HBoxContainer" unique_id=874598897 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Assault"
+seat_type = "AssaultSeat1"
+slot_base_scale = 0.66
+
+[node name="assault_squad_seats_label" type="Label" parent="HBoxContainer/card_slot2" unique_id=1985170249]
+layout_mode = 0
+offset_top = -29.0
+offset_right = 155.0
+offset_bottom = -2.0
+text = "Assault Squad Seats"
+horizontal_alignment = 1
+
+[node name="card_slot3" parent="HBoxContainer" unique_id=1129518222 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Assault"
+seat_type = "AssaultSeat2"
+slot_base_scale = 0.66
+
+[node name="card_slot4" parent="HBoxContainer" unique_id=1781345414 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Assault"
+seat_type = "AssaultSeat3"
+slot_base_scale = 0.66
+
+[node name="card_slot5" parent="HBoxContainer" unique_id=1692888691 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Assault"
+seat_type = "AssaultSeat4"
+slot_base_scale = 0.66
+
+[node name="assault_stats_label" type="Label" parent="HBoxContainer" unique_id=128908991]
+custom_minimum_size = Vector2(87.16, 145.52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Assault Squad
+
+Assault - XXX
+Defence - XXX"
+
+[node name="card_slot6" parent="HBoxContainer" unique_id=742869379 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Medic"
+seat_type = "MedicSeat"
+slot_base_scale = 0.66
+
+[node name="medic_seat_label" type="Label" parent="HBoxContainer/card_slot6" unique_id=1329862946]
+layout_mode = 0
+offset_top = -29.0
+offset_right = 107.0
+offset_bottom = -2.0
+text = "Medic"
+
+[node name="card_slot7" parent="HBoxContainer" unique_id=1590814005 instance=ExtResource("2_x075j")]
+layout_mode = 2
+card_slot_status = "mission"
+assigned_role_slot = "Medic"
+seat_type = "AssistantSeat"
+slot_base_scale = 0.66
+
+[node name="medic_seat_label2" type="Label" parent="HBoxContainer/card_slot7" unique_id=1034839865]
+layout_mode = 0
+offset_top = -29.0
+offset_right = 107.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 14
+text = "Assistant Medic"
+vertical_alignment = 1
+
+[node name="medic_stats_label" type="Label" parent="HBoxContainer" unique_id=934215153]
+custom_minimum_size = Vector2(87.16, 145.52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Medic Stats
+
+First Aid - XXX
+Combat - XXX"
+
+[node name="MissionDebriefBG" type="Panel" parent="." unique_id=2003475308]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 35.0
+offset_right = 905.0
+offset_bottom = 236.0
+
+[node name="mission_debrief_label" type="Label" parent="MissionDebriefBG" unique_id=744833178]
+custom_minimum_size = Vector2(599, 182)
+layout_mode = 0
+offset_left = 17.0
+offset_top = 16.0
+offset_right = 616.0
+offset_bottom = 198.0
+text = "Lorem Ipsum dolor waseg awesf awsogerhju njoawser ngopaewsjkr gopagawfeawfe ewrngoa erjkngwaojekr gnaoj ewknrg"
+autowrap_mode = 2
+
+[node name="PatientStatusBG" type="Panel" parent="." unique_id=1774478903]
+layout_mode = 0
+offset_left = 921.0
+offset_top = 35.0
+offset_right = 1115.0
+offset_bottom = 236.0
+
+[node name="patient_status_label" type="Label" parent="PatientStatusBG" unique_id=1884506266]
+custom_minimum_size = Vector2(174, 182)
+layout_mode = 0
+offset_left = 11.0
+offset_top = 16.0
+offset_right = 185.0
+offset_bottom = 198.0
+text = "Lorem Ipsum"
+autowrap_mode = 2
+
+[node name="SendSquadButton" type="Button" parent="." unique_id=583003116]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 433.0
+offset_right = 568.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 25
+disabled = true
+text = "SEND SQUAD"
+
+[node name="CloseButton" type="Button" parent="." unique_id=1007226599]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 433.0
+offset_right = 1086.0
+offset_bottom = 483.0
+theme_override_font_sizes/font_size = 25
+text = "CLOSE"
+
+[connection signal="update_stats" from="HBoxContainer/card_slot" to="." method="_on_card_slot_update_stats"]
+[connection signal="update_stats" from="HBoxContainer/card_slot2" to="." method="_on_card_slot_update_stats"]
+[connection signal="update_stats" from="HBoxContainer/card_slot3" to="." method="_on_card_slot_update_stats"]
+[connection signal="update_stats" from="HBoxContainer/card_slot4" to="." method="_on_card_slot_update_stats"]
+[connection signal="update_stats" from="HBoxContainer/card_slot5" to="." method="_on_card_slot_update_stats"]
+[connection signal="update_stats" from="HBoxContainer/card_slot6" to="." method="_on_card_slot_update_stats"]
+[connection signal="update_stats" from="HBoxContainer/card_slot7" to="." method="_on_card_slot_update_stats"]
+[connection signal="pressed" from="SendSquadButton" to="." method="_on_send_squad_button_pressed"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

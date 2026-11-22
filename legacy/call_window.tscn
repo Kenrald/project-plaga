@@ -1,0 +1,383 @@
+[gd_scene format=3 uid="uid://c1pfv6yrgnw5d"]
+
+[ext_resource type="Texture2D" uid="uid://cnx6kppevkcfj" path="res://icon.svg" id="1_e5jrq"]
+[ext_resource type="Script" uid="uid://d3ei3m1ux0uxr" path="res://legacy/call_window.gd" id="1_uudbu"]
+[ext_resource type="PackedScene" uid="uid://cfj40ubejyqod" path="res://legacy/card_slot.tscn" id="3_x075j"]
+
+[node name="CallWindow" type="Control" unique_id=172619220]
+z_index = -2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1136.0
+offset_bottom = -635.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_uudbu")
+
+[node name="Background" type="Panel" parent="." unique_id=784780961]
+z_index = -5
+layout_mode = 0
+offset_left = 33.0
+offset_top = 24.0
+offset_right = 1113.0
+offset_bottom = 480.0
+mouse_filter = 2
+
+[node name="MissionReport" type="Panel" parent="Background" unique_id=1953419007]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 23.0
+offset_right = 761.0
+offset_bottom = 219.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/MissionReport" unique_id=2138838453]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.051000003
+anchor_right = 0.98300004
+anchor_bottom = 0.934
+offset_left = -0.118000984
+offset_top = 0.00399971
+offset_right = 0.11798096
+offset_bottom = -0.06399536
+
+[node name="MissionReportText" type="Label" parent="Background/MissionReport/MarginContainer" unique_id=10649304]
+custom_minimum_size = Vector2(455, 49)
+layout_mode = 2
+size_flags_vertical = 0
+text = "afawsedfaewsdf afawsedfaewsdfafawsedfa ewsdfafawsedfaewsdf afawsedfaew sdf"
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=1228087783]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 23.0
+offset_right = 226.0
+offset_bottom = 219.0
+
+[node name="TextureRect" type="TextureRect" parent="Background/MarginContainer" unique_id=871552003]
+layout_mode = 2
+texture = ExtResource("1_e5jrq")
+stretch_mode = 5
+
+[node name="PatientStatus" type="Panel" parent="." unique_id=491814777]
+z_index = -5
+layout_mode = 0
+offset_left = 806.0
+offset_top = 47.0
+offset_right = 1085.0
+offset_bottom = 243.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PatientStatus" unique_id=568638628]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.051000003
+anchor_right = 0.98300004
+anchor_bottom = 0.934
+offset_left = 6.868998
+offset_top = 0.00399971
+offset_right = -6.8690186
+offset_bottom = -0.06399536
+
+[node name="PatientStatusText" type="Label" parent="PatientStatus/MarginContainer" unique_id=793468373]
+custom_minimum_size = Vector2(215.18, 49)
+layout_mode = 2
+size_flags_vertical = 0
+text = "afawsedf aewsdf afawsedf aewsd fafawsedfa ewsdfafawse dfaewsdf afawsedfaew sdf"
+autowrap_mode = 2
+
+[node name="CardSlots" type="HBoxContainer" parent="." unique_id=1419201642]
+z_index = -6
+layout_mode = 0
+offset_left = 107.0
+offset_top = 283.0
+offset_right = 1047.0
+offset_bottom = 415.0
+mouse_filter = 2
+alignment = 1
+
+[node name="PilotSlot" type="Panel" parent="CardSlots" unique_id=383802164]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/PilotSlot" unique_id=540864636]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = -66.0
+offset_right = 62.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control" parent="CardSlots/PilotSlot/CardHolder" unique_id=1460016520 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/PilotSlot/CardHolder/Control" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Pilot"
+slot_base_scale = 0.6
+
+[node name="MarginContainer" type="MarginContainer" parent="CardSlots" unique_id=1766146845]
+custom_minimum_size = Vector2(87.885, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OperativeSlot1" type="Panel" parent="CardSlots" unique_id=1486938548]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/OperativeSlot1" unique_id=1505711487]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -66.0
+offset_right = 48.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control2" parent="CardSlots/OperativeSlot1/CardHolder" unique_id=1694318765 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/OperativeSlot1/CardHolder/Control2" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Assault"
+slot_base_scale = 0.6
+
+[node name="OperativeSlot2" type="Panel" parent="CardSlots" unique_id=1666850172]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/OperativeSlot2" unique_id=1932550439]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -66.0
+offset_right = 48.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control3" parent="CardSlots/OperativeSlot2/CardHolder" unique_id=1664544727 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/OperativeSlot2/CardHolder/Control3" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Assault"
+slot_base_scale = 0.6
+
+[node name="OperativeSlot3" type="Panel" parent="CardSlots" unique_id=656181366]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/OperativeSlot3" unique_id=1452279300]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -66.0
+offset_right = 48.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control4" parent="CardSlots/OperativeSlot3/CardHolder" unique_id=1838430420 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/OperativeSlot3/CardHolder/Control4" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Assault"
+slot_base_scale = 0.6
+
+[node name="OperativeSlot4" type="Panel" parent="CardSlots" unique_id=38116495]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/OperativeSlot4" unique_id=1632611602]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -66.0
+offset_right = 48.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control5" parent="CardSlots/OperativeSlot4/CardHolder" unique_id=1444767327 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/OperativeSlot4/CardHolder/Control5" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Assault"
+slot_base_scale = 0.6
+
+[node name="MarginContainer2" type="MarginContainer" parent="CardSlots" unique_id=1314916644]
+custom_minimum_size = Vector2(87.885, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MedicSlot" type="Panel" parent="CardSlots" unique_id=228341755]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/MedicSlot" unique_id=42250426]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -66.0
+offset_right = 48.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control6" parent="CardSlots/MedicSlot/CardHolder" unique_id=258343511 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/MedicSlot/CardHolder/Control6" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Medic"
+slot_base_scale = 0.6
+
+[node name="AssistantMedicSlot" type="Panel" parent="CardSlots" unique_id=467203025]
+z_index = -5
+custom_minimum_size = Vector2(96.8, 108.945)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CardHolder" type="CenterContainer" parent="CardSlots/AssistantMedicSlot" unique_id=1655448336]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -66.0
+offset_right = 48.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Control7" parent="CardSlots/AssistantMedicSlot/CardHolder" unique_id=798517185 instance=ExtResource("3_x075j")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="CardSlots/AssistantMedicSlot/CardHolder/Control7" index="0" unique_id=596518768]
+position = Vector2(63, 0)
+assigned_role_slot = "Medic"
+slot_base_scale = 0.6
+
+[node name="SlotNamesLabels" type="Node" parent="." unique_id=1585732195]
+
+[node name="PilotLabel" type="Label" parent="SlotNamesLabels" unique_id=1036807440]
+offset_left = 133.0
+offset_top = 255.0
+offset_right = 229.0
+offset_bottom = 278.0
+text = "Pilot - 0"
+
+[node name="AssaultLabel" type="Label" parent="SlotNamesLabels" unique_id=1179731462]
+offset_left = 328.0
+offset_top = 255.0
+offset_right = 424.0
+offset_bottom = 278.0
+text = "Assault - 0"
+
+[node name="MedicLabel" type="Label" parent="SlotNamesLabels" unique_id=730319114]
+offset_left = 824.0
+offset_top = 255.0
+offset_right = 920.0
+offset_bottom = 278.0
+text = "Medic - 0"
+
+[node name="AssistantLabel" type="Label" parent="SlotNamesLabels" unique_id=1336250421]
+offset_left = 924.0
+offset_top = 255.0
+offset_right = 1020.0
+offset_bottom = 278.0
+text = "Assistant - 0"
+
+[node name="Buttons" type="Node" parent="." unique_id=1212830616]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons" unique_id=844555828]
+offset_left = 133.0
+offset_top = 427.0
+offset_right = 1020.0
+offset_bottom = 467.0
+alignment = 1
+
+[node name="Send" type="Button" parent="Buttons/HBoxContainer" unique_id=903995575]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "SEND"
+metadata/_edit_use_anchors_ = true
+
+[node name="Close" type="Button" parent="Buttons/HBoxContainer" unique_id=1158592643]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+text = "CLOSE"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Buttons/HBoxContainer/Close" to="." method="_on_close_pressed"]
+
+[editable path="CardSlots/PilotSlot/CardHolder/Control"]
+[editable path="CardSlots/OperativeSlot1/CardHolder/Control2"]
+[editable path="CardSlots/OperativeSlot2/CardHolder/Control3"]
+[editable path="CardSlots/OperativeSlot3/CardHolder/Control4"]
+[editable path="CardSlots/OperativeSlot4/CardHolder/Control5"]
+[editable path="CardSlots/MedicSlot/CardHolder/Control6"]
+[editable path="CardSlots/AssistantMedicSlot/CardHolder/Control7"]

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://27bc7da65gny"]
+
+[ext_resource type="Script" uid="uid://qyy0uuw23ppd" path="res://mission_quest_window.gd" id="1_nn8or"]
+[ext_resource type="Resource" uid="uid://bsrqmvbufj3xu" path="res://quest resources/FirstQuest/first_rescue.tres" id="2_ku1db"]
+[ext_resource type="PackedScene" uid="uid://dk0r0th0y5fb7" path="res://mission_results_window.tscn" id="3_tu74w"]
+
+[node name="MissionQuestWindow" type="Control" unique_id=632877062]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+script = ExtResource("1_nn8or")
+quest_definition = ExtResource("2_ku1db")
+
+[node name="Panel" type="Panel" parent="." unique_id=101784615]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="TextQuestWindow" type="Control" parent="." unique_id=1391978736]
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1131.0
+offset_bottom = 492.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="bg" type="Panel" parent="TextQuestWindow" unique_id=815900075]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 1131.0
+offset_bottom = 492.0
+
+[node name="Panel" type="Panel" parent="TextQuestWindow" unique_id=657635441]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 37.0
+offset_right = 1117.0
+offset_bottom = 297.0
+
+[node name="SituationText" type="RichTextLabel" parent="TextQuestWindow" unique_id=1203909830]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 45.0
+offset_right = 1105.0
+offset_bottom = 283.0
+text = "Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor Lorem ipsum dolor "
+
+[node name="Choice1" type="Button" parent="TextQuestWindow" unique_id=203541157]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 315.0
+offset_right = 393.0
+offset_bottom = 380.0
+
+[node name="Choice2" type="Button" parent="TextQuestWindow" unique_id=390873884]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 399.0
+offset_right = 393.0
+offset_bottom = 464.0
+
+[node name="Choice3" type="Button" parent="TextQuestWindow" unique_id=2056144412]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 315.0
+offset_right = 786.0
+offset_bottom = 380.0
+
+[node name="Choice4" type="Button" parent="TextQuestWindow" unique_id=1074641334]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 399.0
+offset_right = 786.0
+offset_bottom = 464.0
+
+[node name="MissionResultsWindow" parent="." unique_id=2025563210 instance=ExtResource("3_tu74w")]
+layout_mode = 1
+offset_left = 1.0
+offset_top = -510.0
+offset_right = -2.0
+offset_bottom = -648.0
+
+[connection signal="pressed" from="MissionResultsWindow/CloseButton" to="." method="_on_close_button_pressed"]
+
+[editable path="MissionResultsWindow"]

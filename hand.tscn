@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b5btoo7e7gdqs"]
+
+[ext_resource type="Script" uid="uid://6ld5x4fjwasr" path="res://hand.gd" id="1_bfasp"]
+
+[node name="Hand" type="Control" unique_id=208213892]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 21.0
+offset_top = 538.0
+offset_right = 1131.0
+offset_bottom = 632.0
+script = ExtResource("1_bfasp")
+
+[node name="Panel" type="Panel" parent="." unique_id=1514287371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1718087251]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -34.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1

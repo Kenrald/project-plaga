@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b5c1m6co86gx5"]
+
+[node name="Hand" type="Node" unique_id=179430529]
+
+[node name="HandSlots" type="HBoxContainer" parent="." unique_id=839969304]
+custom_minimum_size = Vector2(44.165, 14.87)
+offset_left = 138.0
+offset_top = 494.0
+offset_right = 1037.0
+offset_bottom = 563.0
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=691922113]
+z_index = -1
+offset_left = 98.0
+offset_top = 432.0
+offset_right = 1045.0
+offset_bottom = 647.0
+mouse_filter = 2

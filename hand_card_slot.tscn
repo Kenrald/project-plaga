@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b1f7smf8dglih"]
+
+[ext_resource type="Script" uid="uid://757q8tmcjm7v" path="res://card_slot.gd" id="1_mxvw6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(34, 66)
+
+[node name="card_slot" type="Control" unique_id=2075680984]
+custom_minimum_size = Vector2(50, 68)
+layout_mode = 3
+anchor_right = 0.043
+anchor_bottom = 0.105000004
+offset_right = 0.4639969
+offset_bottom = -0.040008545
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mxvw6")
+card_slot_status = "static"
+
+[node name="Panel" type="Panel" parent="." unique_id=1089147824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Area2D" type="Area2D" parent="." unique_id=541826828]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1137278366]
+position = Vector2(25, 34)
+shape = SubResource("RectangleShape2D_g4v7s")
