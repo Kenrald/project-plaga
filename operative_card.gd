@@ -20,6 +20,7 @@ var panel_style = StyleBoxFlat.new()
 var target_scale : Vector2 = Vector2(1.0, 1.0)
 
 var is_blocked = false
+var is_dead = false
 
 var origin_point
 var absolute_origin_point
@@ -140,6 +141,8 @@ func _process(delta: float) -> void:
 		resize_tween(delta, Vector2(target_scale))
 
 func card_block():
+	if is_dead == true:
+		queue_free()
 	if is_in_group("operatives_selected_for_mission"):
 		is_blocked = true
 		$MouseCollisionShape/PanelFront.visible = true
