@@ -10,7 +10,10 @@ var distance_to_mission
 var pilot_experience: int
 var pilot_experience_modifier: float
 
-signal av_arrived
+var total_fly_time: int
+
+
+signal av_arrived(fly_time)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -37,6 +40,8 @@ func fly_to(mission_position: Vector3, floating_value):
 	var takeoff_target = takeoff_position + floating_value
 	var flight_target = mission_position + Vector3.UP * flight_height
 	var flight_time = global_position.distance_to(flight_target) / flight_speed
+	
+	total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
 	
 	var tween = create_tween()
 	
@@ -65,5 +70,5 @@ func fly_to(mission_position: Vector3, floating_value):
 	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float(takeoff_landing_time - pilot_experience_modifier))
 	await tween.finished
 	
-	av_arrived.emit()	
+	av_arrived.emit(total_fly_time)
 	

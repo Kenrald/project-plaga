@@ -78,11 +78,12 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	av_model_instance.fly_to(global_position, av_floating_value)
 	
 	
-func on_av_arrived():
+func on_av_arrived(fly_time):
 	var quest_window_instance = quest_window.instantiate()
 	quest_window_instance.quest_finished.connect(on_finished_quest)
 	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	quest_window_instance.seats_info = dispatched_team_info
+	quest_window_instance.patient_status -= fly_time
 	add_child(quest_window_instance)
 	get_tree().paused = true
 
