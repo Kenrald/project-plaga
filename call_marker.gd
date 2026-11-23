@@ -52,7 +52,7 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	var mission_coordinates = global_position
 	var av_model_instance = av_model.instantiate()
 	
-	$Timer.stop()
+	$Timer.paused = true
 	dispatched_team = team_data
 	print("Получена информация оперативников: " + str(seats_data))
 	dispatched_team_info = seats_data
@@ -83,7 +83,7 @@ func on_av_arrived(fly_time):
 	quest_window_instance.quest_finished.connect(on_finished_quest)
 	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	quest_window_instance.seats_info = dispatched_team_info
-	quest_window_instance.patient_status -= fly_time
+	quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
 	add_child(quest_window_instance)
 	get_tree().paused = true
 
