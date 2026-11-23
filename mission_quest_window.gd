@@ -14,6 +14,8 @@ var patient_status: int = 100
 var mission_earnings: Dictionary[String, int] = {}
 var mission_expenses: Dictionary[String, int] = {}
 var mission_experience: Dictionary[String, int] = {"pilot_xp": 0, "assault_xp": 0, "medic_xp": 0}
+var bonus_xp_by_operative_id: Dictionary[int, int] = {}
+
 
 var seats_info: Dictionary
 
@@ -43,6 +45,8 @@ func quest_end():
 	$TextQuestWindow/Choice2.disabled = true
 	$TextQuestWindow/Choice3.disabled = true
 	$TextQuestWindow/Choice4.disabled = true
+	
+	apply_individual_bonus_xp()
 	
 	for seat in seats_info:
 		if seat == "pilot_seat":
@@ -186,6 +190,7 @@ func _process(delta: float) -> void:
 	pass
 
 func show_current_node():
+
 	if current_node == null:
 		return
 	if current_node.is_ending == true:
@@ -199,11 +204,16 @@ func show_current_node():
 		$TextQuestWindow/Choice4
 	]
 	
+
+	
 	$TextQuestWindow/SituationText.text = current_node.description
 
 	for i in range(buttons.size()):
 		if i < choices.size():
+			var choice: QuestChoice = choices[i]
 			buttons[i].text = choices[i].button_text
+			var candidate_info := find_best_operative(choices[i])
+			buttons[i].disabled = (choice.checked_skill != "None" and candidate_info.is_empty())
 			buttons[i].show()
 		else:
 			buttons[i].hide()
@@ -232,6 +242,41 @@ func find_node(id) -> QuestNode:
 			
 	return
 
+func find_best_operative(choice: QuestChoice) -> Dictionary:
+	if choice.checked_skill == "none":
+		return {}
+	
+	var best_info: Dictionary = {}
+	var best_skill: int = -1
+
+	for seats_info_variant in seats_info.values():
+		var seat_info := seats_info_variant as Dictionary
+		if seat_info.is_empty():
+			continue
+		if seat_info.get("node") == null:
+			continue
+		if choice.required_role != "Any":
+			if seat_info.get("role") != choice.required_role:
+				continue
+				
+		var skill := int(seat_info.get(choice.checked_skill, 0))
+		if skill >= choice.minimum_skill and skill > best_skill:
+			best_skill = skill
+			best_info = seat_info
+	return best_info
+
+func apply_individual_bonus_xp() -> void:
+	for seat_info_variant in seats_info.values():
+		var seat_info := seat_info_variant as Dictionary
+		var operative := seat_info.get("node") as OperativeCard
+
+		if not is_instance_valid(operative):
+			continue
+
+		var xp: int = bonus_xp_by_operative_id.get(operative.operative_id, 0)
+		if xp > 0:
+			operative.update_experience(xp)
+
 func _on_choice_pressed(button_index: int):
 	
 	#print(current_node.is_ending)
@@ -251,6 +296,10 @@ func _on_choice_pressed(button_index: int):
 		return
 	
 	var choice: QuestChoice = current_node.choices[button_index]
+	var recepient_info := find_best_operative(choice)
+	
+	if choice.checked_skill != "None" and recepient_info.is_empty():
+		return
 	
 	#print("Выбран вариант: ", choice.button_text)
 	#print("Доходы выбора: ", choice.earnings)
@@ -263,7 +312,16 @@ func _on_choice_pressed(button_index: int):
 	
 	#print("Накопленные доходы: ", mission_earnings)
 	#print("Накопленные расходы: ", mission_expenses)
-
+	
+	if choice.bonus_xp > 0 and not recepient_info.is_empty():
+		var operative := recepient_info.get("node") as OperativeCard
+		
+		if is_instance_valid(operative):
+			var id: int = operative.operative_id
+			bonus_xp_by_operative_id[id] = (
+				bonus_xp_by_operative_id.get(id, 0) + choice.bonus_xp
+			)
+	
 	current_node_id = choice.next_node_id
 	current_node = find_node(current_node_id)
 	

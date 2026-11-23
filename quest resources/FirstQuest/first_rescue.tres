@@ -50,6 +50,10 @@ script = ExtResource("2_pr1ps")
 button_text = "Use superior firepower"
 next_node_id = &"is_ending"
 score_change = -10
+checked_skill = "main_skill"
+required_role = "Assault"
+minimum_skill = 4
+bonus_xp = 599
 metadata/_custom_type_script = "uid://lfi61mduvnph"
 
 [sub_resource type="Resource" id="Resource_ogqit"]

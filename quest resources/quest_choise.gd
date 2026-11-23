@@ -8,3 +8,8 @@ extends Resource
 @export var expenses: Dictionary[String, int] = {}
 @export var experience: Dictionary[String, int] = {}
 @export var patient_status_change: Array[int] = []
+
+@export_enum("None", "main_skill", "secondary_skill") var checked_skill = "None"
+@export_enum("Any", "Assault", "Medic", "Pilot") var required_role = "Any"
+@export var minimum_skill = 0
+@export var bonus_xp = 0
