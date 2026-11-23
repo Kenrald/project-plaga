@@ -101,4 +101,6 @@ func on_finished_quest():
 
 func _on_lifetime_out():
 	expired.emit(assigned_marker, self)
+	get_tree().current_scene.money -= 300
+	get_tree().current_scene.update_money()
 	queue_free()
