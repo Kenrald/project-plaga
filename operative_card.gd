@@ -76,7 +76,7 @@ var secondary_operative_stat = 0
 
 func _ready() -> void:
 	add_to_group("operative_cards")
-	update_experience(65)
+	update_experience(0)
 	
 	target_scale = Vector2(base_scale, base_scale)
 	origin_point = global_position + size / 2

@@ -64,12 +64,10 @@ offset_bottom = 256.0
 [node name="Medic_1" type="Label" parent="PersonnelStatusBG/MedicStatus" unique_id=653146664]
 custom_minimum_size = Vector2(177, 23)
 layout_mode = 2
-text = "VIP - Alive"
 
 [node name="AssistantMedic_1" type="Label" parent="PersonnelStatusBG/MedicStatus" unique_id=125539933]
 custom_minimum_size = Vector2(177, 23)
 layout_mode = 2
-text = "VIP - Alive"
 
 [node name="PilotStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1500644222]
 layout_mode = 0
@@ -81,7 +79,6 @@ offset_bottom = 310.0
 [node name="Pilot_1" type="Label" parent="PersonnelStatusBG/PilotStatus" unique_id=70953473]
 custom_minimum_size = Vector2(177, 23)
 layout_mode = 2
-text = "VIP - Alive"
 
 [node name="VIPExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1812323044]
 layout_mode = 0
@@ -110,11 +107,9 @@ offset_bottom = 256.0
 
 [node name="MedicExperience" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=490125539]
 layout_mode = 2
-text = "+100"
 
 [node name="AssistantMedicExperience" type="Label" parent="PersonnelStatusBG/MedicExperience" unique_id=1031095321]
 layout_mode = 2
-text = "+100"
 
 [node name="PilotExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=639181018]
 layout_mode = 0
@@ -125,7 +120,6 @@ offset_bottom = 310.0
 
 [node name="PilotExperienceLabel" type="Label" parent="PersonnelStatusBG/PilotExperience" unique_id=1944896455]
 layout_mode = 2
-text = "+100"
 
 [node name="MoneyResults" type="Panel" parent="." unique_id=1956442564]
 layout_mode = 0

@@ -47,7 +47,8 @@ func quest_end():
 		if seat == "pilot_seat":
 			if seats_info[&"pilot_seat"]["name"] == null:
 				continue
-			else: $MissionResultsWindow/PersonnelStatusBG/PilotStatus/Pilot_1.text = str(seats_info[&"pilot_seat"]["name"]) + " - Pilot"
+			else: 
+				$MissionResultsWindow/PersonnelStatusBG/PilotStatus/Pilot_1.text = str(seats_info[&"pilot_seat"]["name"]) + " - Pilot"
 		if seat == "assault_seat_1" or "assault_seat_2" or "assault_seat_3" or "assault_seat_4":
 			if seats_info[seat]["role"] == "Assault":
 				var label = Label.new()
@@ -56,37 +57,44 @@ func quest_end():
 		if seat == "medic_seat":
 			if seats_info[&"medic_seat"]["name"] == null:
 				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/MedicStatus/Medic_1.text = str(seats_info[&"medic_seat"]["name"]) + " - Medic"
+			else: 
+				$MissionResultsWindow/PersonnelStatusBG/MedicStatus/Medic_1.text = str(seats_info[&"medic_seat"]["name"]) + " - Medic"
 		if seat == "assistant_medic":
 			if seats_info[&"assistant_seat"]["name"] == null:
 				pass
-			else: $MissionResultsWindow/PersonnelStatusBG/MedicStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
+			else: 
+				$MissionResultsWindow/PersonnelStatusBG/MedicStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
 	
 	for exp in mission_experience:
 		print(str(mission_experience[exp]))
 		if exp == null:
 			continue
 		if exp == "pilot_xp":
-			var pilot_xp = int(mission_experience[exp] / 2)
+			var pilot_xp = int(mission_experience[exp])
+			seats_info[&"pilot_seat"]["node"].update_experience(pilot_xp)
 			$MissionResultsWindow/PersonnelStatusBG/PilotExperience/PilotExperienceLabel.text = "+" + str(pilot_xp)
 		if exp == "assault_xp":
+			var assault_xp = int(mission_experience[exp])
 			for child in $MissionResultsWindow/PersonnelStatusBG/AssaultStatus.get_children():
 				var assault_slots = $MissionResultsWindow/PersonnelStatusBG/AssaultStatus.get_child_count()
-				var assault_xp = int(mission_experience[exp] / assault_slots)
 				var label = Label.new()
 				label.name = "AssaultExperience"
 				label.text = str("+" + str(assault_xp))
 				$MissionResultsWindow/PersonnelStatusBG/AssaultExperience.add_child(label)
+			for seat in seats_info:
+				if seats_info[seat]["role"] == "Assault":
+					seats_info[seat]["node"].update_experience(assault_xp)
 		if exp == "medic_xp":
 			var medic_xp = int(mission_experience[exp])
 			$MissionResultsWindow/PersonnelStatusBG/MedicExperience/MedicExperience.text = str("+" + str(medic_xp))
 			var assistant_medic_seat = seats_info[&"assistant_seat"]
-			var assistant_medic = assistant_medic_seat.keys()[0]
-			if assistant_medic == null:
+			seats_info[&"medic_seat"]["node"].update_experience(medic_xp)
+			if assistant_medic_seat["name"] == null:
 				continue
-			else:
+			elif assistant_medic_seat != null:
 				var assistant_xp = int(medic_xp / 2)
 				$MissionResultsWindow/PersonnelStatusBG/MedicExperience/AssistantMedicExperience.text = str("+" + str(medic_xp))
+				seats_info[&"assistant_seat"]["node"].update_experience(assistant_xp)
 				
 	
 	var target_size = Vector2.ZERO
