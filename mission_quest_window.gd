@@ -9,6 +9,7 @@ var mission_score: int = 0
 var current_node: QuestNode
 var total_earnings: int = 0
 var total_expenses: int = 0
+var patient_status: int = 100
 
 var mission_earnings: Dictionary[String, int] = {}
 var mission_expenses: Dictionary[String, int] = {}
@@ -96,6 +97,7 @@ func quest_end():
 				$MissionResultsWindow/PersonnelStatusBG/MedicExperience/AssistantMedicExperience.text = str("+" + str(medic_xp))
 				seats_info[&"assistant_seat"]["node"].update_experience(assistant_xp)
 				
+	calculate_patient_status()
 	
 	var target_size = Vector2.ZERO
 	var target_larger_size = Vector2(1.1, 1.1)
@@ -137,7 +139,24 @@ func get_net_earnings() -> int:
 		#var new_expenses_label = Label.new()
 		#new_earnings_label.text
 		#$MissionResultsWindow/MoneyResults/ExpensesTable.add_child(new_earnings_label)
-	
+
+func calculate_patient_status():
+	if patient_status >= 90:
+		mission_earnings["Patient survived"] = 500
+		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - SURVIVED"
+	elif patient_status >= 70 and patient_status <= 89:
+		mission_earnings["Patient lightly wounded"] = 350
+		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - LIGHT WOUNDS"
+	elif patient_status >= 40 and patient_status <= 69:
+		mission_earnings["Patient seriously wounded"] = 150
+		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - WOUNDED"
+	elif patient_status >= 1 and patient_status <= 39:
+		mission_earnings["Patient status critical"] = 100
+		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - CRITICAL"
+	elif patient_status <= 0:
+		mission_earnings["Patient died"] = -300
+		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - DEAD"
+
 func _on_close_button_pressed() -> void:
 	get_tree().paused = false
 	quest_finished.emit()
@@ -158,6 +177,9 @@ func apply_choices_experience(choice):
 		var amount: int = choice.experience[source]
 		mission_experience[source] = mission_experience.get(source, 0) + amount
 
+func apply_choices_patient_status(choice):
+	for change: int in choice.patient_status_change.values():
+		patient_status += change
 
 func _process(delta: float) -> void:
 	pass

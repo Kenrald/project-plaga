@@ -7,3 +7,4 @@ extends Resource
 @export var earnings: Dictionary[String, int] = {}
 @export var expenses: Dictionary[String, int] = {}
 @export var experience: Dictionary[String, int] = {}
+@export var patient_status_change: Array[int] = []
