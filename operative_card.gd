@@ -22,6 +22,7 @@ var target_scale : Vector2 = Vector2(1.0, 1.0)
 var can_be_dragged = true
 var is_blocked = false
 var is_dead = false
+@export var experience: int = 0
 
 var origin_point
 var absolute_origin_point
@@ -75,6 +76,7 @@ var secondary_operative_stat = 0
 
 func _ready() -> void:
 	add_to_group("operative_cards")
+	update_experience(65)
 	
 	target_scale = Vector2(base_scale, base_scale)
 	origin_point = global_position + size / 2
@@ -104,15 +106,18 @@ func _ready() -> void:
 	
 		#sets the stats tag based on role
 	if operative_class == "Assault":
-		$Skills.text = "Attack - " + str(attack) + "\nDefence - " + str(defence)
+		$MainStatHbox/MainSkill.text = "Attack - " + str(attack)
+		$SecondaryStatHbox/SecondarySkill.text = "Defence - " + str(defence)
 		main_operative_stat = attack
 		secondary_operative_stat = defence
 	elif operative_class == "Medic":
-		$Skills.text = "First Aid - " + str(first_aid) + "\nCombat support - " + str(combat)
+		$MainStatHbox/MainSkill.text = "First Aid - " + str(first_aid)
+		$SecondaryStatHbox/SecondarySkill.text = "Combat - " + str(combat)
 		main_operative_stat = first_aid
 		secondary_operative_stat = combat
 	elif operative_class == "Pilot":
-		$Skills.text = "Piloting - " + str(piloting) + "\nGunner - " + str(gunner)
+		$MainStatHbox/MainSkill.text = "Piloting - " + str(piloting)
+		$SecondaryStatHbox/SecondarySkill.text = "Gunner - " + str(gunner)
 		main_operative_stat = piloting
 		secondary_operative_stat = gunner
 
@@ -178,7 +183,63 @@ func return_to_hand() -> void:
 	candidate_slot = null
 	previous_candidate_slot = null
 
+func update_experience(amount):
+	experience += amount
+	$Experience.text = "EXP: " + str(experience)
+	if experience >= 10:
+		$MainStatHbox/UpgradeMainStatButton.disabled = false
+		$SecondaryStatHbox/UpgradeSecondaryStatButton.disabled = false
+		$MainStatHbox/UpgradeMainStatButtonPlus.disabled = true
+		$SecondaryStatHbox/UpgradeSecondaryStatButtonPlus.disabled = true
+		if experience >= 50:
+			$MainStatHbox/UpgradeMainStatButtonPlus.disabled = false
+			$SecondaryStatHbox/UpgradeSecondaryStatButtonPlus.disabled = false
+	else:
+		$MainStatHbox/UpgradeMainStatButton.disabled = true
+		$SecondaryStatHbox/UpgradeSecondaryStatButton.disabled = true
+		$MainStatHbox/UpgradeMainStatButtonPlus.disabled = true
+		$SecondaryStatHbox/UpgradeSecondaryStatButtonPlus.disabled = true
+	
+func update_labels():
+	if operative_class == "Assault":
+		$MainStatHbox/MainSkill.text = "Attack - " + str(main_operative_stat)
+		$SecondaryStatHbox/SecondarySkill.text = "Defence - " + str(secondary_operative_stat)
+	elif operative_class == "Medic":
+		$MainStatHbox/MainSkill.text = "First Aid - " + str(main_operative_stat)
+		$SecondaryStatHbox/SecondarySkill.text = "Combat - " + str(secondary_operative_stat)
+	elif operative_class == "Pilot":
+		$MainStatHbox/MainSkill.text = "Piloting - " + str(main_operative_stat)
+		$SecondaryStatHbox/SecondarySkill.text = "Gunner - " + str(secondary_operative_stat)
+	
+func _on_upgrade_main_stat_button_pressed() -> void:
+	if is_in_cursor == false:
+		return
+	main_operative_stat += 1
+	print("Main stat increased:" + str(main_operative_stat))
+	update_experience(-10)
+	update_labels()
 
+func _on_upgrade_main_stat_button_plus_pressed() -> void:
+	if is_in_cursor == false:
+		return
+	main_operative_stat += 5
+	update_experience(-50)
+	update_labels()
+
+func _on_upgrade_secondary_stat_button_pressed() -> void:
+	if is_in_cursor == false:
+		return
+	secondary_operative_stat += 1
+	update_experience(-10)
+	update_labels()
+	
+func _on_upgrade_secondary_stat_button_plus_pressed() -> void:
+	if is_in_cursor == false:
+		return
+	secondary_operative_stat += 5
+	update_experience(-50)
+	update_labels()
+	
 func _on_mouse_collision_shape_mouse_entered() -> void:
 	is_in_cursor = true
 	if can_change_scale == true and can_focus == true:
@@ -189,6 +250,7 @@ func _on_mouse_collision_shape_mouse_entered() -> void:
 func _on_mouse_collision_shape_mouse_exited() -> void:
 	is_in_cursor = false
 	can_be_dragged = true
+	print("exited collision shape")
 	if can_change_scale == true and can_focus == true:
 		#$".".scale = Vector2.ONE * base_scale
 		target_scale = Vector2.ONE * base_scale
@@ -217,7 +279,7 @@ func _input(_event: InputEvent) -> void:
 		#$".".scale = Vector2(0.9, 0.9)
 		#target_scale = Vector2(0.9, 0.9)
 		
-	if Input.is_action_just_released("right_mouse_button") and can_change_scale == true and is_in_cursor == true:
+	if Input.is_action_just_pressed("right_mouse_button") and can_change_scale == true and is_in_cursor == true:
 		#$".".scale = Vector2(base_scale * 1.5, base_scale * 1.5)
 		target_scale = Vector2(0.9, 0.9)
 		can_be_dragged = false

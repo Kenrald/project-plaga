@@ -19,6 +19,7 @@ script = ExtResource("1_bs6bh")
 layout_mode = 0
 offset_right = 150.0
 offset_bottom = 205.0
+mouse_filter = 2
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=804770049]
 layout_mode = 0
@@ -38,16 +39,6 @@ offset_right = 140.0
 offset_bottom = 125.0
 text = "Name"
 
-[node name="Skills" type="Label" parent="." unique_id=1510336557]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 158.0
-offset_right = 140.0
-offset_bottom = 202.0
-theme_override_font_sizes/font_size = 12
-text = "Attack - 10
-Defence - 10"
-
 [node name="Role" type="Label" parent="." unique_id=759513143]
 layout_mode = 0
 offset_left = 10.0
@@ -57,10 +48,114 @@ offset_bottom = 154.0
 theme_override_font_sizes/font_size = 11
 text = "Operative"
 
+[node name="Area2D" type="Area2D" parent="." unique_id=559533221]
+position = Vector2(75, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=313670078]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="MainStatHbox" type="HBoxContainer" parent="." unique_id=885382112]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 154.0
+offset_right = 150.0
+offset_bottom = 171.0
+
+[node name="MainSkill" type="Label" parent="MainStatHbox" unique_id=1510336557]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Attack - 10"
+
+[node name="UpgradeMainStatButton" type="Button" parent="MainStatHbox" unique_id=32439080]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 1
+disabled = true
+
+[node name="Plus" type="Label" parent="MainStatHbox/UpgradeMainStatButton" unique_id=1169440881]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 16.0
+offset_bottom = 19.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeMainStatButtonPlus" type="Button" parent="MainStatHbox" unique_id=1058070373]
+custom_minimum_size = Vector2(25.335, 16)
+layout_mode = 2
+mouse_filter = 1
+disabled = true
+
+[node name="PlusPlus" type="Label" parent="MainStatHbox/UpgradeMainStatButtonPlus" unique_id=1914584411]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 23.0
+offset_bottom = 19.0
+text = "++"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SecondaryStatHbox" type="HBoxContainer" parent="." unique_id=976908509]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 173.0
+offset_right = 150.0
+offset_bottom = 190.0
+
+[node name="SecondarySkill" type="Label" parent="SecondaryStatHbox" unique_id=951651961]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Attack - 10"
+
+[node name="UpgradeSecondaryStatButton" type="Button" parent="SecondaryStatHbox" unique_id=1577279599]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 1
+disabled = true
+
+[node name="Plus" type="Label" parent="SecondaryStatHbox/UpgradeSecondaryStatButton" unique_id=80850753]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 16.0
+offset_bottom = 19.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeSecondaryStatButtonPlus" type="Button" parent="SecondaryStatHbox" unique_id=951099803]
+custom_minimum_size = Vector2(25.335, 16)
+layout_mode = 2
+mouse_filter = 1
+disabled = true
+
+[node name="PlusPlus" type="Label" parent="SecondaryStatHbox/UpgradeSecondaryStatButtonPlus" unique_id=624907681]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 23.0
+offset_bottom = 19.0
+text = "++"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Experience" type="Label" parent="." unique_id=656266227]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 107.0
+offset_right = 144.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 12
+text = "EXP: 4000"
+
 [node name="MouseCollisionShape" type="Control" parent="." unique_id=1696943732]
 anchors_preset = 0
 offset_right = 150.0
-offset_bottom = 205.0
+offset_bottom = 149.0
+mouse_filter = 2
 
 [node name="PanelFront" type="Panel" parent="MouseCollisionShape" unique_id=1881735354]
 visible = false
@@ -69,13 +164,11 @@ offset_right = 150.0
 offset_bottom = 205.0
 mouse_filter = 2
 
-[node name="Area2D" type="Area2D" parent="." unique_id=559533221]
-position = Vector2(75, 102)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=313670078]
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[connection signal="mouse_entered" from="MouseCollisionShape" to="." method="_on_mouse_collision_shape_mouse_entered"]
-[connection signal="mouse_exited" from="MouseCollisionShape" to="." method="_on_mouse_collision_shape_mouse_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_collision_shape_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_collision_shape_mouse_exited"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="pressed" from="MainStatHbox/UpgradeMainStatButton" to="." method="_on_upgrade_main_stat_button_pressed"]
+[connection signal="pressed" from="MainStatHbox/UpgradeMainStatButtonPlus" to="." method="_on_upgrade_main_stat_button_plus_pressed"]
+[connection signal="pressed" from="SecondaryStatHbox/UpgradeSecondaryStatButton" to="." method="_on_upgrade_secondary_stat_button_pressed"]
+[connection signal="pressed" from="SecondaryStatHbox/UpgradeSecondaryStatButtonPlus" to="." method="_on_upgrade_secondary_stat_button_plus_pressed"]
