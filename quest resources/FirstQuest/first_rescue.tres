@@ -18,6 +18,7 @@ expenses = Dictionary[String, int]({
 experience = Dictionary[String, int]({
 "assault_xp": 300
 })
+patient_status_change = Array[int]([-50])
 metadata/_custom_type_script = "uid://lfi61mduvnph"
 
 [sub_resource type="Resource" id="Resource_eijbi"]

@@ -141,6 +141,7 @@ func get_net_earnings() -> int:
 		#$MissionResultsWindow/MoneyResults/ExpensesTable.add_child(new_earnings_label)
 
 func calculate_patient_status():
+	print("PATIENT STATUS: " + str(patient_status))
 	if patient_status >= 90:
 		mission_earnings["Patient survived"] = 500
 		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - SURVIVED"
@@ -178,7 +179,7 @@ func apply_choices_experience(choice):
 		mission_experience[source] = mission_experience.get(source, 0) + amount
 
 func apply_choices_patient_status(choice):
-	for change: int in choice.patient_status_change.values():
+	for change: int in choice.patient_status_change:
 		patient_status += change
 
 func _process(delta: float) -> void:
@@ -258,6 +259,7 @@ func _on_choice_pressed(button_index: int):
 	mission_score += choice.score_change
 	apply_choices_finances(choice)
 	apply_choices_experience(choice)
+	apply_choices_patient_status(choice)
 	
 	#print("Накопленные доходы: ", mission_earnings)
 	#print("Накопленные расходы: ", mission_expenses)
