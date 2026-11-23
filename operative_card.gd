@@ -19,6 +19,7 @@ var panel_style = StyleBoxFlat.new()
 @export var base_scale = 1.0
 var target_scale : Vector2 = Vector2(1.0, 1.0)
 
+var can_be_dragged = true
 var is_blocked = false
 var is_dead = false
 
@@ -187,13 +188,14 @@ func _on_mouse_collision_shape_mouse_entered() -> void:
 
 func _on_mouse_collision_shape_mouse_exited() -> void:
 	is_in_cursor = false
+	can_be_dragged = true
 	if can_change_scale == true and can_focus == true:
 		#$".".scale = Vector2.ONE * base_scale
 		target_scale = Vector2.ONE * base_scale
 		z_index = 0
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("left_mouse_button") and is_in_cursor == true:
+	if Input.is_action_just_pressed("left_mouse_button") and is_in_cursor == true and can_be_dragged == true:
 		is_draggable = true
 		mouse_offset = get_global_mouse_position() - global_position
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
@@ -211,13 +213,14 @@ func _input(_event: InputEvent) -> void:
 			target_scale = absolute_origin_point_scale
 			base_scale = absolute_origin_point_scale.x
 		
-	if Input.is_action_just_pressed("right_mouse_button") and is_in_cursor == true and can_change_scale == true:
+	#if Input.is_action_just_pressed("right_mouse_button") and is_in_cursor == true and can_change_scale == true:
 		#$".".scale = Vector2(0.9, 0.9)
-		target_scale = Vector2(0.9, 0.9)
+		#target_scale = Vector2(0.9, 0.9)
 		
 	if Input.is_action_just_released("right_mouse_button") and can_change_scale == true and is_in_cursor == true:
 		#$".".scale = Vector2(base_scale * 1.5, base_scale * 1.5)
-		target_scale = Vector2(base_scale * 1.5, base_scale * 1.5)
+		target_scale = Vector2(0.9, 0.9)
+		can_be_dragged = false
 
 #handles putting a card into a slot
 	if candidate_slot == null:

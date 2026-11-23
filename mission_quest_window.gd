@@ -107,7 +107,9 @@ func quest_end():
 	$MissionResultsWindow/MoneyResults/Total.text = str("Total: $" + str(total_earnings - total_expenses))
 	
 	var scene_tree = get_tree().current_scene
-	if scene_tree.name == "world":
+	if scene_tree == null:
+		return
+	elif scene_tree.name == "world":
 		scene_tree.money += total_earnings - total_expenses
 		scene_tree.update_money()
 	else:
