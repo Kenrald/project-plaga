@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://cg0vynpybrftl"]
+
+[ext_resource type="Script" uid="uid://gvnkertg0f67" path="res://quest resources/quest_node.gd" id="1_1clth"]
+[ext_resource type="Script" uid="uid://cswmpbfh5vvoi" path="res://quest resources/quest_definition.gd" id="2_10ajd"]
+[ext_resource type="Script" uid="uid://lfi61mduvnph" path="res://quest resources/quest_choise.gd" id="2_cksug"]
+
+[sub_resource type="Resource" id="Resource_ueq08"]
+script = ExtResource("2_cksug")
+button_text = "Пройти на лестничную площадку"
+next_node_id = &"staircase_fight"
+score_change = -5
+expenses = Dictionary[String, int]({
+"Ammunition": -10
+})
+experience = Dictionary[String, int]({
+"assault_xp": 10
+})
+patient_status_change = Array[int]([-5])
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_25ts0"]
+script = ExtResource("2_cksug")
+button_text = "Спуститься по пожарной лестнице"
+next_node_id = &"ladder_fight"
+score_change = -5
+patient_status_change = Array[int]([-5])
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_cnhdw"]
+script = ExtResource("2_cksug")
+button_text = "Приказать пилоту осмотреть окна"
+next_node_id = &"arrival_pilot_check"
+score_change = 5
+patient_status_change = Array[int]([-5])
+checked_skill = "main_skill"
+required_role = "Pilot"
+minimum_skill = 30
+bonus_xp = 15
+metadata/_custom_type_script = "uid://lfi61mduvnph"
+
+[sub_resource type="Resource" id="Resource_cksug"]
+script = ExtResource("1_1clth")
+node_id = &"arrival"
+description = "Команда прибывает на крышу одного из жилых зданий. При высадке слышны звуки перестрелки. Трекер показывает, что пациент находится на три этажа ниже.
+
+Оперативники докладывают о двух входах в здание: дверь на лестничную площадку и пожарные лестницы."
+choices = Array[ExtResource("2_cksug")]([SubResource("Resource_ueq08"), SubResource("Resource_25ts0"), SubResource("Resource_cnhdw")])
+metadata/_custom_type_script = "uid://gvnkertg0f67"
+
+[sub_resource type="Resource" id="Resource_7ldkb"]
+script = ExtResource("1_1clth")
+node_id = &"staircase_fight"
+description = "Команда начала спуск по лестничной площадке. Нательные камеры засекли движение на втором пролёте, фонарики ярко осветили лицо подозреваемого. Мужчина, множество тату, позолоченный пистолет в руке.
+
+\"Вот говно, Травма Ти-\"
+
+Подозреваемый поднял пистолет и начал направлять его в сторону оперативников, но короткая очередь прервала его на полуслове, и тяжёлое тело рухнуло на бетонный пол.
+
+Послышались множественные крики с этажей ниже, противник готов к схватке."
+choices = Array[ExtResource("2_cksug")]([null, null])
+metadata/_custom_type_script = "uid://gvnkertg0f67"
+
+[resource]
+script = ExtResource("2_10ajd")
+start_node_id = &"arrival"
+nodes = Array[ExtResource("1_1clth")]([SubResource("Resource_cksug"), SubResource("Resource_7ldkb")])
+metadata/_custom_type_script = "uid://cswmpbfh5vvoi"
