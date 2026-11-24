@@ -39,7 +39,7 @@ func _ready() -> void:
 		
 	show_current_node()
 	
-func quest_end():
+func quest_end(is_stat_check):
 	
 	$TextQuestWindow/Choice1.disabled = true
 	$TextQuestWindow/Choice2.disabled = true
@@ -109,17 +109,28 @@ func quest_end():
 				
 	calculate_patient_status()
 	
-	var target_size = Vector2.ZERO
-	var target_larger_size = Vector2(1.1, 1.1)
-	var tween = get_tree().create_tween()
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property($TextQuestWindow, "scale", target_larger_size, 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-	tween.chain()
-	tween.tween_property($TextQuestWindow, "scale", target_size, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-
-	tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
-	tween.chain()
-	tween.tween_property($MissionResultsWindow, "global_position", Vector2.ZERO, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if is_stat_check == false:
+		var target_size = Vector2.ZERO
+		var target_larger_size = Vector2(1.1, 1.1)
+		var tween = get_tree().create_tween()
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property($TextQuestWindow, "scale", target_larger_size, 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+		tween.chain()
+		tween.tween_property($TextQuestWindow, "scale", target_size, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.chain()
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2.ZERO, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	else:
+		$TextQuestWindow.scale = Vector2.ZERO
+		var tween = get_tree().create_tween()
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.chain()
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2.ZERO, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+	
+	
 	get_net_earnings()
 
 	add_money_labels($MissionResultsWindow/MoneyResults/EarningsTable, mission_earnings, "+")
@@ -199,7 +210,6 @@ func get_seat_total_xp(seat_id: StringName, seat_info: Dictionary) -> int:
 
 	return regular_xp + personal_bonus
 
-
 func _on_close_button_pressed() -> void:
 	get_tree().paused = false
 	quest_finished.emit()
@@ -232,7 +242,7 @@ func show_current_node():
 	if current_node == null:
 		return
 	if current_node.is_ending == true:
-		quest_end()
+		quest_end(true)
 		return
 	var choices = current_node.choices
 	var buttons = [
@@ -263,10 +273,6 @@ func show_current_node():
 			buttons[i].show()
 		else:
 			buttons[i].hide()
-			
-		
-
-
 
 func add_money_labels(container, amounts, sign):
 	#print("starting adding labels")
@@ -278,9 +284,7 @@ func add_money_labels(container, amounts, sign):
 		var label = Label.new()
 		label.text = source + ": " + sign + "$" + str(amount)
 		container.add_child(label)
-	
-	
-	
+
 func find_node(id) -> QuestNode:
 	for quest_node in quest_definition.nodes:
 		if quest_node.node_id == id:
@@ -336,7 +340,7 @@ func _on_choice_pressed(button_index: int):
 
 
 	if current_node.is_ending == true:
-		quest_end()
+		quest_end(false)
 	
 	if button_index >= current_node.choices.size():
 		return

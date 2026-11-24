@@ -13,6 +13,10 @@ var quest_window = preload("res://mission_quest_window.tscn")
 var av_model : PackedScene = preload("res://mission_av_model.tscn")
 var av_model_child
 
+@export_enum("Quest", "Stat check") var call_type = "Quest"
+var required_attack = 0
+var required_defence = 0
+
 
 var dispatched_team: Dictionary = {}
 var dispatched_team_info: Dictionary
@@ -83,6 +87,26 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	
 	
 func on_av_arrived(fly_time):
+	if call_type == "quest":
+		var quest_window_instance = quest_window.instantiate()
+		quest_window_instance.quest_finished.connect(on_finished_quest)
+		quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		quest_window_instance.seats_info = dispatched_team_info
+		quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
+		add_child(quest_window_instance)
+		get_tree().paused = true
+	else:
+		resolve_stat_call(fly_time)
+
+func resolve_stat_call(fly_time):
+	var team_attack = dispatched_team.get("assault_attack_stat", 0)
+	var team_defence = dispatched_team.get("assault_defence_stat", 0)
+
+	var attack_passed = team_attack >= required_attack
+	var defence_passed = team_defence >= required_defence
+	
+	var success = attack_passed and defence_passed
+	
 	var quest_window_instance = quest_window.instantiate()
 	quest_window_instance.quest_finished.connect(on_finished_quest)
 	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
@@ -90,6 +114,7 @@ func on_av_arrived(fly_time):
 	quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
 	add_child(quest_window_instance)
 	get_tree().paused = true
+	quest_window_instance.quest_end(true)
 
 func on_av_returned():
 	for seat_key in dispatched_team_info.keys():
