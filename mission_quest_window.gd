@@ -39,6 +39,17 @@ func _ready() -> void:
 		
 	show_current_node()
 	
+	
+func _on_next_button_pressed() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property($MissionEndTextWindow, "global_position", Vector2(-self.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2(-70, 0), 0.2).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	#mission end text window drops down
+	
+	
+	
 func quest_end(is_stat_check):
 	
 	$TextQuestWindow/Choice1.disabled = true
@@ -113,22 +124,33 @@ func quest_end(is_stat_check):
 		var target_size = Vector2.ZERO
 		var target_larger_size = Vector2(1.1, 1.1)
 		var tween = get_tree().create_tween()
+		#quest window shrinks down to 0
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tween.tween_property($TextQuestWindow, "scale", target_larger_size, 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 		tween.chain()
 		tween.tween_property($TextQuestWindow, "scale", target_size, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	
-		tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		#mission results window drops down off-screen
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2(self.size.x, 0), 0.2).set_trans(Tween.TRANS_EXPO)
 		tween.chain()
-		tween.tween_property($MissionResultsWindow, "global_position", Vector2.ZERO, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2(self.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		#mission end text window drops down
+		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.chain()
+		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		
+		await tween.finished
+		print($MissionResultsWindow.global_position)
 	else:
 		$TextQuestWindow.scale = Vector2.ZERO
 		var tween = get_tree().create_tween()
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2(self.size.x, 0), 0.2).set_trans(Tween.TRANS_EXPO)
 		tween.chain()
-		tween.tween_property($MissionResultsWindow, "global_position", Vector2.ZERO, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2(self.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		
+		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.chain()
+		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	
 	
 	get_net_earnings()
@@ -242,7 +264,7 @@ func show_current_node():
 	if current_node == null:
 		return
 	if current_node.is_ending == true:
-		quest_end(true)
+		quest_end(false)
 		return
 	var choices = current_node.choices
 	var buttons = [

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://t8aqy6j3g0v5"]
+
+[ext_resource type="Texture2D" uid="uid://cnx6kppevkcfj" path="res://icon.svg" id="1_n4nsp"]
+
+[node name="MissionEndTextWindow" type="Control" unique_id=2025563210]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -3.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="Panel" parent="." unique_id=373715767]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 41.0
+offset_right = 1047.0
+offset_bottom = 483.0
+
+[node name="MissionReport" type="Label" parent="." unique_id=814382479]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 41.0
+offset_right = 713.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 30
+text = "MISSION REPORT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="." unique_id=2049338444]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 429.0
+offset_right = 1027.0
+offset_bottom = 468.0
+text = "NEXT"
+
+[node name="CloseButton" type="Button" parent="." unique_id=492142053]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 429.0
+offset_right = 555.0
+offset_bottom = 468.0
+text = "CLOSE"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1993577246]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 103.0
+offset_right = 416.0
+offset_bottom = 405.0
+texture = ExtResource("1_n4nsp")
+
+[node name="TextBG" type="Panel" parent="." unique_id=1754540450]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 103.0
+offset_right = 1027.0
+offset_bottom = 340.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextBG" unique_id=572552138]
+layout_mode = 0
+offset_left = 19.205322
+offset_top = 10.0
+offset_right = 560.7947
+offset_bottom = 223.0
+text = "123123123"
+
+[node name="MissionResultText" type="Label" parent="." unique_id=1055762569]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 355.0
+offset_right = 1008.0
+offset_bottom = 405.0
+theme_override_font_sizes/font_size = 35
+text = "SUCCESS"
+horizontal_alignment = 1
+vertical_alignment = 1

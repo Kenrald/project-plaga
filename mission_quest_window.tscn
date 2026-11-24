@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qyy0uuw23ppd" path="res://mission_quest_window.gd" id="1_nn8or"]
 [ext_resource type="Resource" uid="uid://bsrqmvbufj3xu" path="res://quest resources/FirstQuest/first_rescue.tres" id="2_ku1db"]
 [ext_resource type="PackedScene" uid="uid://dk0r0th0y5fb7" path="res://mission_results_window.tscn" id="3_tu74w"]
+[ext_resource type="PackedScene" uid="uid://t8aqy6j3g0v5" path="res://mission_end_text_window.tscn" id="4_8matx"]
 
 [node name="MissionQuestWindow" type="Control" unique_id=632877062]
 layout_mode = 3
@@ -80,11 +81,21 @@ offset_bottom = 464.0
 
 [node name="MissionResultsWindow" parent="." unique_id=2025563210 instance=ExtResource("3_tu74w")]
 layout_mode = 1
+offset_left = 1152.0
+offset_top = -510.0
+offset_right = 1149.0
+offset_bottom = -648.0
+
+[node name="MissionEndTextWindow" parent="." unique_id=1957629783 instance=ExtResource("4_8matx")]
+layout_mode = 1
 offset_left = 1.0
 offset_top = -510.0
 offset_right = -2.0
 offset_bottom = -648.0
 
 [connection signal="pressed" from="MissionResultsWindow/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="MissionEndTextWindow/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="MissionEndTextWindow/CloseButton" to="." method="_on_close_button_pressed"]
 
 [editable path="MissionResultsWindow"]
+[editable path="MissionEndTextWindow"]
