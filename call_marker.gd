@@ -11,6 +11,8 @@ var assigned_marker : Marker3D
 
 var quest_window = preload("res://mission_quest_window.tscn")
 var av_model : PackedScene = preload("res://mission_av_model.tscn")
+var av_model_child
+
 
 var dispatched_team: Dictionary = {}
 var dispatched_team_info: Dictionary
@@ -73,7 +75,9 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	
 	av_model_instance.mission_coordinates = global_position
 	av_model_instance.av_arrived.connect(on_av_arrived)
+	av_model_instance.av_returned.connect(on_av_returned)
 	add_child(av_model_instance)
+	av_model_child = av_model_instance
 	av_model_instance.global_position = $"../../other_marker_collection/HQ_Marker".global_position
 	av_model_instance.fly_to(global_position, av_floating_value)
 	
@@ -87,7 +91,7 @@ func on_av_arrived(fly_time):
 	add_child(quest_window_instance)
 	get_tree().paused = true
 
-func on_finished_quest():
+func on_av_returned():
 	for seat_key in dispatched_team_info.keys():
 		var seat_info: Dictionary = dispatched_team_info[seat_key]
 		var card = seat_info.get("node")
@@ -98,6 +102,11 @@ func on_finished_quest():
 		card.card_block()
 		print("Оперативник разблокирован: ", seat_key)
 	queue_free()
+
+func on_finished_quest():
+	var hq_coordinates = $"../../other_marker_collection/HQ_Marker".global_position
+	$VisualAnchor.visible = false
+	av_model_child.fly_back(hq_coordinates, av_floating_value)
 
 func _on_lifetime_out():
 	expired.emit(assigned_marker, self)

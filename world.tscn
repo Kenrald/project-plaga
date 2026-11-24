@@ -51,7 +51,7 @@ transform = Transform3D(0.9659258, -1.131334e-08, 0.25881904, -0.25881904, -4.22
 [node name="other_marker_collection" type="Node" parent="." unique_id=1009263486]
 
 [node name="HQ_Marker" type="Marker3D" parent="other_marker_collection" unique_id=554994687]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, 0.03323424, 1.0373688, 0.028657794)
+transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, 0.03323424, 1.0042667, 0.028657794)
 
 [node name="mission_marker_collection" type="Node" parent="." unique_id=1226361982]
 

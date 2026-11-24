@@ -162,6 +162,30 @@ func calculate_patient_status():
 		mission_earnings["Patient died"] = -300
 		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - DEAD"
 
+func get_seat_total_xp(seat_id: StringName, seat_info: Dictionary) -> int:
+	var regular_xp := 0
+	var role = seats_info.get("role", "")
+	
+	match role:
+		"Pilot":
+			regular_xp = mission_experience.get("pilot_xp", 0)
+		"Assault":
+			regular_xp = mission_experience.get("assault_xp", 0)
+		"Medic":
+			regular_xp = mission_experience.get("medic_xp", 0)
+			
+	if seat_id == &"assistant_seat":
+		regular_xp == int(regular_xp / 2)
+		
+	var operative := seat_info.get("node") as OperativeCard
+	var personal_bonus = 0
+	
+	if is_instance_valid(operative):
+		personal_bonus = bonus_xp_by_operative_id.get(operative.operative_id, 0)
+		
+	return regular_xp + personal_bonus
+
+
 func _on_close_button_pressed() -> void:
 	get_tree().paused = false
 	quest_finished.emit()
