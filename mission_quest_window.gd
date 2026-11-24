@@ -46,60 +46,66 @@ func quest_end():
 	$TextQuestWindow/Choice3.disabled = true
 	$TextQuestWindow/Choice4.disabled = true
 	
-	apply_individual_bonus_xp()
 	
-	for seat in seats_info:
-		if seat == "pilot_seat":
-			if seats_info[&"pilot_seat"]["name"] == null:
-				continue
-			else: 
-				$MissionResultsWindow/PersonnelStatusBG/PilotStatus/Pilot_1.text = str(seats_info[&"pilot_seat"]["name"]) + " - Pilot"
-		if seat == "assault_seat_1" or "assault_seat_2" or "assault_seat_3" or "assault_seat_4":
-			if seats_info[seat]["role"] == "Assault":
-				var label = Label.new()
-				label.text = str(seats_info[seat]["name"] + " - Assault")
-				$MissionResultsWindow/PersonnelStatusBG/AssaultStatus.add_child(label)
-		if seat == "medic_seat":
-			if seats_info[&"medic_seat"]["name"] == null:
-				pass
-			else: 
-				$MissionResultsWindow/PersonnelStatusBG/MedicStatus/Medic_1.text = str(seats_info[&"medic_seat"]["name"]) + " - Medic"
-		if seat == "assistant_medic":
-			if seats_info[&"assistant_seat"]["name"] == null:
-				pass
-			else: 
-				$MissionResultsWindow/PersonnelStatusBG/MedicStatus/AssistantMedic_1.text = str(seats_info[&"assistant_seat"]["name"]) + " - Assistant"
-	
-	for exp in mission_experience:
-		print(str(mission_experience[exp]))
-		if exp == null:
+	var assault_names = $MissionResultsWindow/PersonnelStatusBG/AssaultStatus
+	var assault_experience = $MissionResultsWindow/PersonnelStatusBG/AssaultExperience
+
+	for seat_id in seats_info:
+		var seat_info: Dictionary = seats_info[seat_id]
+
+		if seat_info.get("name") == null:
 			continue
-		if exp == "pilot_xp":
-			var pilot_xp = int(mission_experience[exp])
-			seats_info[&"pilot_seat"]["node"].update_experience(pilot_xp)
-			$MissionResultsWindow/PersonnelStatusBG/PilotExperience/PilotExperienceLabel.text = "+" + str(pilot_xp)
-		if exp == "assault_xp":
-			var assault_xp = int(mission_experience[exp])
-			for child in $MissionResultsWindow/PersonnelStatusBG/AssaultStatus.get_children():
-				var assault_slots = $MissionResultsWindow/PersonnelStatusBG/AssaultStatus.get_child_count()
-				var label = Label.new()
-				label.name = "AssaultExperience"
-				label.text = str("+" + str(assault_xp))
-				$MissionResultsWindow/PersonnelStatusBG/AssaultExperience.add_child(label)
-			for seat in seats_info:
-				if seats_info[seat]["role"] == "Assault":
-					seats_info[seat]["node"].update_experience(assault_xp)
-		if exp == "medic_xp":
-			var medic_xp = int(mission_experience[exp])
-			$MissionResultsWindow/PersonnelStatusBG/MedicExperience/MedicExperience.text = str("+" + str(medic_xp))
-			var assistant_medic_seat = seats_info[&"assistant_seat"]
-			seats_info[&"medic_seat"]["node"].update_experience(medic_xp)
-			if assistant_medic_seat["name"] == null:
-				continue
-			elif assistant_medic_seat != null:
-				var assistant_xp = int(medic_xp / 2)
-				$MissionResultsWindow/PersonnelStatusBG/MedicExperience/AssistantMedicExperience.text = str("+" + str(medic_xp))
-				seats_info[&"assistant_seat"]["node"].update_experience(assistant_xp)
+
+		# Здесь total_xp считается для текущего места.
+		var total_xp := get_seat_total_xp(seat_id, seat_info)
+
+		var name_label: Label
+		var experience_label: Label
+
+		if seat_id == &"pilot_seat":
+			name_label = $MissionResultsWindow/PersonnelStatusBG/PilotStatus/Pilot_1
+			experience_label = $MissionResultsWindow/PersonnelStatusBG/PilotExperience/PilotExperienceLabel
+
+		elif seat_id in [
+			&"assault_seat_1",
+			&"assault_seat_2",
+			&"assault_seat_3",
+			&"assault_seat_4"
+		]:
+			name_label = Label.new()
+			experience_label = Label.new()
+
+			# Добавляем имя и опыт в разные контейнеры,
+			# но в одинаковом порядке.
+			assault_names.add_child(name_label)
+			assault_experience.add_child(experience_label)
+
+		elif seat_id == &"medic_seat":
+			name_label = $MissionResultsWindow/PersonnelStatusBG/MedicStatus/Medic_1
+			experience_label = $MissionResultsWindow/PersonnelStatusBG/MedicExperience/MedicExperience
+
+		elif seat_id == &"assistant_seat":
+			name_label = $MissionResultsWindow/PersonnelStatusBG/MedicStatus/AssistantMedic_1
+			experience_label = $MissionResultsWindow/PersonnelStatusBG/MedicExperience/AssistantMedicExperience
+
+		else:
+			continue
+
+		var display_role: String = seat_info.get("role", "")
+
+		if seat_id == &"assistant_seat":
+			display_role = "Assistant"
+
+		name_label.text = "%s - %s" % [
+			seat_info.get("name", "Без имени"),
+			display_role
+		]
+		experience_label.text = "+%d XP" % total_xp
+
+	# Выдаём персонажу ровно ту сумму, которую показали на экране.
+		var operative := seat_info.get("node") as OperativeCard
+		if is_instance_valid(operative) and total_xp > 0:
+			operative.update_experience(total_xp)
 				
 	calculate_patient_status()
 	
@@ -164,25 +170,33 @@ func calculate_patient_status():
 
 func get_seat_total_xp(seat_id: StringName, seat_info: Dictionary) -> int:
 	var regular_xp := 0
-	var role = seats_info.get("role", "")
-	
-	match role:
-		"Pilot":
-			regular_xp = mission_experience.get("pilot_xp", 0)
-		"Assault":
-			regular_xp = mission_experience.get("assault_xp", 0)
-		"Medic":
-			regular_xp = mission_experience.get("medic_xp", 0)
-			
+
+	if seat_id == &"pilot_seat":
+		regular_xp = mission_experience.get("pilot_xp", 0)
+
+	elif seat_id in [
+		&"assault_seat_1",
+		&"assault_seat_2",
+		&"assault_seat_3",
+		&"assault_seat_4"
+	]:
+		regular_xp = mission_experience.get("assault_xp", 0)
+
+	elif seat_id == &"medic_seat" or seat_id == &"assistant_seat":
+		regular_xp = mission_experience.get("medic_xp", 0)
+
 	if seat_id == &"assistant_seat":
-		regular_xp == int(regular_xp / 2)
-		
+		regular_xp = int(regular_xp / 2)
+
 	var operative := seat_info.get("node") as OperativeCard
-	var personal_bonus = 0
-	
+	var personal_bonus := 0
+
 	if is_instance_valid(operative):
-		personal_bonus = bonus_xp_by_operative_id.get(operative.operative_id, 0)
-		
+		personal_bonus = bonus_xp_by_operative_id.get(
+			operative.operative_id,
+			0
+		)
+
 	return regular_xp + personal_bonus
 
 
@@ -235,7 +249,15 @@ func show_current_node():
 	for i in range(buttons.size()):
 		if i < choices.size():
 			var choice: QuestChoice = choices[i]
+			var has_skill_check = choice.checked_skill != "None"
+			if has_skill_check == true:
+				buttons[i].add_theme_color_override("font_color", Color("ffd27a"))
+				buttons[i].add_theme_color_override("font_hover_color", Color("ffd27a"))
+			else:
+				buttons[i].remove_theme_color_override("font_color")
+				buttons[i].remove_theme_color_override("font_hover_color")
 			buttons[i].text = choices[i].button_text
+			buttons[i].tooltip_text = choice.cost_hint
 			var candidate_info := find_best_operative(choices[i])
 			buttons[i].disabled = (choice.checked_skill != "None" and candidate_info.is_empty())
 			buttons[i].show()

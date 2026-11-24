@@ -32,7 +32,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 134.0
 offset_top = 103.0
-offset_right = 384.0
+offset_right = 399.0
 offset_bottom = 423.0
 
 [node name="VIPStatus" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1550781969]
@@ -87,10 +87,6 @@ offset_top = 17.0
 offset_right = 306.0
 offset_bottom = 57.0
 
-[node name="Label" type="Label" parent="PersonnelStatusBG/VIPExperience" unique_id=410981694]
-layout_mode = 2
-text = "+100"
-
 [node name="AssaultExperience" type="VBoxContainer" parent="PersonnelStatusBG" unique_id=1146968846]
 layout_mode = 0
 offset_left = 194.0
@@ -123,9 +119,9 @@ layout_mode = 2
 
 [node name="MoneyResults" type="Panel" parent="." unique_id=1956442564]
 layout_mode = 0
-offset_left = 417.0
+offset_left = 426.0
 offset_top = 103.0
-offset_right = 892.0
+offset_right = 1026.0
 offset_bottom = 423.0
 
 [node name="Total" type="Label" parent="MoneyResults" unique_id=1489406908]
@@ -141,13 +137,13 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 12.0
 offset_top = 15.0
-offset_right = 238.0
+offset_right = 287.0
 offset_bottom = 277.0
 
 [node name="Earnings" type="Label" parent="MoneyResults/EarningsTable" unique_id=457084232]
 custom_minimum_size = Vector2(226, 23)
 layout_mode = 2
-text = "Earnings"
+text = "Income"
 
 [node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/EarningsTable" unique_id=1547813141]
 custom_minimum_size = Vector2(224.99, 15)
@@ -155,9 +151,9 @@ layout_mode = 2
 
 [node name="ExpensesTable" type="VBoxContainer" parent="MoneyResults" unique_id=1638476166]
 layout_mode = 0
-offset_left = 238.0
+offset_left = 306.0
 offset_top = 15.0
-offset_right = 464.0
+offset_right = 585.0
 offset_bottom = 277.0
 
 [node name="Expenses" type="Label" parent="MoneyResults/ExpensesTable" unique_id=832891012]

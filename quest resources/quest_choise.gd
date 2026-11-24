@@ -13,3 +13,5 @@ extends Resource
 @export_enum("Any", "Assault", "Medic", "Pilot") var required_role = "Any"
 @export var minimum_skill = 0
 @export var bonus_xp = 0
+@export var requirement_label: String = ""
+@export_multiline var cost_hint: String = ""
