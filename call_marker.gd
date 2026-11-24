@@ -17,6 +17,7 @@ var av_model_child
 var required_attack = 0
 var required_defence = 0
 
+var default_xp_gain = 50
 
 var dispatched_team: Dictionary = {}
 var dispatched_team_info: Dictionary
@@ -112,9 +113,19 @@ func resolve_stat_call(fly_time):
 	quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	quest_window_instance.seats_info = dispatched_team_info
 	quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
-	add_child(quest_window_instance)
 	get_tree().paused = true
+	
+	assign_stat_check_results(quest_window_instance)
+	
+	add_child(quest_window_instance)
 	quest_window_instance.quest_end(true)
+
+func assign_stat_check_results(instance):
+	instance.mission_experience["pilot_xp"] = default_xp_gain
+	instance.mission_experience["assault_xp"] = default_xp_gain
+	instance.mission_experience["medic_xp"] = default_xp_gain
+	
+
 
 func on_av_returned():
 	for seat_key in dispatched_team_info.keys():
