@@ -16,6 +16,7 @@ var mission_expenses: Dictionary[String, int] = {}
 var mission_experience: Dictionary[String, int] = {"pilot_xp": 0, "assault_xp": 0, "medic_xp": 0}
 var bonus_xp_by_operative_id: Dictionary[int, int] = {}
 
+var end_text_local: String = ""
 
 var seats_info: Dictionary
 
@@ -60,7 +61,9 @@ func quest_end(is_stat_check):
 	
 	var assault_names = $MissionResultsWindow/PersonnelStatusBG/AssaultStatus
 	var assault_experience = $MissionResultsWindow/PersonnelStatusBG/AssaultExperience
-
+	
+	$MissionEndTextWindow/TextBG/MissionEndText.text = end_text_local
+	
 	for seat_id in seats_info:
 		var seat_info: Dictionary = seats_info[seat_id]
 
@@ -381,6 +384,8 @@ func _on_choice_pressed(button_index: int):
 	apply_choices_finances(choice)
 	apply_choices_experience(choice)
 	apply_choices_patient_status(choice)
+	
+	end_text_local = choice.end_text
 	
 	#print("Накопленные доходы: ", mission_earnings)
 	#print("Накопленные расходы: ", mission_expenses)

@@ -43,6 +43,7 @@ score_change = 5
 expenses = Dictionary[String, int]({
 "Operative wounded": 200
 })
+end_text = "Sucadick"
 metadata/_custom_type_script = "uid://lfi61mduvnph"
 
 [sub_resource type="Resource" id="Resource_pqo64"]

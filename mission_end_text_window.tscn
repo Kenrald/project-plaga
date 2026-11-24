@@ -61,7 +61,7 @@ offset_top = 103.0
 offset_right = 1027.0
 offset_bottom = 340.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="TextBG" unique_id=572552138]
+[node name="MissionEndText" type="RichTextLabel" parent="TextBG" unique_id=572552138]
 layout_mode = 0
 offset_left = 19.205322
 offset_top = 10.0

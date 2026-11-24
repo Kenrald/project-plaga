@@ -15,3 +15,4 @@ extends Resource
 @export var bonus_xp = 0
 @export var requirement_label: String = ""
 @export_multiline var cost_hint: String = ""
+@export_multiline var end_text: String = ""
