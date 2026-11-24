@@ -1,14 +1,21 @@
 [gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://b6on22e8ugla3"]
 
 [ext_resource type="Texture2D" uid="uid://cnx6kppevkcfj" path="res://icon.svg" id="1_c3scj"]
-[ext_resource type="Resource" uid="uid://bsrqmvbufj3xu" path="res://quest resources/FirstQuest/first_rescue.tres" id="2_s18nj"]
 [ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="3_2vxaq"]
 [ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="4_2vx1u"]
 
+[sub_resource type="Resource" id="Resource_w7jc3"]
+script = ExtResource("4_2vx1u")
+minimum_value = 120
+metadata/_custom_type_script = "uid://xnou20uri1et"
+
 [resource]
 script = ExtResource("3_2vxaq")
+call_type = 1
 description = "New description 2"
 patient_status = "New description 2"
 image = ExtResource("1_c3scj")
-quest_definition = ExtResource("2_s18nj")
+stat_requirements = Array[ExtResource("4_2vx1u")]([SubResource("Resource_w7jc3")])
+stat_success_end_text = "SUCCESS gogogo	"
+stat_failure_end_text = "FAIL gogogo"
 metadata/_custom_type_script = "uid://bbpgds0qojvj7"

@@ -43,6 +43,15 @@ func _ready() -> void:
 	lifetime_timer.one_shot = true
 	lifetime_timer.timeout.connect(_on_lifetime_out)
 	lifetime_timer.start(lifetime_seconds)
+	
+	required_attack = 0
+	required_defence = 0
+	
+	for requirement in call_definition.stat_requirements:
+		if requirement.stat_key == "assault_attack_stat":
+			required_attack = requirement.minimum_value
+		elif requirement.stat_key == "assault_defence_stat":
+			required_defence = requirement.minimum_value
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -119,6 +128,10 @@ func resolve_stat_call(fly_time):
 	quest_window_instance.seats_info = dispatched_team_info
 	quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
 	get_tree().paused = true
+	if success == true:
+		quest_window_instance.end_text_local = call_definition.stat_success_end_text
+	else:
+		quest_window_instance.end_text_local = call_definition.stat_failure_end_text
 	
 	assign_stat_check_results(quest_window_instance)
 	
