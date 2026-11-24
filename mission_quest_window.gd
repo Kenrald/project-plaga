@@ -43,6 +43,7 @@ func _ready() -> void:
 	
 func _on_next_button_pressed() -> void:
 	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property($MissionEndTextWindow, "global_position", Vector2(-self.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_property($MissionResultsWindow, "global_position", Vector2(-70, 0), 0.2).set_trans(Tween.TRANS_EXPO)
 	tween.chain()

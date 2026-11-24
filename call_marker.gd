@@ -13,6 +13,8 @@ var quest_window = preload("res://mission_quest_window.tscn")
 var av_model : PackedScene = preload("res://mission_av_model.tscn")
 var av_model_child
 
+var call_definition: CallDefinition
+
 @export_enum("Quest", "Stat check") var call_type = "Quest"
 var required_attack = 0
 var required_defence = 0
@@ -37,6 +39,7 @@ var distance_to_mission
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	call_type = call_definition.call_type
 	lifetime_timer.one_shot = true
 	lifetime_timer.timeout.connect(_on_lifetime_out)
 	lifetime_timer.start(lifetime_seconds)
@@ -88,16 +91,18 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	
 	
 func on_av_arrived(fly_time):
-	if call_type == "quest":
-		var quest_window_instance = quest_window.instantiate()
-		quest_window_instance.quest_finished.connect(on_finished_quest)
-		quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-		quest_window_instance.seats_info = dispatched_team_info
-		quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
-		add_child(quest_window_instance)
-		get_tree().paused = true
-	else:
-		resolve_stat_call(fly_time)
+	match call_definition.call_type:
+		CallDefinition.CallType.QUEST:
+			var quest_window_instance = quest_window.instantiate()
+			quest_window_instance.quest_finished.connect(on_finished_quest)
+			quest_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+			quest_window_instance.seats_info = dispatched_team_info
+			quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
+			quest_window_instance.quest_definition = call_definition.quest_definition
+			add_child(quest_window_instance)
+			get_tree().paused = true
+		CallDefinition.CallType.STAT_CHECK:
+			resolve_stat_call(fly_time)
 
 func resolve_stat_call(fly_time):
 	var team_attack = dispatched_team.get("assault_attack_stat", 0)

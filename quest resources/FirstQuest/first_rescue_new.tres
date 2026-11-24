@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://dpbd4y6cosfrb"]
+
+[ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="1_8lw1d"]
+[ext_resource type="Texture2D" uid="uid://cnx6kppevkcfj" path="res://icon.svg" id="1_a8f4n"]
+[ext_resource type="Resource" uid="uid://bsrqmvbufj3xu" path="res://quest resources/FirstQuest/first_rescue.tres" id="2_h6d2w"]
+[ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="4_d28is"]
+
+[resource]
+script = ExtResource("1_8lw1d")
+description = "New description 1	"
+patient_status = "New description 1	"
+image = ExtResource("1_a8f4n")
+quest_definition = ExtResource("2_h6d2w")
+metadata/_custom_type_script = "uid://bbpgds0qojvj7"
