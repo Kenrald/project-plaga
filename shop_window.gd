@@ -62,21 +62,28 @@ func find_available_slots():
 			available_slots.append(slot)
 
 func buy_button(card_node, button):
-	var card = card_node
 	if card_node == null:
 		push_error("Card not found in slot")
 		return
 	
-	card.is_totally_blocked = false
-	card.is_blocked = false
-	card.can_be_dragged = true
-	card.can_focus = true
+	var card = card_node
 	var cards_node = $"../Cards"
 	var card_cost = card.cost
 	var world_node = $"../../../.."
-	var first_available_slot_in_hand = $"../Hand".find_first_available_slot()
-	card.reparent(cards_node, true)
 	
+	if world_node.money < card.cost:
+		return
+	
+	var first_available_slot_in_hand = $"../Hand".find_first_available_slot()
+	
+	card.is_totally_blocked = false
+	card.is_totally_blocked = false
+	card.is_blocked = false
+	card.is_draggable = false
+	card.is_in_cursor = false
+	card.can_be_dragged = true
+	card.can_focus = true
+	card.reparent(cards_node, true)
 	card.assign_starter_slot(first_available_slot_in_hand)
 	if world_node == null:
 		push_error("World node not found")
@@ -87,7 +94,6 @@ func buy_button(card_node, button):
 
 func _on_buy_button_pressed() -> void:
 	buy_button(cards_in_slots[$CardSlots/card_slot1], $CardSlots/card_slot1/BuyButton)
-	
 
 
 func _on_buy_button_pressed2() -> void:

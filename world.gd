@@ -26,3 +26,18 @@ func spawn_cards_in_slots():
 			child.assign_starter_slot($"UI Scene/CanvasLayer/MainUI/Hand/HBoxContainer".get_child(selected_slot_id))
 			
 			selected_slot_id += 1
+
+
+func _on_store_button_pressed() -> void:
+	get_tree().paused = true
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($"UI Scene/CanvasLayer/MainUI/ShopWindow", "global_position", Vector2(70, 0), 0.4).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($"UI Scene/CanvasLayer/MainUI/ShopWindow", "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+func _on_store_close_button_pressed() -> void:
+	get_tree().paused = false
+	var tween = get_tree().create_tween()
+	tween.tween_property($"UI Scene/CanvasLayer/MainUI/ShopWindow", "global_position", Vector2(-$"UI Scene/CanvasLayer/MainUI/ShopWindow".size.x, 0), 0.4).set_trans(Tween.TRANS_EXPO)

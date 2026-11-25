@@ -314,6 +314,8 @@ func _on_upgrade_secondary_stat_button_plus_pressed() -> void:
 	update_labels()
 	
 func _on_mouse_collision_shape_mouse_entered() -> void:
+	if is_blocked or is_totally_blocked:
+		return
 	is_in_cursor = true
 	if can_change_scale == true and can_focus == true and is_totally_blocked == false:
 		#$".".scale = Vector2(base_scale * 1.5, base_scale * 1.5)
@@ -321,8 +323,9 @@ func _on_mouse_collision_shape_mouse_entered() -> void:
 		z_index = 1
 
 func _on_mouse_collision_shape_mouse_exited() -> void:
+	is_in_cursor = false
 	if is_blocked == false and is_totally_blocked == false:
-		is_in_cursor = false
+		
 		can_be_dragged = true
 		#print("exited collision shape")
 		if can_change_scale == true and can_focus == true:

@@ -114,7 +114,10 @@ text = "$5000"
 horizontal_alignment = 2
 
 [node name="ShopWindow" parent="UI Scene/CanvasLayer/MainUI" unique_id=1611780898 instance=ExtResource("5_ic0uy")]
+process_mode = 2
 layout_mode = 1
+offset_left = -1152.0
+offset_right = -1152.0
 
 [node name="Hand" parent="UI Scene/CanvasLayer/MainUI" unique_id=208213892 instance=ExtResource("4_aqk2v")]
 process_mode = 3
@@ -215,6 +218,14 @@ base_scale = 0.545
 attack = 30
 defence = 60
 
+[node name="StoreButton" type="Button" parent="UI Scene/CanvasLayer/MainUI" unique_id=1730473097]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 188.0
+offset_bottom = 33.0
+text = "STORE"
+
 [node name="Cards" type="Node" parent="UI Scene" unique_id=1755910406]
 
 [node name="CallHandler" type="Node" parent="." unique_id=379346188]
@@ -223,4 +234,8 @@ call_pool = Array[ExtResource("8_ioo17")]([ExtResource("9_wse8f"), ExtResource("
 
 [node name="CallSpawnTimer" type="Timer" parent="CallHandler" unique_id=1221742236]
 
+[connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/ShopWindow/CloseButton" to="." method="_on_store_close_button_pressed"]
+[connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/StoreButton" to="." method="_on_store_button_pressed"]
+
+[editable path="UI Scene/CanvasLayer/MainUI/ShopWindow"]
 [editable path="UI Scene/CanvasLayer/MainUI/Hand"]
