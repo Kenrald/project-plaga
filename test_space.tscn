@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ddb4jm63sn1r" path="res://card_slot.tscn" id="1_ea244"]
 [ext_resource type="PackedScene" uid="uid://b5btoo7e7gdqs" path="res://hand.tscn" id="3_xh7rh"]
-[ext_resource type="PackedScene" uid="uid://h1dm83crlme3" path="res://call_marker.tscn" id="4_6qhfl"]
+[ext_resource type="PackedScene" uid="uid://6jchygsxintq" path="res://operative_card.tscn" id="4_q1j2t"]
 
 [node name="Node" type="Node" unique_id=663490379]
 
@@ -43,11 +43,15 @@ offset_bottom = 110.967964
 card_slot_status = "static"
 can_card_change_scale = false
 
-[node name="CallMarker" parent="." unique_id=2068643494 instance=ExtResource("4_6qhfl")]
-
 [node name="Button" type="Button" parent="." unique_id=1013455534]
 offset_left = 175.0
 offset_top = 137.0
 offset_right = 478.0
 offset_bottom = 274.0
 tooltip_text = "123123123123"
+
+[node name="operative_card" parent="." unique_id=1033567160 instance=ExtResource("4_q1j2t")]
+offset_left = 250.0
+offset_top = 318.0
+offset_right = 400.0
+offset_bottom = 523.0

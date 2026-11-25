@@ -2,7 +2,7 @@ class_name OperativeSlotArea
 extends Control
 
 #whether the slot can be dragget onto or is static
-@export_enum("active", "static", "mission") var card_slot_status = "active"
+@export_enum("active", "static", "mission", "inactive") var card_slot_status = "active"
 @export_enum("Assault", "Medic", "Pilot", "Any") var assigned_role_slot = "Any"
 @export_enum("PilotSeat", "AssaultSeat1", "AssaultSeat2", "AssaultSeat3", "AssaultSeat4", "MedicSeat", "AssistantSeat", "NONE") var seat_type = "NONE"
 

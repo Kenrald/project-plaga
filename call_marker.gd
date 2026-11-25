@@ -18,6 +18,8 @@ var call_definition: CallDefinition
 @export_enum("Quest", "Stat check") var call_type = "Quest"
 var required_attack = 0
 var required_defence = 0
+var required_first_aid = 0
+var required_piloting = 0
 
 var default_xp_gain = 50
 
@@ -52,7 +54,11 @@ func _ready() -> void:
 			required_attack = requirement.minimum_value
 		elif requirement.stat_key == "assault_defence_stat":
 			required_defence = requirement.minimum_value
-
+		elif requirement.stat_key == "medic_first_aid_stat":
+			required_first_aid = requirement.minimum_value
+		elif requirement.stat_key == "pilot_piloting_stat":
+			required_piloting = requirement.minimum_value
+			
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

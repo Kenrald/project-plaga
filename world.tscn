@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://xfdhbn0ye4m8" path="res://building_block.tscn" id="2_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://cxl38ix5jdy8j" path="res://camera.tscn" id="3_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://b5btoo7e7gdqs" path="res://hand.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://dtkr528bxjy0" path="res://ShopWindow.tscn" id="5_ic0uy"]
 [ext_resource type="PackedScene" uid="uid://6jchygsxintq" path="res://operative_card.tscn" id="6_pkg7o"]
 [ext_resource type="Script" uid="uid://brdarrknjbpo1" path="res://call_handler.gd" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="8_ioo17"]
@@ -111,6 +112,9 @@ offset_bottom = 46.0
 theme_override_font_sizes/font_size = 20
 text = "$5000"
 horizontal_alignment = 2
+
+[node name="ShopWindow" parent="UI Scene/CanvasLayer/MainUI" unique_id=1611780898 instance=ExtResource("5_ic0uy")]
+layout_mode = 1
 
 [node name="Hand" parent="UI Scene/CanvasLayer/MainUI" unique_id=208213892 instance=ExtResource("4_aqk2v")]
 process_mode = 3
