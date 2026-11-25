@@ -62,20 +62,10 @@ var operator_name: String
 
 var cost: int = 0
 
-#assault skills
-@export var attack = 0
-@export var defence = 0
-#medic skills
-@export var first_aid = 0
-@export var combat = 0
-#pilot skills
-@export var piloting = 0
-@export var gunner = 0
-
 var hand_scale: Vector2
 
-var main_operative_stat = 0
-var secondary_operative_stat = 0
+@export var main_operative_stat = 0
+@export var secondary_operative_stat = 0
 
 # Called when the node enters the scene tree for the first time.
 
@@ -101,15 +91,7 @@ func _ready() -> void:
 	change_bg_color()
 	
 		#sets the stats tag based on role
-	if operative_class == "Assault":
-		$MainStatHbox/MainSkill.text = "Attack - " + str(main_operative_stat)
-		$SecondaryStatHbox/SecondarySkill.text = "Defence - " + str(secondary_operative_stat)
-	elif operative_class == "Medic":
-		$MainStatHbox/MainSkill.text = "First Aid - " + str(main_operative_stat)
-		$SecondaryStatHbox/SecondarySkill.text = "Combat - " + str(secondary_operative_stat)
-	elif operative_class == "Pilot":
-		$MainStatHbox/MainSkill.text = "Piloting - " + str(main_operative_stat)
-		$SecondaryStatHbox/SecondarySkill.text = "Gunner - " + str(secondary_operative_stat)
+	update_labels()
 
 
 

@@ -10,6 +10,11 @@ extends Control
 	$CardSlots/card_slot5,
 	$CardSlots/card_slot6
 ]
+@onready var guaranteed_role_slots: Dictionary = {
+	$CardSlots/card_slot1: "Assault",
+	$CardSlots/card_slot2: "Medic",
+	$CardSlots/card_slot3: "Pilot"
+}
 var available_slots: Array = []
 var occupied_slots: Array = []
 var cards_in_slots: Dictionary = {}
@@ -32,6 +37,10 @@ func spawn_cards():
 		var card = operator_card.instantiate() as OperativeCard
 		card.is_random_generated = true
 		$Cards.add_child(card)
+		if guaranteed_role_slots.has(slot):
+			card.operative_class = guaranteed_role_slots[slot]
+			card.update_labels()
+			card.change_bg_color()
 		await get_tree().process_frame
 		card.assign_starter_slot(slot)
 		

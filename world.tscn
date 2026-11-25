@@ -148,8 +148,8 @@ operative_class = "Pilot"
 operative_id = 0
 name_is_random = true
 base_scale = 0.545
-piloting = 50
-gunner = 20
+main_operative_stat = 60
+secondary_operative_stat = 30
 
 [node name="operative_card1" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1420810539 instance=ExtResource("6_pkg7o")]
 offset_left = 172.0
@@ -159,8 +159,8 @@ offset_bottom = 834.0
 operative_class = "Medic"
 name_is_random = true
 base_scale = 0.545
-first_aid = 70
-combat = 30
+main_operative_stat = 60
+secondary_operative_stat = 30
 
 [node name="operative_card2" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1721635807 instance=ExtResource("6_pkg7o")]
 offset_left = 350.0
@@ -171,8 +171,8 @@ operative_class = "Medic"
 operative_id = 2
 name_is_random = true
 base_scale = 0.545
-first_aid = 40
-combat = 60
+main_operative_stat = 30
+secondary_operative_stat = 60
 
 [node name="operative_card3" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=2128170742 instance=ExtResource("6_pkg7o")]
 offset_left = 523.0
@@ -182,8 +182,8 @@ offset_bottom = 834.0
 operative_id = 3
 name_is_random = true
 base_scale = 0.545
-attack = 60
-defence = 30
+main_operative_stat = 60
+secondary_operative_stat = 30
 
 [node name="operative_card4" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=499993169 instance=ExtResource("6_pkg7o")]
 offset_left = 688.0
@@ -193,8 +193,8 @@ offset_bottom = 834.0
 operative_id = 4
 name_is_random = true
 base_scale = 0.545
-attack = 60
-defence = 30
+main_operative_stat = 60
+secondary_operative_stat = 30
 
 [node name="operative_card5" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1984609871 instance=ExtResource("6_pkg7o")]
 offset_left = 847.0
@@ -204,8 +204,8 @@ offset_bottom = 834.0
 operative_id = 5
 name_is_random = true
 base_scale = 0.545
-attack = 30
-defence = 60
+main_operative_stat = 30
+secondary_operative_stat = 60
 
 [node name="operative_card6" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1691207208 instance=ExtResource("6_pkg7o")]
 offset_left = 986.0
@@ -215,8 +215,8 @@ offset_bottom = 834.0
 operative_id = 6
 name_is_random = true
 base_scale = 0.545
-attack = 30
-defence = 60
+main_operative_stat = 30
+secondary_operative_stat = 60
 
 [node name="StoreButton" type="Button" parent="UI Scene/CanvasLayer/MainUI" unique_id=1730473097]
 layout_mode = 0
