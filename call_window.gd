@@ -10,15 +10,15 @@ var pilot_total_gunner_stat : int = 0
 var medic_total_first_aid_stat : int = 0
 var medic_total_combat_stat : int = 0
 
-var chosen_av: String
+var chosen_av: String = ""
+var av_maneuverability = 1
+var av_speed = 1
 
 var at_least_one_pilot_seat_occupied = false
 var at_least_one_assault_seat_occupied = false
 var at_least_one_medic_seat_occupied = false
 
 var call_sprite : Texture2D = null
-
-@onready var popup_avs = $Control/MenuBar/PopupMenu
 
 @onready var card_slots: Array = [
 	$HBoxContainer/card_slot, 
@@ -109,26 +109,43 @@ var assault_squad_stats_text : String = "Assault Squad\n\nAssault - " + str(assa
 var pilot_stats_text : String = "Pilot Stats\n\nPiloting - " + str(assault_squad_attack_stat) + "\nGunner - " + str(assault_squad_defence_stat)
 var medic_squad_stats_text : String = "Medic Stats\n\nFist Aid - " + str(assault_squad_attack_stat) + "\nCombat - " + str(assault_squad_defence_stat)
 
-
+@onready var world = get_tree().current_scene
 
 func _ready() -> void:
 	update_labels()
-	
+	get_av_list()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
+func _on_av_button_pressed() -> void:
+	$AVList/AVOptions.visible = not $AVList/AVOptions.visible
+
+func get_av_list():
+	#finds if av type is greater than 0 and unblocks a button to assign an av
+	for button in $AVList/AVOptions.get_children():
+		button.disabled = true
+	var av_list = world.avs_list
+	for av in av_list:
+		if av == "AV-1" and av_list[av] > 0:
+			$AVList/AVOptions/AV1Button.disabled = false
+		elif av == "AV-2" and av_list[av] > 0:
+			$AVList/AVOptions/AV2Button.disabled = false
+		elif av == "AV-3" and av_list[av] > 0:
+			$AVList/AVOptions/AV3Button.disabled = false
+			
+
 func update_labels():
 	assault_squad_stats_text = "Assault Squad\n\nAssault - " + str(assault_squad_attack_stat) + "\nDefence - " + str(assault_squad_defence_stat)
 	pilot_stats_text = "Pilot Stats\n\nPiloting - " + str(pilot_total_piloting_stat) + "\nGunner - " + str(pilot_total_gunner_stat)
 	medic_squad_stats_text = "Medic Stats\n\nFist Aid - " + str(medic_total_first_aid_stat) + "\nCombat - " + str(medic_total_combat_stat)
 	
-	if call_sprite != null:
-		$TextureRect.texture = call_sprite
-	else:
-		pass
+	#if call_sprite != null:
+		#$TextureRect.texture = call_sprite
+	#else:
+		#pass
 	
 	$MissionDebriefBG/mission_debrief_label.text = mission_debrief_text
 	$PatientStatusBG/patient_status_label.text = patient_status_text
@@ -219,3 +236,39 @@ func _on_card_slot_update_stats() -> void:
 	pilot_total_gunner_stat = $HBoxContainer/card_slot.secondary_stat
 	
 	update_labels()
+
+
+func _on_av_1_button_pressed() -> void:
+	if chosen_av != "" and chosen_av != "AV-1":
+		world.avs_list[chosen_av] += 1
+	chosen_av = "AV-1"
+	world.avs_list[chosen_av] -= 1
+	get_av_list()
+	av_maneuverability = 1
+	av_speed = 1
+	$AVList/AVLabel.text = "AV-1 \n\nWorker horse. Low maneuverability, low speed, low price."
+	$AVList/AVOptions.visible = false
+
+
+func _on_av_2_button_pressed() -> void:
+	if chosen_av != "" and chosen_av != "AV-2":
+		world.avs_list[chosen_av] += 1
+	chosen_av = "AV-2"
+	world.avs_list[chosen_av] -= 1
+	get_av_list()
+	av_maneuverability = 3
+	av_speed = 2
+	$AVList/AVLabel.text = "AV-2 \n\nA backbone of every military. Exceptional maneuverability paired with increased speed"
+	$AVList/AVOptions.visible = false
+
+
+func _on_av_3_button_pressed() -> void:
+	if chosen_av != "" and chosen_av != "AV-3":
+		world.avs_list[chosen_av] += 1
+	chosen_av = "AV-3"
+	world.avs_list[chosen_av] -= 1
+	get_av_list()
+	av_maneuverability = 1
+	av_speed = 4
+	$AVList/AVLabel.text = "AV-3 \n\nIt's called a rocket for a reason. Unmatched speed at a cost of low maneuverability"
+	$AVList/AVOptions.visible = false

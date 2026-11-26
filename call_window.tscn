@@ -194,12 +194,70 @@ offset_bottom = 483.0
 theme_override_font_sizes/font_size = 25
 text = "CLOSE"
 
-[node name="Control" type="Control" parent="." unique_id=767607357]
+[node name="AVList" type="Control" parent="." unique_id=767607357]
 anchors_preset = 0
 offset_left = 35.0
-offset_top = 182.0
-offset_right = 249.0
-offset_bottom = 233.0
+offset_top = 51.0
+offset_right = 255.0
+offset_bottom = 167.0
+
+[node name="AVNameLabel" type="Panel" parent="AVList" unique_id=588279498]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 29.0
+offset_right = 214.0
+offset_bottom = 48.0
+
+[node name="AVDescriptionLabel" type="Panel" parent="AVList" unique_id=1390296019]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 56.0
+offset_right = 214.0
+offset_bottom = 185.0
+
+[node name="AVLabel" type="Label" parent="AVList" unique_id=1888232767]
+custom_minimum_size = Vector2(204, 112)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 29.0
+offset_right = 212.0
+offset_bottom = 182.0
+theme_override_constants/paragraph_spacing = -9
+theme_override_font_sizes/font_size = 14
+text = "SELECT AV"
+autowrap_mode = 3
+
+[node name="AVButton" type="Button" parent="AVList" unique_id=225178150]
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 25.0
+theme_override_font_sizes/font_size = 12
+text = "CHOOSE TRANSPORT        V"
+
+[node name="AVOptions" type="VBoxContainer" parent="AVList" unique_id=384359953]
+visible = false
+layout_mode = 0
+offset_top = 29.0
+offset_right = 220.0
+offset_bottom = 136.0
+
+[node name="AV1Button" type="Button" parent="AVList/AVOptions" unique_id=1216917796]
+custom_minimum_size = Vector2(220, 25)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "\"AV-1\" - Speed: 1, Maneuver: 1"
+
+[node name="AV2Button" type="Button" parent="AVList/AVOptions" unique_id=1015565859]
+custom_minimum_size = Vector2(220, 25)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "\"AV-2\" - Speed: 2, Maneuver: 3"
+
+[node name="AV3Button" type="Button" parent="AVList/AVOptions" unique_id=567572284]
+custom_minimum_size = Vector2(220, 25)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "\"AV-2\" - Speed: 4, Maneuver: 1"
 
 [connection signal="update_stats" from="HBoxContainer/card_slot" to="." method="_on_card_slot_update_stats"]
 [connection signal="update_stats" from="HBoxContainer/card_slot2" to="." method="_on_card_slot_update_stats"]
@@ -210,3 +268,7 @@ offset_bottom = 233.0
 [connection signal="update_stats" from="HBoxContainer/card_slot7" to="." method="_on_card_slot_update_stats"]
 [connection signal="pressed" from="SendSquadButton" to="." method="_on_send_squad_button_pressed"]
 [connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="AVList/AVButton" to="." method="_on_av_button_pressed"]
+[connection signal="pressed" from="AVList/AVOptions/AV1Button" to="." method="_on_av_1_button_pressed"]
+[connection signal="pressed" from="AVList/AVOptions/AV2Button" to="." method="_on_av_2_button_pressed"]
+[connection signal="pressed" from="AVList/AVOptions/AV3Button" to="." method="_on_av_3_button_pressed"]
