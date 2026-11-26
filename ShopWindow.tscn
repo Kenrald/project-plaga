@@ -147,8 +147,10 @@ layout_mode = 0
 offset_left = 102.0
 offset_right = 387.0
 offset_bottom = 89.0
-text = "AV-1
-Baseline model"
+theme_override_font_sizes/font_size = 14
+text = "AV-1 - $1000
+Worker horse. Low maneuverability, low speed, low price."
+autowrap_mode = 2
 
 [node name="BuyButton" type="Button" parent="AV/AVImage" unique_id=786990646]
 layout_mode = 0
@@ -188,8 +190,10 @@ layout_mode = 0
 offset_left = 102.0
 offset_right = 387.0
 offset_bottom = 89.0
-text = "AV-1
-Baseline model"
+theme_override_font_sizes/font_size = 14
+text = "AV-2 $2500
+A backbone of every military. Exceptional maneuverability paired with increased speed"
+autowrap_mode = 2
 
 [node name="BuyButton" type="Button" parent="AV/AVImage2" unique_id=743472892]
 layout_mode = 0
@@ -229,8 +233,10 @@ layout_mode = 0
 offset_left = 102.0
 offset_right = 387.0
 offset_bottom = 89.0
-text = "AV-1
-Baseline model"
+theme_override_font_sizes/font_size = 14
+text = "AV-3 $5000
+It's called a rocket for a reason. Unmatched speed at a cost of low maneuverability"
+autowrap_mode = 2
 
 [node name="BuyButton" type="Button" parent="AV/AVImage3" unique_id=1641980697]
 layout_mode = 0
@@ -270,3 +276,9 @@ text = "CLOSE"
 [connection signal="pressed" from="CardSlots/card_slot4/BuyButton" to="." method="_on_buy_button_pressed4"]
 [connection signal="pressed" from="CardSlots/card_slot5/BuyButton" to="." method="_on_buy_button_pressed5"]
 [connection signal="pressed" from="CardSlots/card_slot6/BuyButton" to="." method="_on_buy_button_pressed6"]
+[connection signal="pressed" from="AV/AVImage/BuyButton" to="." method="_on_av1_buy_button_pressed"]
+[connection signal="pressed" from="AV/AVImage/SellButton" to="." method="_on_av1_sell_button_pressed"]
+[connection signal="pressed" from="AV/AVImage2/BuyButton" to="." method="_on_av2_buy_button_pressed"]
+[connection signal="pressed" from="AV/AVImage2/SellButton" to="." method="_on_av2_sell_button_pressed"]
+[connection signal="pressed" from="AV/AVImage3/BuyButton" to="." method="_on_av3_buy_button_pressed"]
+[connection signal="pressed" from="AV/AVImage3/SellButton" to="." method="_on_av3_sell_button_pressed"]
