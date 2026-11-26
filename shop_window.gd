@@ -142,10 +142,12 @@ func _on_av1_buy_button_pressed() -> void:
 
 
 func _on_av1_sell_button_pressed() -> void:
+	if world.avs_list["AV-1"] <= 0:
+		return
 	var av_count = 0
 	for av in world.avs_list.values():
 		av_count += av
-	if av_count >= 1:
+	if av_count >= 2:
 		world.money += 700
 		world.update_money()
 		world.avs_list["AV-1"] -= 1
@@ -162,10 +164,12 @@ func _on_av2_buy_button_pressed() -> void:
 
 
 func _on_av2_sell_button_pressed() -> void:
+	if world.avs_list["AV-2"] <= 0:
+		return
 	var av_count = 0
 	for av in world.avs_list.values():
 		av_count += av
-	if av_count >= 1:
+	if av_count >= 2:
 		world.money += 1500
 		world.update_money()
 		world.avs_list["AV-2"] -= 1
@@ -181,10 +185,13 @@ func _on_av3_buy_button_pressed() -> void:
 
 
 func _on_av3_sell_button_pressed() -> void:
+	if world.avs_list["AV-3"] <= 0:
+		return
 	var av_count = 0
 	for av in world.avs_list.values():
 		av_count += av
-	if av_count >= 1:
+	print(av_count)
+	if av_count >= 2:
 		world.money += 3500
 		world.update_money()
 		world.avs_list["AV-3"] -= 1

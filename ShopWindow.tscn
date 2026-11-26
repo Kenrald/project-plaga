@@ -143,6 +143,7 @@ texture = ExtResource("2_03y44")
 expand_mode = 1
 
 [node name="NameAndDescription" type="Label" parent="AV/AVImage" unique_id=825702891]
+custom_minimum_size = Vector2(285, 89)
 layout_mode = 0
 offset_left = 102.0
 offset_right = 387.0
@@ -186,6 +187,7 @@ texture = ExtResource("2_03y44")
 expand_mode = 1
 
 [node name="NameAndDescription" type="Label" parent="AV/AVImage2" unique_id=1770358919]
+custom_minimum_size = Vector2(285, 89)
 layout_mode = 0
 offset_left = 102.0
 offset_right = 387.0
@@ -229,6 +231,7 @@ texture = ExtResource("2_03y44")
 expand_mode = 1
 
 [node name="NameAndDescription" type="Label" parent="AV/AVImage3" unique_id=612934928]
+custom_minimum_size = Vector2(285, 89)
 layout_mode = 0
 offset_left = 102.0
 offset_right = 387.0
