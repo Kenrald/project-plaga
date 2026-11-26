@@ -3,6 +3,11 @@ extends Node
 var operative_card_scene : PackedScene = preload("res://operative_card.tscn")
 var current_operative_id = 7
 var selected_slot_id = 0
+var avs_list: Dictionary[String, int] = {
+	"AV-1": 1,
+	"AV-2": 0,
+	"AV-3": 1
+}
 
 @export var money: int = 1000
 
