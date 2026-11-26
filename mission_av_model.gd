@@ -10,6 +10,10 @@ var distance_to_mission
 var pilot_experience: int
 var pilot_experience_modifier: float
 
+var av_stats: Dictionary
+var av_speed
+var av_maneuverability
+
 var total_fly_time: int
 
 
@@ -18,7 +22,8 @@ signal av_returned()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	av_speed = av_stats["av_speed"]
+	av_maneuverability = av_stats["av_maneuverability"]
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -53,22 +58,25 @@ func fly_to(mission_position: Vector3, floating_value):
 	#liftoff
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", takeoff_target, float(takeoff_landing_time - pilot_experience_modifier))
-	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, float(5 - pilot_experience_modifier))
+	tween.tween_property(self, "global_position", takeoff_target, float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
+	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
 	
 	tween.chain()
 	#travel to misison
 	tween.set_trans(Tween.TRANS_SINE)
-	tween.set_ease(Tween.EASE_IN_OUT)
+	if av_stats["av_model"] == "AV-3":
+		tween.set_ease(Tween.EASE_OUT)
+	else:
+		tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property(self, "global_position", flight_target, flight_time)
+	tween.tween_property(self, "global_position", flight_target, flight_time / av_speed)
 
 	tween.chain()
 	#landing
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float(takeoff_landing_time - pilot_experience_modifier))
+	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
 	await tween.finished
 	
 	av_arrived.emit(total_fly_time)
@@ -101,22 +109,25 @@ func fly_back(hq_position, floating_value):
 	#liftoff
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", takeoff_target, float(takeoff_landing_time - pilot_experience_modifier))
-	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, float(5 - pilot_experience_modifier))
+	tween.tween_property(self, "global_position", takeoff_target, float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
+	tween.parallel().tween_property(self, "global_rotation:y", final_yaw, float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
 	
 	tween.chain()
 	#travel to misison
 	tween.set_trans(Tween.TRANS_SINE)
-	tween.set_ease(Tween.EASE_IN_OUT)
+	if av_stats["av_model"] == "AV-3":
+		tween.set_ease(Tween.EASE_OUT)
+	else:
+		tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property(self, "global_position", flight_target, flight_time)
+	tween.tween_property(self, "global_position", flight_target, flight_time / av_speed)
 
 	tween.chain()
 	#landing
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	tween.tween_property(self, "global_position", flight_target - Vector3(0, flight_height, 0), float(takeoff_landing_time - pilot_experience_modifier))
+	tween.tween_property(self, "global_position", flight_target - Vector3(0, flight_height, 0), float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
 	await tween.finished
 	
 	av_returned.emit()

@@ -11,8 +11,11 @@ var medic_total_first_aid_stat : int = 0
 var medic_total_combat_stat : int = 0
 
 var chosen_av: String = ""
-var av_maneuverability = 1
-var av_speed = 1
+var av_stats: Dictionary = {
+	"av_maneuverability": 1,
+	"av_speed": 1,
+	"av_model": null
+}
 
 var at_least_one_pilot_seat_occupied = false
 var at_least_one_assault_seat_occupied = false
@@ -100,7 +103,7 @@ var seats: Dictionary = {
 }
 
 signal close_requested
-signal send_squad_requested(team_data: Dictionary, seats_data: Dictionary)
+signal send_squad_requested(team_data: Dictionary, seats_data: Dictionary, av_data: Dictionary)
 
 #all text
 var mission_debrief_text : String = "No text detected"
@@ -185,7 +188,7 @@ func _on_send_squad_button_pressed() -> void:
 
 	
 
-	send_squad_requested.emit(team_data, seats)
+	send_squad_requested.emit(team_data, seats, av_stats)
 	print("Отправлена информация 123: " + str(seats))
 	queue_free()
 
@@ -244,8 +247,9 @@ func _on_av_1_button_pressed() -> void:
 	chosen_av = "AV-1"
 	world.avs_list[chosen_av] -= 1
 	get_av_list()
-	av_maneuverability = 1
-	av_speed = 1
+	av_stats["av_maneuverability"] = 1
+	av_stats["av_speed"] = 1
+	av_stats["av_model"] = "AV-1"
 	$AVList/AVLabel.text = "AV-1 \n\nWorker horse. Low maneuverability, low speed, low price."
 	$AVList/AVOptions.visible = false
 
@@ -256,8 +260,9 @@ func _on_av_2_button_pressed() -> void:
 	chosen_av = "AV-2"
 	world.avs_list[chosen_av] -= 1
 	get_av_list()
-	av_maneuverability = 3
-	av_speed = 2
+	av_stats["av_maneuverability"] = 3
+	av_stats["av_speed"] = 2
+	av_stats["av_model"] = "AV-2"
 	$AVList/AVLabel.text = "AV-2 \n\nA backbone of every military. Exceptional maneuverability paired with increased speed"
 	$AVList/AVOptions.visible = false
 
@@ -268,7 +273,8 @@ func _on_av_3_button_pressed() -> void:
 	chosen_av = "AV-3"
 	world.avs_list[chosen_av] -= 1
 	get_av_list()
-	av_maneuverability = 1
-	av_speed = 4
+	av_stats["av_maneuverability"] = 1
+	av_stats["av_speed"] = 4
+	av_stats["av_model"] = "AV-3"
 	$AVList/AVLabel.text = "AV-3 \n\nIt's called a rocket for a reason. Unmatched speed at a cost of low maneuverability"
 	$AVList/AVOptions.visible = false

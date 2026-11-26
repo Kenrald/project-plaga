@@ -59,9 +59,9 @@ func _on_call_marker_selected(description: String, patient_status: String, image
 	get_tree().paused = true
 	PhysicsServer2D.set_active(true)
 
-func on_send_squad_requested(team_data: Dictionary, seats_data: Dictionary, marker: Node3D, window: Control):
+func on_send_squad_requested(team_data: Dictionary, seats_data: Dictionary, av_data: Dictionary, marker: Node3D, window: Control):
 	
-	marker.dispatch_team(team_data, seats_data)
+	marker.dispatch_team(team_data, seats_data, av_data)
 	
 	#sends all cards in the call window back in hand and marks them as blocked
 	for node in get_tree().get_nodes_in_group("operatives_selected_for_mission"):

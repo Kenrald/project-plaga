@@ -72,7 +72,7 @@ func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: 
 	and event.pressed:
 		selected.emit("sosi", "bibu", image, self)
 
-func dispatch_team(team_data: Dictionary, seats_data):
+func dispatch_team(team_data: Dictionary, seats_data, av_data):
 	var hq_coordinates = $"../../other_marker_collection/HQ_Marker".global_position
 	var mission_coordinates = global_position
 	var av_model_instance = av_model.instantiate()
@@ -96,6 +96,7 @@ func dispatch_team(team_data: Dictionary, seats_data):
 	else:
 		av_model_instance.pilot_experience = pilot_skill
 	
+	av_model_instance.av_stats = av_data
 	av_model_instance.mission_coordinates = global_position
 	av_model_instance.av_arrived.connect(on_av_arrived)
 	av_model_instance.av_returned.connect(on_av_returned)
