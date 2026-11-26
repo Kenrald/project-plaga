@@ -201,18 +201,6 @@ offset_top = 182.0
 offset_right = 249.0
 offset_bottom = 233.0
 
-[node name="MenuBar" type="MenuBar" parent="Control" unique_id=1477078153]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 40.0
-
-[node name="PopupMenu" type="PopupMenu" parent="Control/MenuBar" unique_id=485781016]
-oversampling_override = 1.0
-title = "123123123"
-size = Vector2i(300, 100)
-shrink_width = false
-
 [connection signal="update_stats" from="HBoxContainer/card_slot" to="." method="_on_card_slot_update_stats"]
 [connection signal="update_stats" from="HBoxContainer/card_slot2" to="." method="_on_card_slot_update_stats"]
 [connection signal="update_stats" from="HBoxContainer/card_slot3" to="." method="_on_card_slot_update_stats"]

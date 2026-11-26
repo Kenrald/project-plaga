@@ -113,31 +113,12 @@ var medic_squad_stats_text : String = "Medic Stats\n\nFist Aid - " + str(assault
 
 func _ready() -> void:
 	update_labels()
-	popup_avs.shrink_width = false
-	popup_avs.size.x = 300
-	populate_popup_avs_menu()
 	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
-func populate_popup_avs_menu():
-	var world_scene = get_tree().current_scene
-	popup_avs.id_pressed.connect(on_popup_pressed)
-	if world_scene == null:
-		return
-	for av_name in world_scene.avs_list.keys():
-		var count = world_scene.avs_list[av_name]
-		popup_avs.add_item("%s - %d" % [av_name, count])
-		var index = popup_avs.item_count - 1
-		popup_avs.set_item_disabled(index, count == 0)
-		
-func on_popup_pressed(index: int) -> void:
-	var item_text = popup_avs.get_item_text(index)
-	var selected_av_name = item_text.split(" -")[0]
-	$Control/MenuBar/PopupMenu.title = selected_av_name
 
 func update_labels():
 	assault_squad_stats_text = "Assault Squad\n\nAssault - " + str(assault_squad_attack_stat) + "\nDefence - " + str(assault_squad_defence_stat)
