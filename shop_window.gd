@@ -131,14 +131,17 @@ func _on_buy_button_pressed6() -> void:
 	buy_button(cards_in_slots[$CardSlots/card_slot6], $CardSlots/card_slot6/BuyButton)
 	
 
-
-
+func update_avs_labels():
+	$AV/AVImage/HaveCounter.text = str(world.avs_list["AV-1"])
+	$AV/AVImage2/HaveCounter.text = str(world.avs_list["AV-2"])
+	$AV/AVImage3/HaveCounter.text = str(world.avs_list["AV-3"])
+	
 func _on_av1_buy_button_pressed() -> void:
 	if world.money >= 1000:
 		world.money -= 1000
 		world.update_money()
 		world.avs_list["AV-1"] += 1
-		$AV/AVImage/HaveCounter.text = str(world.avs_list["AV-1"])
+		update_avs_labels()
 
 
 func _on_av1_sell_button_pressed() -> void:
@@ -151,8 +154,7 @@ func _on_av1_sell_button_pressed() -> void:
 		world.money += 700
 		world.update_money()
 		world.avs_list["AV-1"] -= 1
-		$AV/AVImage/HaveCounter.text = str(world.avs_list["AV-1"])
-
+		update_avs_labels()
 
 
 func _on_av2_buy_button_pressed() -> void:
@@ -160,7 +162,7 @@ func _on_av2_buy_button_pressed() -> void:
 		world.money -= 2500
 		world.update_money()
 		world.avs_list["AV-2"] += 1
-		$AV/AVImage2/HaveCounter.text = str(world.avs_list["AV-2"])
+		update_avs_labels()
 
 
 func _on_av2_sell_button_pressed() -> void:
@@ -173,7 +175,7 @@ func _on_av2_sell_button_pressed() -> void:
 		world.money += 1500
 		world.update_money()
 		world.avs_list["AV-2"] -= 1
-		$AV/AVImage2/HaveCounter.text = str(world.avs_list["AV-2"])
+		update_avs_labels()
 
 
 func _on_av3_buy_button_pressed() -> void:
@@ -181,7 +183,7 @@ func _on_av3_buy_button_pressed() -> void:
 		world.money -= 5000
 		world.update_money()
 		world.avs_list["AV-3"] += 1
-		$AV/AVImage3/HaveCounter.text = str(world.avs_list["AV-3"])
+		update_avs_labels()
 
 
 func _on_av3_sell_button_pressed() -> void:
@@ -195,4 +197,4 @@ func _on_av3_sell_button_pressed() -> void:
 		world.money += 3500
 		world.update_money()
 		world.avs_list["AV-3"] -= 1
-		$AV/AVImage3/HaveCounter.text = str(world.avs_list["AV-3"])
+		update_avs_labels()

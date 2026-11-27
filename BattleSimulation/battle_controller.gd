@@ -1,0 +1,115 @@
+extends Node
+
+var combatants: Array = []
+var friendly_combatants: Array = []
+var enemy_combatants: Array = []
+
+var battle_ended = false
+
+@onready var battle_log = $"../BattleUI/LogBG/Log"
+@onready var log_timer = $LogTimer
+
+@export var log_message_delay = 0.25
+
+var log_queue: Array[Dictionary] = []
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	log_timer.one_shot = true
+	log_timer.timeout.connect(_on_log_timer_timeout)
+	
+	var alex = CombatantState.new("Alex", &"player", 100, 5, 10, 30, {}, 1)
+	var caterina = CombatantState.new("Caterina", &"player", 80, 10, 15, 15, {}, 2)
+	var bandit = CombatantState.new("Bandit", &"enemy", 100, 5, 40, 20, {}, 1.5)
+
+	combatants.append(alex)
+	combatants.append(caterina)
+	combatants.append(bandit)
+	
+	for fighter: CombatantState in combatants:
+		if fighter.side == &"player":
+			friendly_combatants.append(fighter)
+			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the friendly side!"), Color.LIGHT_GREEN)
+		elif fighter.side == &"enemy":
+			enemy_combatants.append(fighter)
+			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the enemy side!"), Color.TOMATO)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	check_if_alive()
+	
+	if battle_ended == false:
+		for fighter: CombatantState in combatants:
+			if fighter.is_alive() == false:
+				continue
+			
+			if fighter.cooldown_left > 0.0:
+				fighter.cooldown_left = maxf(0.0, fighter.cooldown_left - delta)
+			
+			if fighter.cooldown_left > 0.0:
+				continue
+			
+			var target = find_target_for(fighter)
+			if target == null:
+				queue_log_message("\nBattle ended!", Color.GOLD)
+				battle_ended = true
+				continue
+			target.take_damage(fighter.attack)
+			if fighter.side == &"player":
+				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.LIGHT_GREEN)
+			elif fighter.side == &"enemy":
+				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.TOMATO)
+			fighter.cooldown_left = fighter.action_cooldown
+		
+func find_target_for(combatant) -> CombatantState:
+	var possible_targets: Array[CombatantState] = []
+	
+	if combatant.side == &"enemy":
+		for fighter in friendly_combatants:
+			possible_targets.append(fighter)
+	elif combatant.side == &"player":
+		for fighter in enemy_combatants:
+			possible_targets.append(fighter)
+	
+	if possible_targets.is_empty() == true:
+		return null
+	for target in possible_targets:
+		if target.health <= combatant.attack:
+			return target
+	return possible_targets.pick_random()
+
+func check_if_alive():
+	for combatant in combatants:
+		var is_alive = combatant.is_alive()
+		if is_alive == false:
+			queue_log_message(str("\n" + combatant.display_name + " has died!"), Color.DARK_RED)
+			combatants.erase(combatant)
+			if combatant.side == &"player":
+				friendly_combatants.erase(combatant)
+			elif combatant.side == &"enemy":
+				enemy_combatants.erase(combatant)
+
+func queue_log_message(message: String, color: Color):
+	log_queue.append({"message": message, "color": color})
+	
+	if log_timer.is_stopped() == true:
+		show_next_log_message()
+		
+func show_next_log_message():
+	if log_queue.is_empty() == true:
+		return
+		
+	var entry: Dictionary = log_queue.pop_front()
+	add_log_message(entry["message"], entry["color"])
+	
+
+	log_timer.start(log_message_delay)
+
+func _on_log_timer_timeout():
+	show_next_log_message()
+
+func add_log_message(message: String, color: Color):
+	battle_log.push_color(color)
+	battle_log.add_text(message)
+	battle_log.pop()

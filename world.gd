@@ -36,6 +36,7 @@ func spawn_cards_in_slots():
 func _on_store_button_pressed() -> void:
 	get_tree().paused = true
 	var tween = get_tree().create_tween()
+	$"UI Scene/CanvasLayer/MainUI/ShopWindow".update_avs_labels()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property($"UI Scene/CanvasLayer/MainUI/ShopWindow", "global_position", Vector2(70, 0), 0.4).set_trans(Tween.TRANS_EXPO)
 	tween.chain()
