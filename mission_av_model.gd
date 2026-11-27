@@ -27,7 +27,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func fly_to(mission_position: Vector3, floating_value):
@@ -47,7 +47,7 @@ func fly_to(mission_position: Vector3, floating_value):
 	var flight_target = mission_position + Vector3.UP * flight_height
 	var flight_time = global_position.distance_to(flight_target) / flight_speed
 	
-	total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
+	#total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
 	
 	var tween = create_tween()
 	
@@ -98,7 +98,7 @@ func fly_back(hq_position, floating_value):
 	var flight_target = hq_position + Vector3.UP * flight_height
 	var flight_time = global_position.distance_to(flight_target) / flight_speed
 	
-	total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
+	#total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
 	
 	var tween = create_tween()
 	

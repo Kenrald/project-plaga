@@ -1,26 +1,37 @@
 extends Camera3D
 
 var rotating := false
-var sensitivity = 0.005
+@export var sensitivity = 0.005
+@export var pitch_smoothing = 15.0
+var target_pitch = 0.0
+
 var camera_speed = 3
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	target_pitch = rotation.x
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	mouse_movement(delta)
+	var blend := 1.0 - exp(-pitch_smoothing * delta)
+	rotation.x = lerp_angle(rotation.x, target_pitch, blend)
 
 func mouse_movement(delta):
 	var camera_basis = get_parent().global_transform.basis
 	
 	
-	if Input.is_action_just_pressed("mouse_scroll_up") and position.y < 1.6:
+	if Input.is_action_just_pressed("mouse_scroll_up") and position.y < 15.6:
 		position.y += 0.1
+		position.z += 0.3
+		camera_speed += 0.2
 	if Input.is_action_just_pressed("mouse_scroll_down") and position.y > 0.2:
 		position.y -= 0.1
+		position.z -= 0.3
+		camera_speed -= 0.2
 		
 	var forward = -camera_basis.z
 	forward.y = 0
@@ -42,6 +53,14 @@ func mouse_movement(delta):
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and rotating == true:
 		get_parent().rotate_y(-event.relative.x * sensitivity)
+		
+		target_pitch -= event.screen_relative.y * sensitivity
+		target_pitch = clamp(
+			target_pitch,
+			deg_to_rad(-80),
+			deg_to_rad(80)
+		)
+
 
 	if Input.is_action_just_pressed("middle_mouse"):
 		rotating = true

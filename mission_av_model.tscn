@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dceofmrd16fun" path="res://mission_av_model.gd" id="1_2asum"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
-albedo_color = Color(0, 0, 0, 1)
+albedo_color = Color(0.24115604, 0.24115604, 0.24115604, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_yf5fn")
