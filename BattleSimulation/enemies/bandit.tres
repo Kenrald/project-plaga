@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cytyoibv1frnh"]
+
+[ext_resource type="Script" uid="uid://dshb41h13hh74" path="res://BattleSimulation/enemies/enemy_definition.gd" id="1_ldro4"]
+[ext_resource type="Resource" uid="uid://de32ixknwigji" path="res://Items/Weapons/pistol.tres" id="2_h7bii"]
+
+[resource]
+script = ExtResource("1_ldro4")
+weapon = ExtResource("2_h7bii")
+metadata/_custom_type_script = "uid://dshb41h13hh74"

@@ -4,9 +4,36 @@ const ASSAULT_RIFLE: WeaponDefiniton = preload("res://Items/Weapons/assault_rifl
 const SHOTGUN: WeaponDefiniton = preload("res://Items/Weapons/shotgun.tres")
 const PISTOL: WeaponDefiniton = preload("res://Items/Weapons/pistol.tres")
 
+const bandit: EnemyDefinition = preload("res://BattleSimulation/enemies/bandit.tres")
+
+const BANDIT_NICKNAMES: Array[String] = [
+	"Rusty",
+	"Knuckles",
+	"One-Eye",
+	"Ratface",
+	"Sly",
+	"Viper",
+	"Blacktooth",
+	"Crow",
+	"Scar",
+	"Grim",
+	"Weasel",
+	"Mad Dog",
+	"Shiv",
+	"Dusty",
+	"Ironjaw",
+	"Bitter",
+	"Cinder",
+	"Two-Coins",
+	"Deadeye",
+	"Gutter"
+]
+
 var combatants: Array = []
 var friendly_combatants: Array = []
 var enemy_combatants: Array = []
+var sections: Dictionary = {}
+var current_section: int = 1
 
 var battle_ended = false
 
@@ -25,8 +52,9 @@ func _ready() -> void:
 
 func start_battle(new_combatants: Array[CombatantState]):
 	combatants = new_combatants
+	for enemy in sections[current_section] - 1:
+		combatants.append(add_enemy(bandit))
 	for fighter: CombatantState in combatants:
-		print("combatant added")
 		if fighter.side == &"player":
 			friendly_combatants.append(fighter)
 			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the friendly side!"), Color.LIGHT_GREEN)
@@ -34,6 +62,12 @@ func start_battle(new_combatants: Array[CombatantState]):
 			enemy_combatants.append(fighter)
 			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the enemy side!"), Color.TOMATO)
 	queue_log_message("\nBattle started", Color.ALICE_BLUE)
+
+func add_enemy(definition: EnemyDefinition) -> CombatantState:
+	var rolled_health = randi_range(definition.min_health, definition.max_health)
+	var rolled_attack = randi_range(definition.min_attack, definition.max_attack)
+	var enemy_state = CombatantState.new(BANDIT_NICKNAMES.pick_random(), &"enemy", rolled_health, 10, 10, definition.weapon)
+	return enemy_state
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

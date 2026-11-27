@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://6jchygsxintq" path="res://operative_card.tscn" id="6_pkg7o"]
 [ext_resource type="Script" uid="uid://brdarrknjbpo1" path="res://call_handler.gd" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="8_ioo17"]
+[ext_resource type="Resource" uid="uid://l5llpmpx8quq" path="res://Items/Weapons/shotgun.tres" id="8_k3n1d"]
 [ext_resource type="Resource" uid="uid://dpbd4y6cosfrb" path="res://quest resources/FirstQuest/first_rescue_new.tres" id="9_wse8f"]
 [ext_resource type="Resource" uid="uid://b6on22e8ugla3" path="res://quest resources/FirstQuest/second_rescue.tres" id="10_wse8f"]
 
@@ -191,10 +192,11 @@ offset_left = 688.0
 offset_top = 629.0
 offset_right = 838.0
 offset_bottom = 834.0
+operative_weapon = ExtResource("8_k3n1d")
 operative_id = 4
 name_is_random = true
 base_scale = 0.545
-main_operative_stat = 60
+main_operative_stat = 61
 secondary_operative_stat = 30
 
 [node name="operative_card5" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1984609871 instance=ExtResource("6_pkg7o")]

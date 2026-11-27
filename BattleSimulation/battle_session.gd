@@ -1,6 +1,7 @@
 extends Node
 
 var sections: int = 1
+var sections_enemies: Dictionary[int, int] = {1: 3}
 var patient_status: int = 100
 var enemy_count: int = 1
 var kill_count: int = 0
@@ -18,7 +19,8 @@ func _ready() -> void:
 			continue
 		var operator = CombatantState.new(operative["name"], &"player", operative["health"], 10, 10, operative["weapon"])
 		combatant_list.append(operator)
-	
+		
+	$BattleController.sections = sections_enemies
 	$BattleController.start_battle(combatant_list)
 
 
