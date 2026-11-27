@@ -160,6 +160,8 @@ func update_labels():
 
 
 func _on_close_button_pressed() -> void:
+	if chosen_av != "":
+		world.avs_list[chosen_av] += 1
 	get_tree().paused = false
 	close_requested.emit()
 	queue_free()
@@ -222,7 +224,7 @@ func _on_card_slot_update_stats() -> void:
 	else:
 		at_least_one_medic_seat_occupied = false
 		
-	if at_least_one_pilot_seat_occupied == true and at_least_one_assault_seat_occupied == true and at_least_one_medic_seat_occupied == true:
+	if at_least_one_pilot_seat_occupied == true and at_least_one_assault_seat_occupied == true and at_least_one_medic_seat_occupied == true and av_stats["av_model"] != null:
 		$SendSquadButton.disabled = false
 		
 	medic_total_first_aid_stat = $HBoxContainer/card_slot6.main_stat + ($HBoxContainer/card_slot7.main_stat / 2)
@@ -252,6 +254,7 @@ func _on_av_1_button_pressed() -> void:
 	av_stats["av_model"] = "AV-1"
 	$AVList/AVLabel.text = "AV-1 \n\nWorker horse. Low maneuverability, low speed, low price."
 	$AVList/AVOptions.visible = false
+	_on_card_slot_update_stats()
 
 
 func _on_av_2_button_pressed() -> void:
@@ -265,7 +268,7 @@ func _on_av_2_button_pressed() -> void:
 	av_stats["av_model"] = "AV-2"
 	$AVList/AVLabel.text = "AV-2 \n\nA backbone of every military. Exceptional maneuverability paired with increased speed"
 	$AVList/AVOptions.visible = false
-
+	_on_card_slot_update_stats()
 
 func _on_av_3_button_pressed() -> void:
 	if chosen_av != "" and chosen_av != "AV-3":
@@ -278,3 +281,4 @@ func _on_av_3_button_pressed() -> void:
 	av_stats["av_model"] = "AV-3"
 	$AVList/AVLabel.text = "AV-3 \n\nIt's called a rocket for a reason. Unmatched speed at a cost of low maneuverability"
 	$AVList/AVOptions.visible = false
+	_on_card_slot_update_stats()

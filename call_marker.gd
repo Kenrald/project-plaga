@@ -8,10 +8,12 @@ signal selected(description: String, patient_status: String, image: Texture2D, m
 var assigned_marker : Marker3D
 
 @onready var text_label = $VisualAnchor/IconViewport/MarkerUI/Label
+@onready var world = get_tree().current_scene
 
 var quest_window = preload("res://mission_quest_window.tscn")
 var av_model : PackedScene = preload("res://mission_av_model.tscn")
 var av_model_child
+var av_stats
 
 var call_definition: CallDefinition
 
@@ -76,6 +78,7 @@ func dispatch_team(team_data: Dictionary, seats_data, av_data):
 	var hq_coordinates = $"../../other_marker_collection/HQ_Marker".global_position
 	var mission_coordinates = global_position
 	var av_model_instance = av_model.instantiate()
+	av_stats = av_data
 	
 	$Timer.paused = true
 	dispatched_team = team_data
@@ -162,6 +165,8 @@ func on_av_returned():
 		card.remove_from_group("operatives_selected_for_mission")
 		card.card_block()
 		print("Оперативник разблокирован: ", seat_key)
+		var av_model_name = av_stats["av_model"]
+		world.avs_list[av_model_name] += 1
 	queue_free()
 
 func on_finished_quest():

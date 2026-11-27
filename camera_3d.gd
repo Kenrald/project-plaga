@@ -24,7 +24,7 @@ func mouse_movement(delta):
 	var camera_basis = get_parent().global_transform.basis
 	
 	
-	if Input.is_action_just_pressed("mouse_scroll_up") and position.y < 15.6:
+	if Input.is_action_just_pressed("mouse_scroll_up") and position.y < 0.6:
 		position.y += 0.1
 		position.z += 0.3
 		camera_speed += 0.2
@@ -57,8 +57,8 @@ func _input(event: InputEvent) -> void:
 		target_pitch -= event.screen_relative.y * sensitivity
 		target_pitch = clamp(
 			target_pitch,
-			deg_to_rad(-80),
-			deg_to_rad(80)
+			deg_to_rad(-40),
+			deg_to_rad(10)
 		)
 
 

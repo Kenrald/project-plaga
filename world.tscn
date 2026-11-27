@@ -37,27 +37,6 @@ transform = Transform3D(0.255, 0, 0, 0, 0.7177039, 0, 0, 0, 0.255, -4.248214, 0.
 [node name="building_block5" parent="buildings" unique_id=821995852 instance=ExtResource("2_aqk2v")]
 transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -4.21373, 0.61394876, 1.388517)
 
-[node name="building_block13" parent="buildings" unique_id=1275468576 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -20.263058, 0.61394876, 1.388517)
-
-[node name="building_block14" parent="buildings" unique_id=898141406 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -20.263058, 0.61394876, -2.75072)
-
-[node name="building_block15" parent="buildings" unique_id=1925932912 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -31.809233, 0.61394876, -2.75072)
-
-[node name="building_block16" parent="buildings" unique_id=2104604722 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -31.809233, 0.61394876, -15.615586)
-
-[node name="building_block17" parent="buildings" unique_id=1260164088 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -21.706617, 0.61394876, -15.615586)
-
-[node name="building_block18" parent="buildings" unique_id=963134444 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -21.706617, 0.61394876, -29.819874)
-
-[node name="building_block19" parent="buildings" unique_id=1933130490 instance=ExtResource("2_aqk2v")]
-transform = Transform3D(0.40575212, 0, 0, 0, 1.3040082, 0, 0, 0, 0.30341834, -12.550533, 0.61394876, -29.819874)
-
 [node name="building_block10" parent="buildings" unique_id=1284758498 instance=ExtResource("2_aqk2v")]
 transform = Transform3D(0.40575212, 0, 0, 0, 1.0458184, 0, 0, 0, 0.30341834, -3.6570725, 0.44243068, 1.388517)
 
@@ -83,27 +62,6 @@ transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, 0.03
 
 [node name="Marker3D" type="Marker3D" parent="mission_marker_collection" unique_id=1622625611]
 transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.664537, 1.537084, 3.3458128)
-
-[node name="Marker3D9" type="Marker3D" parent="mission_marker_collection" unique_id=828414430]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -20.259476, 1.2696797, 1.4021419)
-
-[node name="Marker3D10" type="Marker3D" parent="mission_marker_collection" unique_id=1895795698]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -20.259476, 1.2696797, -2.7684197)
-
-[node name="Marker3D11" type="Marker3D" parent="mission_marker_collection" unique_id=1237603103]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -31.800097, 1.2696797, -2.7684197)
-
-[node name="Marker3D12" type="Marker3D" parent="mission_marker_collection" unique_id=1196142827]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -31.800097, 1.2696797, -15.617552)
-
-[node name="Marker3D13" type="Marker3D" parent="mission_marker_collection" unique_id=1123058119]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -21.771746, 1.2696797, -15.644781)
-
-[node name="Marker3D14" type="Marker3D" parent="mission_marker_collection" unique_id=688536934]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -21.771746, 1.2696797, -29.819613)
-
-[node name="Marker3D15" type="Marker3D" parent="mission_marker_collection" unique_id=1717584173]
-transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -12.553648, 1.2696797, -29.819613)
 
 [node name="Marker3D2" type="Marker3D" parent="mission_marker_collection" unique_id=1601280539]
 transform = Transform3D(0.24165732, 0, 0, 0, 1.847025, 0, 0, 0, 0.30341828, -3.664537, 1.2663832, 2.555151)
