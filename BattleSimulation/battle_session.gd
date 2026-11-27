@@ -1,7 +1,7 @@
 extends Node
 
 var sections: int = 1
-var sections_enemies: Dictionary[int, int] = {1: 3}
+var sections_enemies: Dictionary[int, int] = {1: 3, 2: 5}
 var patient_status: int = 100
 var enemy_count: int = 1
 var kill_count: int = 0
@@ -15,9 +15,9 @@ func _ready() -> void:
 	$BattleController.queue_log_message(str("\n------------------"), Color.ALICE_BLUE)
 	
 	for operative in operative_list:
-		if operative["role"] == "Pilot" or operative["role"] == null:
+		if operative["role"] == "Pilot" or operative["role"] == null or operative == null:
 			continue
-		var operator = CombatantState.new(operative["name"], &"player", operative["health"], 10, 10, operative["weapon"])
+		var operator = CombatantState.new(operative["name"], &"player", operative["health"], 10, 10, operative["main_skill"], operative["weapon"])
 		combatant_list.append(operator)
 		
 	$BattleController.sections = sections_enemies

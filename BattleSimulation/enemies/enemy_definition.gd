@@ -9,4 +9,7 @@ extends Resource
 @export var min_attack: int = 5
 @export var max_attack: int = 15
 
+@export var min_reflex: int = 10
+@export var max_reflex: int = 60
+
 @export var weapon: WeaponDefiniton

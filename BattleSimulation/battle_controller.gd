@@ -40,7 +40,7 @@ var battle_ended = false
 @onready var battle_log = $"../BattleUI/LogBG/Log"
 @onready var log_timer = $LogTimer
 
-@export var log_message_delay = 0.15
+@export var log_message_delay = 0.05
 
 var log_queue: Array[Dictionary] = []
 
@@ -51,22 +51,41 @@ func _ready() -> void:
 	queue_log_message("\nBattle controller loaded", Color.ALICE_BLUE)
 
 func start_battle(new_combatants: Array[CombatantState]):
-	combatants = new_combatants
+	combatants += new_combatants
 	for enemy in sections[current_section] - 1:
 		combatants.append(add_enemy(bandit))
 	for fighter: CombatantState in combatants:
 		if fighter.side == &"player":
 			friendly_combatants.append(fighter)
-			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the friendly side!"), Color.LIGHT_GREEN)
+			#queue_log_message(str("\n" + fighter.display_name + " joined the fight on the friendly side!"), Color.LIGHT_GREEN)
 		elif fighter.side == &"enemy":
 			enemy_combatants.append(fighter)
-			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the enemy side!"), Color.TOMATO)
+			#queue_log_message(str("\n" + fighter.display_name + " joined the fight on the enemy side!"), Color.TOMATO)
 	queue_log_message("\nBattle started", Color.ALICE_BLUE)
 
+func start_new_section():
+	var next_section = current_section
+	next_section += 1
+	if sections.has(next_section) == false:
+		queue_log_message("\n All sections cleared!", Color.GOLD)
+		battle_ended = true
+		return
+	current_section = next_section
+	battle_ended = false
+	queue_log_message("\nStarting a new section!", Color.ALICE_BLUE)
+	spawn_enemies(sections[current_section], bandit)
+	start_battle([])
+
+func spawn_enemies(number, type):
+	for i in number - 1:
+		combatants.append(add_enemy(type))
+	
+	
 func add_enemy(definition: EnemyDefinition) -> CombatantState:
 	var rolled_health = randi_range(definition.min_health, definition.max_health)
 	var rolled_attack = randi_range(definition.min_attack, definition.max_attack)
-	var enemy_state = CombatantState.new(BANDIT_NICKNAMES.pick_random(), &"enemy", rolled_health, 10, 10, definition.weapon)
+	var rolled_reflex = randi_range(definition.min_reflex, definition.max_reflex)
+	var enemy_state = CombatantState.new(BANDIT_NICKNAMES.pick_random(), &"enemy", rolled_health, 10, 10, rolled_reflex, definition.weapon)
 	return enemy_state
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -95,16 +114,20 @@ func _process(delta: float) -> void:
 			elif fighter.side == &"enemy":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.TOMATO)
 			fighter.cooldown_left = fighter.action_cooldown
+	elif battle_ended == true and current_section != sections.size():
+		start_new_section()
 		
 func find_target_for(combatant) -> CombatantState:
 	var possible_targets: Array[CombatantState] = []
 	
 	if combatant.side == &"enemy":
 		for fighter in friendly_combatants:
-			possible_targets.append(fighter)
+			if fighter.is_alive() == true:
+				possible_targets.append(fighter)
 	elif combatant.side == &"player":
 		for fighter in enemy_combatants:
-			possible_targets.append(fighter)
+			if fighter.is_alive() == true:
+				possible_targets.append(fighter)
 	
 	if possible_targets.is_empty() == true:
 		return null
