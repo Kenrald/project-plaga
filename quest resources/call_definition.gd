@@ -3,7 +3,8 @@ extends Resource
 
 enum CallType {
 	QUEST,
-	STAT_CHECK
+	STAT_CHECK,
+	AUTOBATTLER
 }
 
 @export var call_type: CallType = CallType.QUEST

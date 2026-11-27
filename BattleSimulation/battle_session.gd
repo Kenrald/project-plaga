@@ -6,31 +6,20 @@ var enemy_count: int = 1
 var kill_count: int = 0
 var enemy_type = "default"
 
-var operative_list: Array = []
-var operative_stats: Dictionary = {
-	"name" = null,
-	"role" = null,
-	"main_stat" = null,
-	"secondary_stat" = null,
-	"attack" = null,
-	"defence" = null,
-	"armor" = null,
-	"weapon" = null
-}
-var enemy_stats: Dictionary = {
-	"name" = null,
-	"attack" = null,
-	"defence" = null,
-	"weapon" = null,
-	"armor" = null
-}
-
-
+var operative_list: Array[Dictionary] = []
+var combatant_list: Array[CombatantState] = []
 
 func _ready() -> void:
-	$BattleUI/LogBG/Log.text += str("\nInitiating battle session")
-	$BattleUI/LogBG/Log.text += str("\n--------")
-
+	$BattleController.queue_log_message(str("\nInitiating battle session"), Color.ALICE_BLUE)
+	$BattleController.queue_log_message(str("\n------------------"), Color.ALICE_BLUE)
+	
+	for operative in operative_list:
+		if operative["role"] == "Pilot" or operative["role"] == null:
+			continue
+		var operator = CombatantState.new(operative["name"], &"player", operative["health"], 10, 10, operative["weapon"])
+		combatant_list.append(operator)
+	
+	$BattleController.start_battle(combatant_list)
 
 
 

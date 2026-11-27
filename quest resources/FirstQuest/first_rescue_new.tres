@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_8lw1d")
+call_type = 2
 description = "New description 1	"
 patient_status = "New description 1	"
 image = ExtResource("1_a8f4n")

@@ -1,5 +1,9 @@
 extends Node
 
+const ASSAULT_RIFLE: WeaponDefiniton = preload("res://Items/Weapons/assault_rifle.tres")
+const SHOTGUN: WeaponDefiniton = preload("res://Items/Weapons/shotgun.tres")
+const PISTOL: WeaponDefiniton = preload("res://Items/Weapons/pistol.tres")
+
 var combatants: Array = []
 var friendly_combatants: Array = []
 var enemy_combatants: Array = []
@@ -9,7 +13,7 @@ var battle_ended = false
 @onready var battle_log = $"../BattleUI/LogBG/Log"
 @onready var log_timer = $LogTimer
 
-@export var log_message_delay = 0.25
+@export var log_message_delay = 0.15
 
 var log_queue: Array[Dictionary] = []
 
@@ -17,23 +21,19 @@ var log_queue: Array[Dictionary] = []
 func _ready() -> void:
 	log_timer.one_shot = true
 	log_timer.timeout.connect(_on_log_timer_timeout)
-	
-	var alex = CombatantState.new("Alex", &"player", 100, 5, 10, 30, {}, 1)
-	var caterina = CombatantState.new("Caterina", &"player", 80, 10, 15, 15, {}, 2)
-	var bandit = CombatantState.new("Bandit", &"enemy", 100, 5, 40, 20, {}, 1.5)
+	queue_log_message("\nBattle controller loaded", Color.ALICE_BLUE)
 
-	combatants.append(alex)
-	combatants.append(caterina)
-	combatants.append(bandit)
-	
+func start_battle(new_combatants: Array[CombatantState]):
+	combatants = new_combatants
 	for fighter: CombatantState in combatants:
+		print("combatant added")
 		if fighter.side == &"player":
 			friendly_combatants.append(fighter)
 			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the friendly side!"), Color.LIGHT_GREEN)
 		elif fighter.side == &"enemy":
 			enemy_combatants.append(fighter)
 			queue_log_message(str("\n" + fighter.display_name + " joined the fight on the enemy side!"), Color.TOMATO)
-
+	queue_log_message("\nBattle started", Color.ALICE_BLUE)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 			if target == null:
 				queue_log_message("\nBattle ended!", Color.GOLD)
 				battle_ended = true
-				continue
+				return
 			target.take_damage(fighter.attack)
 			if fighter.side == &"player":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.LIGHT_GREEN)

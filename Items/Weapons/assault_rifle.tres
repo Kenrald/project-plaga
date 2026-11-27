@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponDefiniton" format=3 uid="uid://cgcbg3od2wny"]
+
+[ext_resource type="Script" uid="uid://c0ubga61b0k6j" path="res://Items/Weapons/weapon_definiton.gd" id="1_eplpw"]
+
+[resource]
+script = ExtResource("1_eplpw")
+weapon_name = "Assault Rifle"
+weapon_damage = 12
+weapon_cooldown = 1.5
+metadata/_custom_type_script = "uid://c0ubga61b0k6j"

@@ -11,7 +11,7 @@ metadata/_custom_type_script = "uid://xnou20uri1et"
 
 [resource]
 script = ExtResource("3_2vxaq")
-call_type = 1
+call_type = 2
 description = "New description 2"
 patient_status = "New description 2"
 image = ExtResource("1_c3scj")

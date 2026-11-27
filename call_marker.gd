@@ -11,6 +11,7 @@ var assigned_marker : Marker3D
 @onready var world = get_tree().current_scene
 
 var quest_window = preload("res://mission_quest_window.tscn")
+var battle_window = preload("res://BattleSimulation/battle_session.tscn")
 var av_model : PackedScene = preload("res://mission_av_model.tscn")
 var av_model_child
 var av_stats
@@ -122,6 +123,14 @@ func on_av_arrived(fly_time):
 			get_tree().paused = true
 		CallDefinition.CallType.STAT_CHECK:
 			resolve_stat_call(fly_time)
+		CallDefinition.CallType.AUTOBATTLER:
+			var battle_window_instance = battle_window.instantiate()
+			battle_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+			for operative in dispatched_team_info:
+				battle_window_instance.operative_list.append(dispatched_team_info[operative])
+			add_child(battle_window_instance)
+			get_tree().paused = true
+
 
 func resolve_stat_call(fly_time):
 	var team_attack = dispatched_team.get("assault_attack_stat", 0)

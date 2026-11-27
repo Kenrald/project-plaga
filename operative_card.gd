@@ -1,8 +1,15 @@
 class_name OperativeCard
 extends Control
 
+const ASSAULT_RIFLE: WeaponDefiniton = preload("res://Items/Weapons/assault_rifle.tres")
+const SHOTGUN: WeaponDefiniton = preload("res://Items/Weapons/shotgun.tres")
+const PISTOL: WeaponDefiniton = preload("res://Items/Weapons/pistol.tres")
+
 @export_enum("Assault", "Medic", "Pilot") var operative_class := "Assault"
+@export var operative_weapon: WeaponDefiniton = PISTOL
 @export var operative_id := 1
+@export var health: int = 100
+
 
 var is_draggable = false
 var is_in_cursor = false
@@ -385,11 +392,13 @@ func _input(_event: InputEvent) -> void:
 			add_to_group("operatives_selected_for_mission")
 			#print("added to mission group")
 			candidate_slot.operative_info = {
-				"name": operator_name,
-				"role": operative_class,
-				"main_skill": main_operative_stat,
-				"secondary_skill": secondary_operative_stat,
-				"node": self
+			"name": operator_name,
+			"role": operative_class,
+			"health": health,
+			"main_skill": main_operative_stat,
+			"secondary_skill": secondary_operative_stat,
+			"weapon": operative_weapon,
+			"node": self
 			}
 			#print("Информация об оперативнике добавлена " + str(candidate_slot.operative_info))
 			
@@ -452,8 +461,10 @@ func move_to_slot(candidate_slot_new):
 		candidate_slot_new.operative_info = {
 			"name": operator_name,
 			"role": operative_class,
+			"health": health,
 			"main_skill": main_operative_stat,
 			"secondary_skill": secondary_operative_stat,
+			"weapon": operative_weapon,
 			"node": self
 		}
 		#print("Информация об оперативнике добавлена " + str(candidate_slot.operative_info))

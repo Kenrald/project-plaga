@@ -9,8 +9,10 @@ extends Control
 var operative_info: Dictionary = {
 	"name": null,
 	"role": null,
+	"health": null,
 	"main_skill": null,
 	"secondary_skill": null,
+	"weapon": null,
 	"node": null
 }
 

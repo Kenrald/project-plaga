@@ -8,7 +8,7 @@ var health: int
 var attack: int
 var defence: int
 var armor: int
-var weapon: Dictionary
+var weapon: WeaponDefiniton
 var action_cooldown: float
 var cooldown_left: float
 
@@ -17,19 +17,17 @@ func _init(
 	p_side: StringName, 
 	p_health: int,
 	p_armor: int, 
-	p_attack: int, 
 	p_defence: int, 
-	p_weapon: Dictionary, 
-	p_action_cooldown: float
+	p_weapon: WeaponDefiniton
 ) -> void:
+	weapon = p_weapon
 	display_name = p_name
 	side = p_side
 	health = p_health
 	armor = p_armor
-	attack = p_attack
+	attack = weapon.weapon_damage
 	defence = p_defence
-	weapon = p_weapon
-	action_cooldown = p_action_cooldown
+	action_cooldown = weapon.weapon_cooldown
 	cooldown_left = action_cooldown
 	
 func is_alive() -> bool:
