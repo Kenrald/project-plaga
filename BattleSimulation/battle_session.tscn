@@ -36,10 +36,14 @@ text = "START NEXT SECTION"
 [node name="Button2" type="Button" parent="BattleUI/Choices" unique_id=197574178]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+disabled = true
+text = "HEAL WOUNDED"
 
 [node name="Button3" type="Button" parent="BattleUI/Choices" unique_id=259259658]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+disabled = true
+text = "STABILIZE CRITICAL WOUNDED"
 
 [node name="BattleAbilities" type="VBoxContainer" parent="BattleUI" unique_id=218511289]
 custom_maximum_size = Vector2(535, 165)

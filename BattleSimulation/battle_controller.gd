@@ -37,6 +37,7 @@ var sections: Dictionary = {}
 var current_section: int = 0
 
 var battle_ended = false
+var battle_active = false
 
 @onready var battle_log = $"../BattleUI/LogBG/Log"
 @onready var log_timer = $LogTimer
@@ -47,40 +48,57 @@ var log_queue: Array[Dictionary] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await get_tree().process_frame
+	print("SECTION INFO: " + str(sections))
 	log_timer.one_shot = true
 	log_timer.timeout.connect(_on_log_timer_timeout)
 	queue_log_message("\nBattle controller loaded", Color.ALICE_BLUE)
 
 func start_battle(new_combatants: Array[CombatantState]):
-	combatants += new_combatants
-	for enemy in sections[current_section] - 1:
-		combatants.append(add_enemy(bandit))
-	for fighter: CombatantState in combatants:
-		if fighter.side == &"player":
-			friendly_combatants.append(fighter)
-			#queue_log_message(str("\n" + fighter.display_name + " joined the fight on the friendly side!"), Color.LIGHT_GREEN)
-		elif fighter.side == &"enemy":
-			enemy_combatants.append(fighter)
-			#queue_log_message(str("\n" + fighter.display_name + " joined the fight on the enemy side!"), Color.TOMATO)
+	current_section = 0
+	combatants.clear()
+	friendly_combatants.clear()
+	enemy_combatants.clear()
+	
+	if sections.has(current_section) == false:
+		push_error("No section data found in SECTIONS")
+		return
+		
+	for fighter: CombatantState in new_combatants:
+		add_combatant(fighter)
+	
+	battle_active = false
+			
+	$"../BattleUI/Choices/NextSection".disabled = false
 	queue_log_message("\nBattle started", Color.ALICE_BLUE)
 
+func add_combatant(fighter: CombatantState):
+	combatants.append(fighter)
+	
+	if fighter.side == &"player":
+		friendly_combatants.append(fighter)
+	elif fighter.side == &"enemy":
+		enemy_combatants.append(fighter)
+
 func start_new_section():
-	var next_section = current_section
-	next_section += 1
+	var next_section = current_section + 1
+	
 	if sections.has(next_section) == false:
 		queue_log_message("\n All sections cleared!", Color.GOLD)
 		battle_ended = true
 		return
+	
 	current_section = next_section
 	battle_ended = false
 	queue_log_message("\nStarting a new section!", Color.ALICE_BLUE)
 	spawn_enemies(sections[current_section], bandit)
-	start_battle([])
 	$"../BattleUI/Choices/NextSection".disabled = true
 
-func spawn_enemies(number, type):
-	for i in number - 1:
-		combatants.append(add_enemy(type))
+func spawn_enemies(number: int, type: EnemyDefinition):
+	for i in range(number):
+		var enemy = add_enemy(type)
+		add_combatant(enemy)
+
 
 func _on_next_section_pressed() -> void:
 	start_new_section()
@@ -95,6 +113,7 @@ func add_enemy(definition: EnemyDefinition) -> CombatantState:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	check_if_alive()
+	update_status_labels()
 	
 	if battle_ended == false:
 		for fighter: CombatantState in combatants:
@@ -183,3 +202,8 @@ func update_status_labels():
 			label.text = str(combatant.display_name + " - " + combatant.role + " HP: " + str(combatant.health) + "/" + str(combatant.max_health))
 		elif combatant.health <= 0:
 			label.text = str(combatant.display_name + " - " + combatant.role + " UNCONSCIOUS")
+	
+	var enemy_count = 0
+	for combatant in enemy_combatants:
+		enemy_count += 1
+	$"../BattleUI/StatisticsTable/EnemyCounter".text = "Enemies left: " + str(enemy_count)
