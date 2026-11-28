@@ -27,19 +27,17 @@ offset_top = 444.0
 offset_right = 413.0
 offset_bottom = 609.0
 
-[node name="Button" type="Button" parent="BattleUI/Choices" unique_id=608741141]
+[node name="NextSection" type="Button" parent="BattleUI/Choices" unique_id=608741141]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+disabled = true
+text = "START NEXT SECTION"
 
 [node name="Button2" type="Button" parent="BattleUI/Choices" unique_id=197574178]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 
 [node name="Button3" type="Button" parent="BattleUI/Choices" unique_id=259259658]
-custom_minimum_size = Vector2(0, 45)
-layout_mode = 2
-
-[node name="Button4" type="Button" parent="BattleUI/Choices" unique_id=973218868]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 
@@ -60,10 +58,6 @@ custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 
 [node name="Button3" type="Button" parent="BattleUI/BattleAbilities" unique_id=2069976260]
-custom_minimum_size = Vector2(0, 45)
-layout_mode = 2
-
-[node name="Button4" type="Button" parent="BattleUI/BattleAbilities" unique_id=1107169193]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 
@@ -89,81 +83,11 @@ offset_right = 860.0
 offset_bottom = 63.0
 text = "Assault"
 
-[node name="Panel3" type="Panel" parent="BattleUI/AssaultOperatives" unique_id=1914497910]
+[node name="AssaultVBox" type="VBoxContainer" parent="BattleUI/AssaultOperatives" unique_id=1624397994]
 layout_mode = 0
-offset_top = 43.0
-offset_right = 66.0
-offset_bottom = 128.95349
-
-[node name="Frontman" type="Label" parent="BattleUI/AssaultOperatives/Panel3" unique_id=843500247]
-layout_mode = 0
-offset_top = -15.0
-offset_right = 66.0
-offset_bottom = -3.0
-theme_override_font_sizes/font_size = 8
-text = "Frontman"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="BattleUI/AssaultOperatives/Panel3" unique_id=122538592]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel4" type="Panel" parent="BattleUI/AssaultOperatives" unique_id=1076798993]
-layout_mode = 0
-offset_left = 75.0
-offset_top = 43.0
-offset_right = 141.0
-offset_bottom = 128.95349
-
-[node name="Name" type="Label" parent="BattleUI/AssaultOperatives/Panel4" unique_id=756664533]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel5" type="Panel" parent="BattleUI/AssaultOperatives" unique_id=156166239]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 43.0
-offset_right = 216.0
-offset_bottom = 128.95349
-
-[node name="Name" type="Label" parent="BattleUI/AssaultOperatives/Panel5" unique_id=2056613590]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel6" type="Panel" parent="BattleUI/AssaultOperatives" unique_id=1529605722]
-layout_mode = 0
-offset_left = 225.0
-offset_top = 43.0
+offset_top = 26.0
 offset_right = 291.0
-offset_bottom = 128.95349
-
-[node name="Name" type="Label" parent="BattleUI/AssaultOperatives/Panel6" unique_id=819724562]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_bottom = 145.0
 
 [node name="Medics" type="Label" parent="BattleUI" unique_id=920928483]
 offset_left = 820.0
@@ -172,65 +96,28 @@ offset_right = 961.0
 offset_bottom = 218.0
 text = "Medics"
 
-[node name="Panel7" type="Panel" parent="BattleUI/Medics" unique_id=859790812]
+[node name="MedicVBox" type="VBoxContainer" parent="BattleUI/Medics" unique_id=1653326296]
 layout_mode = 0
 offset_top = 30.0
-offset_right = 66.0
-offset_bottom = 115.95349
-
-[node name="Name" type="Label" parent="BattleUI/Medics/Panel7" unique_id=1055983084]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel8" type="Panel" parent="BattleUI/Medics" unique_id=774910838]
-layout_mode = 0
-offset_left = 75.0
-offset_top = 30.0
-offset_right = 141.0
-offset_bottom = 115.95349
-
-[node name="Name" type="Label" parent="BattleUI/Medics/Panel8" unique_id=1532960666]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_right = 291.0
+offset_bottom = 94.0
 
 [node name="Pilot" type="Label" parent="BattleUI" unique_id=2034836775]
-offset_left = 1045.0
-offset_top = 195.0
-offset_right = 1111.0
-offset_bottom = 218.0
+offset_left = 820.0
+offset_top = 296.0
+offset_right = 886.0
+offset_bottom = 319.0
 text = "Pilot"
 
-[node name="Panel9" type="Panel" parent="BattleUI/Pilot" unique_id=2125846625]
+[node name="PilotVBox" type="VBoxContainer" parent="BattleUI/Pilot" unique_id=1872529201]
 layout_mode = 0
-offset_top = 30.0
-offset_right = 66.0
-offset_bottom = 115.95349
-
-[node name="Name" type="Label" parent="BattleUI/Pilot/Panel9" unique_id=644327053]
-layout_mode = 0
-offset_top = 86.0
-offset_right = 66.0
-offset_bottom = 109.0
-theme_override_font_sizes/font_size = 10
-text = "Tobias"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_top = 31.0
+offset_right = 291.0
+offset_bottom = 95.0
 
 [node name="StatisticsTable" type="VBoxContainer" parent="BattleUI" unique_id=1316634891]
 offset_left = 820.0
-offset_top = 345.0
+offset_top = 441.0
 offset_right = 1111.0
 offset_bottom = 609.0
 
@@ -249,3 +136,5 @@ text = "Section:"
 [node name="EnemyKilledCounter" type="Label" parent="BattleUI/StatisticsTable" unique_id=1568532824]
 layout_mode = 2
 text = "Enemies killed:"
+
+[connection signal="pressed" from="BattleUI/Choices/NextSection" to="BattleController" method="_on_next_section_pressed"]

@@ -29,11 +29,12 @@ const BANDIT_NICKNAMES: Array[String] = [
 	"Gutter"
 ]
 
+var label_combatant: Dictionary = {}
 var combatants: Array = []
 var friendly_combatants: Array = []
 var enemy_combatants: Array = []
 var sections: Dictionary = {}
-var current_section: int = 1
+var current_section: int = 0
 
 var battle_ended = false
 
@@ -75,17 +76,20 @@ func start_new_section():
 	queue_log_message("\nStarting a new section!", Color.ALICE_BLUE)
 	spawn_enemies(sections[current_section], bandit)
 	start_battle([])
+	$"../BattleUI/Choices/NextSection".disabled = true
 
 func spawn_enemies(number, type):
 	for i in number - 1:
 		combatants.append(add_enemy(type))
-	
+
+func _on_next_section_pressed() -> void:
+	start_new_section()
 	
 func add_enemy(definition: EnemyDefinition) -> CombatantState:
 	var rolled_health = randi_range(definition.min_health, definition.max_health)
 	var rolled_attack = randi_range(definition.min_attack, definition.max_attack)
 	var rolled_reflex = randi_range(definition.min_reflex, definition.max_reflex)
-	var enemy_state = CombatantState.new(BANDIT_NICKNAMES.pick_random(), &"enemy", rolled_health, 10, 10, rolled_reflex, definition.weapon)
+	var enemy_state = CombatantState.new(BANDIT_NICKNAMES.pick_random(), "", &"enemy", rolled_health, 10, 10, rolled_reflex, definition.weapon)
 	return enemy_state
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -114,8 +118,9 @@ func _process(delta: float) -> void:
 			elif fighter.side == &"enemy":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.TOMATO)
 			fighter.cooldown_left = fighter.action_cooldown
+			update_status_labels()
 	elif battle_ended == true and current_section != sections.size():
-		start_new_section()
+		$"../BattleUI/Choices/NextSection".disabled = false
 		
 func find_target_for(combatant) -> CombatantState:
 	var possible_targets: Array[CombatantState] = []
@@ -170,3 +175,11 @@ func add_log_message(message: String, color: Color):
 	battle_log.push_color(color)
 	battle_log.add_text(message)
 	battle_log.pop()
+	
+func update_status_labels():
+	for combatant in friendly_combatants:
+		var label = label_combatant[combatant.node_id]
+		if combatant.health > 0:
+			label.text = str(combatant.display_name + " - " + combatant.role + " HP: " + str(combatant.health) + "/" + str(combatant.max_health))
+		elif combatant.health <= 0:
+			label.text = str(combatant.display_name + " - " + combatant.role + " UNCONSCIOUS")

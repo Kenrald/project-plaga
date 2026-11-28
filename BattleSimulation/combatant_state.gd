@@ -3,8 +3,10 @@ extends RefCounted
 
 
 var display_name: String
+var role: String
 var side: StringName
 var health: int
+var max_health: int
 var attack: int
 var defence: int
 var reflex: int
@@ -12,9 +14,11 @@ var armor: int
 var weapon: WeaponDefiniton
 var action_cooldown: float
 var cooldown_left: float
+var node_id: Node
 
 func _init(
-	p_name: String, 
+	p_name: String,
+	p_role: String, 
 	p_side: StringName, 
 	p_health: int,
 	p_armor: int, 
@@ -24,8 +28,10 @@ func _init(
 ) -> void:
 	weapon = p_weapon
 	display_name = p_name
+	role = p_role
 	side = p_side
 	health = p_health
+	max_health = health
 	armor = p_armor
 	reflex = p_reflex
 	attack = weapon.weapon_damage
