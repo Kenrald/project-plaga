@@ -35,6 +35,7 @@ var friendly_combatants: Array = []
 var enemy_combatants: Array = []
 var sections: Dictionary = {}
 var current_section: int = 0
+var patient_status: float = 100.0
 
 var battle_ended = false
 var battle_active = false
@@ -91,6 +92,10 @@ func start_new_section():
 	current_section = next_section
 	battle_ended = false
 	queue_log_message("\nStarting a new section!", Color.ALICE_BLUE)
+	for combatant in enemy_combatants:
+		combatants.erase(combatant)
+	enemy_combatants.clear()
+	
 	spawn_enemies(sections[current_section], bandit)
 	$"../BattleUI/Choices/NextSection".disabled = true
 
@@ -115,6 +120,9 @@ func _process(delta: float) -> void:
 	check_if_alive()
 	update_status_labels()
 	
+	if friendly_combatants.is_empty() == true or enemy_combatants.is_empty() == false:
+		battle_ended = true
+	
 	if battle_ended == false:
 		for fighter: CombatantState in combatants:
 			if fighter.is_alive() == false:
@@ -137,7 +145,10 @@ func _process(delta: float) -> void:
 			elif fighter.side == &"enemy":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.TOMATO)
 			fighter.cooldown_left = fighter.action_cooldown
-			update_status_labels()
+		print(battle_ended)
+		patient_status -= delta
+		update_status_labels()
+			
 	elif battle_ended == true and current_section != sections.size():
 		$"../BattleUI/Choices/NextSection".disabled = false
 		
@@ -206,4 +217,5 @@ func update_status_labels():
 	var enemy_count = 0
 	for combatant in enemy_combatants:
 		enemy_count += 1
+	$"../BattleUI/StatisticsTable/PatientStatus".text = "Patient status: " + str(int(patient_status))
 	$"../BattleUI/StatisticsTable/EnemyCounter".text = "Enemies left: " + str(enemy_count)
