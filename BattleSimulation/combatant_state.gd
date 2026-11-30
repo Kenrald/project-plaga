@@ -10,6 +10,8 @@ var max_health: int
 var attack: int
 var defence: int
 var reflex: int
+var main_stat: int
+var secondary_stat: int
 var armor: int
 var weapon: WeaponDefiniton
 var action_cooldown: float

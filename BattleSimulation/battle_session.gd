@@ -25,6 +25,8 @@ func _ready() -> void:
 			$BattleController.label_combatant[operative["node"]] = label
 			var operator = CombatantState.new(operative["name"], operative["role"], &"player", operative["health"], 10, 10, operative["main_skill"], operative["weapon"])
 			operator.node_id = operative["node"]
+			operator.main_stat = operative["main_skill"]
+			operator.secondary_stat = operative["secondary_skill"]
 			combatant_list.append(operator)
 			continue
 		
@@ -33,8 +35,10 @@ func _ready() -> void:
 			label.text = str(operative["name"] + " - " + operative["role"] + " HP: " + str(operative["health"]) + "/" + str(operative["health"]))
 			$BattleUI/Medics/MedicVBox.add_child(label)
 			$BattleController.label_combatant[operative["node"]] = label
-			var operator = CombatantState.new(operative["name"], operative["role"], &"player", operative["health"], 10, 10, operative["main_skill"], operative["weapon"])
+			var operator = CombatantState.new(operative["name"], operative["role"], &"player", operative["health"], 10, 10, operative["secondary_skill"], operative["weapon"])
 			operator.node_id = operative["node"]
+			operator.main_stat = operative["main_skill"]
+			operator.secondary_stat = operative["secondary_skill"]
 			combatant_list.append(operator)
 			continue
 		

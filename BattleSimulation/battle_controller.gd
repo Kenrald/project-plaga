@@ -29,6 +29,9 @@ const BANDIT_NICKNAMES: Array[String] = [
 	"Gutter"
 ]
 
+#the more - the less the negative effect of healing will be
+@export var patient_status_negative_modifier_on_heal = 100
+
 var label_combatant: Dictionary = {}
 var combatants: Array = []
 var friendly_combatants: Array = []
@@ -82,6 +85,8 @@ func add_combatant(fighter: CombatantState):
 		enemy_combatants.append(fighter)
 
 func start_new_section():
+	for combatant in combatants:
+		combatant.cooldown_left = combatant.action_cooldown
 	var next_section = current_section + 1
 	
 	if sections.has(next_section) == false:
@@ -98,6 +103,7 @@ func start_new_section():
 	
 	spawn_enemies(sections[current_section], bandit)
 	$"../BattleUI/Choices/NextSection".disabled = true
+	$"../BattleUI/Choices/HealButton".disabled = true
 
 func spawn_enemies(number: int, type: EnemyDefinition):
 	for i in range(number):
@@ -120,7 +126,7 @@ func _process(delta: float) -> void:
 	check_if_alive()
 	update_status_labels()
 	
-	if friendly_combatants.is_empty() == true or enemy_combatants.is_empty() == false:
+	if friendly_combatants.is_empty() == true or enemy_combatants.is_empty() == true:
 		battle_ended = true
 	
 	if battle_ended == false:
@@ -145,13 +151,16 @@ func _process(delta: float) -> void:
 			elif fighter.side == &"enemy":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.TOMATO)
 			fighter.cooldown_left = fighter.action_cooldown
-		print(battle_ended)
+			
+	
 		patient_status -= delta
 		update_status_labels()
-			
+	
 	elif battle_ended == true and current_section != sections.size():
 		$"../BattleUI/Choices/NextSection".disabled = false
+		$"../BattleUI/Choices/HealButton".disabled = false
 		
+	
 func find_target_for(combatant) -> CombatantState:
 	var possible_targets: Array[CombatantState] = []
 	
@@ -217,5 +226,41 @@ func update_status_labels():
 	var enemy_count = 0
 	for combatant in enemy_combatants:
 		enemy_count += 1
-	$"../BattleUI/StatisticsTable/PatientStatus".text = "Patient status: " + str(int(patient_status))
 	$"../BattleUI/StatisticsTable/EnemyCounter".text = "Enemies left: " + str(enemy_count)
+	
+	#patient status label
+	var patient_status_label: String
+	if patient_status <= 0:
+		patient_status_label = "DEAD"
+	elif patient_status <= 15:
+		patient_status_label = "CRITICAL"
+	elif patient_status <= 40:
+		patient_status_label = "SERIOUS"
+	elif patient_status <= 70:
+		patient_status_label = "DECLINING"
+	elif patient_status <= 100:
+		patient_status_label = "GUARDED"
+	$"../BattleUI/StatisticsTable/PatientStatus".text = "Patient status: " + str(patient_status_label)
+
+func _on_heal_button_pressed() -> void:
+	if friendly_combatants.is_empty() == true:
+		return
+	var weakest_operator: CombatantState = friendly_combatants[0]
+	for combatant in friendly_combatants:
+		if combatant.health < weakest_operator.health:
+			weakest_operator = combatant
+			
+	if weakest_operator.health == weakest_operator.max_health:
+		queue_log_message("\nAll operatives at max health", Color.AQUAMARINE)
+		return
+			
+	var medic_healing_stat: int
+	for combatant in combatants:
+		if combatant.role == "Medic":
+			medic_healing_stat = combatant.main_stat
+			
+	weakest_operator.health += medic_healing_stat / 4
+	if weakest_operator.health > weakest_operator.max_health:
+		weakest_operator.health = weakest_operator.max_health
+	
+	patient_status -= (400 - medic_healing_stat) / patient_status_negative_modifier_on_heal

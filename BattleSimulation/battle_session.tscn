@@ -33,13 +33,13 @@ layout_mode = 2
 disabled = true
 text = "START NEXT SECTION"
 
-[node name="Button2" type="Button" parent="BattleUI/Choices" unique_id=197574178]
+[node name="HealButton" type="Button" parent="BattleUI/Choices" unique_id=197574178]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 text = "HEAL WOUNDED"
 
-[node name="Button3" type="Button" parent="BattleUI/Choices" unique_id=259259658]
+[node name="StabilizeButton" type="Button" parent="BattleUI/Choices" unique_id=259259658]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
@@ -129,7 +129,8 @@ offset_bottom = 609.0
 layout_mode = 2
 text = "Enemies left:"
 
-[node name="PatientStatus" type="Label" parent="BattleUI/StatisticsTable" unique_id=664883632]
+[node name="PatientStatus" type="RichTextLabel" parent="BattleUI/StatisticsTable" unique_id=1276213253]
+custom_minimum_size = Vector2(291, 23)
 layout_mode = 2
 text = "Patient status:"
 
@@ -142,3 +143,4 @@ layout_mode = 2
 text = "Enemies killed:"
 
 [connection signal="pressed" from="BattleUI/Choices/NextSection" to="BattleController" method="_on_next_section_pressed"]
+[connection signal="pressed" from="BattleUI/Choices/HealButton" to="BattleController" method="_on_heal_button_pressed"]
