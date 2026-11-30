@@ -125,6 +125,7 @@ func on_av_arrived(fly_time):
 			resolve_stat_call(fly_time)
 		CallDefinition.CallType.AUTOBATTLER:
 			var battle_window_instance = battle_window.instantiate()
+			battle_window_instance.battle_finished.connect(on_finished_quest)
 			battle_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 			battle_window_instance.team_data = dispatched_team
 			for operative in dispatched_team_info:

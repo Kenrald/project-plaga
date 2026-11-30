@@ -7,9 +7,15 @@ var enemy_count: int = 1
 var kill_count: int = 0
 var enemy_type = "default"
 
+var end_text_success: String = "The team has successfully cleared the area and evacuated with the client"
+var end_text_failure: String = "Client deceased and rejuvenation attempts failed. We lost them"
+var end_text: String = ""
+
 var operative_list: Array[Dictionary] = []
 var team_data: Dictionary
 var combatant_list: Array[CombatantState] = []
+
+signal battle_finished
 
 func _ready() -> void:
 	$BattleController.queue_log_message(str("\nInitiating battle session"), Color.ALICE_BLUE)
@@ -22,7 +28,7 @@ func _ready() -> void:
 		if operative["role"] == "Assault":
 			var label = Label.new()
 			label.text = str(operative["name"] + " - " + operative["role"] + " HP: " + str(operative["health"]) + "/" + str(operative["health"]))
-			$BattleUI/AssaultOperatives/AssaultVBox.add_child(label)
+			$BattleUI/ReferenceNode/AssaultOperatives/AssaultVBox.add_child(label)
 			$BattleController.label_combatant[operative["node"]] = label
 			var operator = CombatantState.new(operative["name"], operative["role"], &"player", operative["health"], 10, 10, operative["main_skill"], operative["weapon"])
 			operator.node_id = operative["node"]
@@ -34,7 +40,7 @@ func _ready() -> void:
 		if operative["role"] == "Medic":
 			var label = Label.new()
 			label.text = str(operative["name"] + " - " + operative["role"] + " HP: " + str(operative["health"]) + "/" + str(operative["health"]))
-			$BattleUI/Medics/MedicVBox.add_child(label)
+			$BattleUI/ReferenceNode/Medics/MedicVBox.add_child(label)
 			$BattleController.label_combatant[operative["node"]] = label
 			var operator = CombatantState.new(operative["name"], operative["role"], &"player", operative["health"], 10, 10, operative["secondary_skill"], operative["weapon"])
 			operator.node_id = operative["node"]
@@ -46,7 +52,7 @@ func _ready() -> void:
 		if operative["role"] == "Pilot":
 			var label = Label.new()
 			label.text = str(operative["name"] + " - " + operative["role"])
-			$BattleUI/Pilot/PilotVBox.add_child(label)
+			$BattleUI/ReferenceNode/Pilot/PilotVBox.add_child(label)
 			$BattleController.label_combatant[operative["name"]] = label
 			continue
 		
@@ -63,17 +69,32 @@ func _ready() -> void:
 
 
 func _on_finish_button_pressed() -> void:
-		var target_size = Vector2.ZERO
-		var target_larger_size = Vector2(1.1, 1.1)
-		var tween = get_tree().create_tween()
-		#quest window shrinks down to 0
-		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tween.tween_property($BattleUI, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-		#mission results window drops down off-screen
-		tween.tween_property($MissionResultsWindow, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.2).set_trans(Tween.TRANS_EXPO)
-		tween.chain()
-		tween.tween_property($MissionResultsWindow, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		#mission end text window drops down
-		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
-		tween.chain()
-		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	$MissionEndTextWindow/TextBG/MissionEndText.text = end_text
+	
+	var tween = get_tree().create_tween()
+	
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($BattleUI/ReferenceNode, "global_position", Vector2(0, $BattleUI/ReferenceNode.size.y), 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	#mission results window drops down off-screen
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.2).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	#mission end text window drops down
+	tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+func _on_close_button_pressed() -> void:
+	battle_finished.emit()
+	get_tree().paused = false
+	queue_free()
+
+
+func _on_next_button_pressed() -> void:
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($MissionEndTextWindow, "global_position", Vector2(-$BattleUI/ReferenceNode.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2(-70, 0), 0.2).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($MissionResultsWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

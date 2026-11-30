@@ -197,7 +197,7 @@ func calculate_patient_status():
 		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - LIGHT WOUNDS"
 	elif patient_status >= 40 and patient_status <= 69:
 		mission_earnings["Patient seriously wounded"] = 150
-		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - WOUNDED"
+		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - SERIOUS"
 	elif patient_status >= 1 and patient_status <= 39:
 		mission_earnings["Patient status critical"] = 100
 		$MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP.text = "VIP - CRITICAL"

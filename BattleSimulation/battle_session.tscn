@@ -22,69 +22,73 @@ offset_right = 1152.0
 offset_bottom = 648.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="BG" type="Panel" parent="BattleUI" unique_id=406682550]
+[node name="BG" type="Panel" parent="BattleUI/ReferenceNode" unique_id=406682550]
+layout_mode = 0
 offset_left = 21.0
 offset_top = 21.0
 offset_right = 1130.0
 offset_bottom = 627.0
 
-[node name="Choices" type="VBoxContainer" parent="BattleUI" unique_id=1462419968]
+[node name="Choices" type="VBoxContainer" parent="BattleUI/ReferenceNode" unique_id=1462419968]
 custom_maximum_size = Vector2(535, 165)
 clip_contents = true
+layout_mode = 0
 offset_left = 41.0
 offset_top = 444.0
 offset_right = 413.0
 offset_bottom = 609.0
 
-[node name="NextSection" type="Button" parent="BattleUI/Choices" unique_id=608741141]
+[node name="NextSection" type="Button" parent="BattleUI/ReferenceNode/Choices" unique_id=608741141]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 text = "START NEXT SECTION"
 
-[node name="HealButton" type="Button" parent="BattleUI/Choices" unique_id=197574178]
+[node name="HealButton" type="Button" parent="BattleUI/ReferenceNode/Choices" unique_id=197574178]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 text = "HEAL WOUNDED"
 
-[node name="StabilizeButton" type="Button" parent="BattleUI/Choices" unique_id=259259658]
+[node name="StabilizeButton" type="Button" parent="BattleUI/ReferenceNode/Choices" unique_id=259259658]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 text = "STABILIZE CRITICAL WOUNDED"
 
-[node name="BattleAbilities" type="VBoxContainer" parent="BattleUI" unique_id=218511289]
+[node name="BattleAbilities" type="VBoxContainer" parent="BattleUI/ReferenceNode" unique_id=218511289]
 custom_maximum_size = Vector2(535, 165)
 clip_contents = true
+layout_mode = 0
 offset_left = 429.0
 offset_top = 444.0
 offset_right = 801.0
 offset_bottom = 609.0
 
-[node name="Button" type="Button" parent="BattleUI/BattleAbilities" unique_id=1929108963]
+[node name="Button" type="Button" parent="BattleUI/ReferenceNode/BattleAbilities" unique_id=1929108963]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 
-[node name="Button2" type="Button" parent="BattleUI/BattleAbilities" unique_id=1682242356]
+[node name="Button2" type="Button" parent="BattleUI/ReferenceNode/BattleAbilities" unique_id=1682242356]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 
-[node name="FinishButton" type="Button" parent="BattleUI/BattleAbilities" unique_id=2069976260]
+[node name="FinishButton" type="Button" parent="BattleUI/ReferenceNode/BattleAbilities" unique_id=2069976260]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 disabled = true
 text = "FINISH"
 
-[node name="LogBG" type="Panel" parent="BattleUI" unique_id=1232345702]
+[node name="LogBG" type="Panel" parent="BattleUI/ReferenceNode" unique_id=1232345702]
+layout_mode = 0
 offset_left = 41.0
 offset_top = 40.0
 offset_right = 803.0
 offset_bottom = 417.0
 
-[node name="Log" type="RichTextLabel" parent="BattleUI/LogBG" unique_id=490409864]
+[node name="Log" type="RichTextLabel" parent="BattleUI/ReferenceNode/LogBG" unique_id=490409864]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 8.0
@@ -94,65 +98,69 @@ bbcode_enabled = true
 scroll_following = true
 vertical_alignment = 2
 
-[node name="AssaultOperatives" type="Label" parent="BattleUI" unique_id=1785207613]
+[node name="AssaultOperatives" type="Label" parent="BattleUI/ReferenceNode" unique_id=1785207613]
+layout_mode = 0
 offset_left = 820.0
 offset_top = 40.0
-offset_right = 860.0
+offset_right = 877.0
 offset_bottom = 63.0
 text = "Assault"
 
-[node name="AssaultVBox" type="VBoxContainer" parent="BattleUI/AssaultOperatives" unique_id=1624397994]
+[node name="AssaultVBox" type="VBoxContainer" parent="BattleUI/ReferenceNode/AssaultOperatives" unique_id=1624397994]
 layout_mode = 0
 offset_top = 26.0
 offset_right = 291.0
 offset_bottom = 145.0
 
-[node name="Medics" type="Label" parent="BattleUI" unique_id=920928483]
+[node name="Medics" type="Label" parent="BattleUI/ReferenceNode" unique_id=920928483]
+layout_mode = 0
 offset_left = 820.0
 offset_top = 195.0
 offset_right = 961.0
 offset_bottom = 218.0
 text = "Medics"
 
-[node name="MedicVBox" type="VBoxContainer" parent="BattleUI/Medics" unique_id=1653326296]
+[node name="MedicVBox" type="VBoxContainer" parent="BattleUI/ReferenceNode/Medics" unique_id=1653326296]
 layout_mode = 0
 offset_top = 30.0
 offset_right = 291.0
 offset_bottom = 94.0
 
-[node name="Pilot" type="Label" parent="BattleUI" unique_id=2034836775]
+[node name="Pilot" type="Label" parent="BattleUI/ReferenceNode" unique_id=2034836775]
+layout_mode = 0
 offset_left = 820.0
 offset_top = 296.0
 offset_right = 886.0
 offset_bottom = 319.0
 text = "Pilot"
 
-[node name="PilotVBox" type="VBoxContainer" parent="BattleUI/Pilot" unique_id=1872529201]
+[node name="PilotVBox" type="VBoxContainer" parent="BattleUI/ReferenceNode/Pilot" unique_id=1872529201]
 layout_mode = 0
 offset_top = 31.0
 offset_right = 291.0
 offset_bottom = 95.0
 
-[node name="StatisticsTable" type="VBoxContainer" parent="BattleUI" unique_id=1316634891]
+[node name="StatisticsTable" type="VBoxContainer" parent="BattleUI/ReferenceNode" unique_id=1316634891]
+layout_mode = 0
 offset_left = 820.0
 offset_top = 441.0
 offset_right = 1111.0
 offset_bottom = 609.0
 
-[node name="EnemyCounter" type="Label" parent="BattleUI/StatisticsTable" unique_id=2012147901]
+[node name="EnemyCounter" type="Label" parent="BattleUI/ReferenceNode/StatisticsTable" unique_id=2012147901]
 layout_mode = 2
 text = "Enemies left:"
 
-[node name="PatientStatus" type="RichTextLabel" parent="BattleUI/StatisticsTable" unique_id=1276213253]
+[node name="PatientStatus" type="RichTextLabel" parent="BattleUI/ReferenceNode/StatisticsTable" unique_id=1276213253]
 custom_minimum_size = Vector2(291, 23)
 layout_mode = 2
 text = "Patient status:"
 
-[node name="SectionInfo" type="Label" parent="BattleUI/StatisticsTable" unique_id=491604883]
+[node name="SectionInfo" type="Label" parent="BattleUI/ReferenceNode/StatisticsTable" unique_id=491604883]
 layout_mode = 2
 text = "Section:"
 
-[node name="EnemyKilledCounter" type="Label" parent="BattleUI/StatisticsTable" unique_id=1568532824]
+[node name="EnemyKilledCounter" type="Label" parent="BattleUI/ReferenceNode/StatisticsTable" unique_id=1568532824]
 layout_mode = 2
 text = "Enemies killed:"
 
@@ -168,6 +176,12 @@ offset_top = -510.0
 offset_right = 0.0
 offset_bottom = -648.0
 
-[connection signal="pressed" from="BattleUI/Choices/NextSection" to="BattleController" method="_on_next_section_pressed"]
-[connection signal="pressed" from="BattleUI/Choices/HealButton" to="BattleController" method="_on_heal_button_pressed"]
-[connection signal="pressed" from="BattleUI/BattleAbilities/FinishButton" to="." method="_on_finish_button_pressed"]
+[connection signal="pressed" from="BattleUI/ReferenceNode/Choices/NextSection" to="BattleController" method="_on_next_section_pressed"]
+[connection signal="pressed" from="BattleUI/ReferenceNode/Choices/HealButton" to="BattleController" method="_on_heal_button_pressed"]
+[connection signal="pressed" from="BattleUI/ReferenceNode/BattleAbilities/FinishButton" to="." method="_on_finish_button_pressed"]
+[connection signal="pressed" from="MissionResultsWindow/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="MissionEndTextWindow/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="MissionEndTextWindow/CloseButton" to="." method="_on_close_button_pressed"]
+
+[editable path="MissionResultsWindow"]
+[editable path="MissionEndTextWindow"]

@@ -33,6 +33,8 @@ const BANDIT_NICKNAMES: Array[String] = [
 @export var patient_status_negative_modifier_on_heal = 100
 @export var difficulty_check_for_medics = 100
 
+var mission_earnings: Dictionary[String, int] = {}
+var mission_expenses: Dictionary[String, int] = {}
 var label_combatant: Dictionary = {}
 var combatants: Array = []
 var friendly_combatants: Array = []
@@ -45,7 +47,7 @@ var patient_status: float = 100.0
 var battle_ended = false
 var battle_active = false
 
-@onready var battle_log = $"../BattleUI/LogBG/Log"
+@onready var battle_log = $"../BattleUI/ReferenceNode/LogBG/Log"
 @onready var log_timer = $LogTimer
 
 @export var log_message_delay = 0.05
@@ -75,7 +77,7 @@ func start_battle(new_combatants: Array[CombatantState]):
 	
 	battle_active = false
 			
-	$"../BattleUI/Choices/NextSection".disabled = false
+	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = false
 	queue_log_message("\nBattle started", Color.ALICE_BLUE)
 
 func add_combatant(fighter: CombatantState):
@@ -94,8 +96,8 @@ func start_new_section():
 	if sections.has(next_section) == false:
 		queue_log_message("\n All sections cleared!", Color.GOLD)
 		battle_ended = true
-		$"../BattleUI/Choices/NextSection".disabled = true
-		$"../BattleUI/Choices/HealButton".disabled = true
+		$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true
+		$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = true
 		on_final_section_reached()
 		return
 	
@@ -107,8 +109,8 @@ func start_new_section():
 	enemy_combatants.clear()
 	
 	spawn_enemies(sections[current_section], bandit)
-	$"../BattleUI/Choices/NextSection".disabled = true
-	$"../BattleUI/Choices/HealButton".disabled = true
+	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true
+	$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = true
 
 func spawn_enemies(number: int, type: EnemyDefinition):
 	for i in range(number):
@@ -153,6 +155,7 @@ func _process(delta: float) -> void:
 			target.take_damage(fighter.attack)
 			if fighter.side == &"player":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.LIGHT_GREEN)
+				mission_expenses["Ammunition"] = mission_expenses.get("Ammunition", 0) + fighter.weapon.cost_per_round
 			elif fighter.side == &"enemy":
 				queue_log_message(str("\n" + fighter.display_name + " attacked " + target.display_name + " for " + str(fighter.attack) + " damage!"), Color.TOMATO)
 			fighter.cooldown_left = fighter.action_cooldown
@@ -162,8 +165,8 @@ func _process(delta: float) -> void:
 		update_status_labels()
 	
 	elif battle_ended == true and current_section != sections.size():
-		$"../BattleUI/Choices/NextSection".disabled = false
-		$"../BattleUI/Choices/HealButton".disabled = false
+		$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = false
+		$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = false
 		
 	
 func find_target_for(combatant) -> CombatantState:
@@ -234,7 +237,7 @@ func update_status_labels():
 	var enemy_count = 0
 	for combatant in enemy_combatants:
 		enemy_count += 1
-	$"../BattleUI/StatisticsTable/EnemyCounter".text = "Enemies left: " + str(enemy_count)
+	$"../BattleUI/ReferenceNode/StatisticsTable/EnemyCounter".text = "Enemies left: " + str(enemy_count)
 	
 	#patient status label
 	var patient_status_label: String
@@ -248,9 +251,12 @@ func update_status_labels():
 		patient_status_label = "DECLINING"
 	elif patient_status <= 100:
 		patient_status_label = "GUARDED"
-	$"../BattleUI/StatisticsTable/PatientStatus".text = "Patient status: " + str(patient_status_label)
+	$"../BattleUI/ReferenceNode/StatisticsTable/PatientStatus".text = "Patient status: " + str(patient_status_label)
 
 func on_final_section_reached():
+	calculate_patient_status()
+	get_net_earnings()
+	
 	var assault_names: Array
 	var medic_names: Array
 	var overall_first_aid_stat
@@ -280,14 +286,65 @@ func on_final_section_reached():
 	for i in range(2):
 		queue_log_message("\n...", Color.ALICE_BLUE)
 	var winning_score = overall_first_aid_stat + patient_status
+	#WIN
 	if winning_score >= difficulty_check_for_medics:
 		queue_log_message(str(str("\n[color=#98FB98]" + medic_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Patient successfully stabilized and ready for transport, awaiting evac.[/color]"), null)
-		$"../BattleUI/BattleAbilities/FinishButton".disabled = false
+		$"../BattleUI/ReferenceNode/BattleAbilities/FinishButton".disabled = false
+		$"..".end_text = $"..".end_text_success
+		$"../MissionEndTextWindow/MissionResultText".text = "SUCCESS"
+		
+		for item in mission_expenses:
+			var label = Label.new()
+			label.text = item + " - $" + str(-mission_expenses[item])
+			$"../MissionResultsWindow/MoneyResults/ExpensesTable".add_child(label)
+		for item in mission_earnings:
+			var label = Label.new()
+			label.text = item + " - $" + str(mission_earnings[item])
+			$"../MissionResultsWindow/MoneyResults/EarningsTable".add_child(label)
+			
+	#LOSE
 	elif  winning_score < difficulty_check_for_medics:
 		queue_log_message(str(str("\n[color=#98FB98]" + medic_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Shit! We lost him. Patient unresponsive to administered aid, declaring death on site.[/color]"), null)
-		$"../BattleUI/BattleAbilities/FinishButton".disabled = false
+		$"../BattleUI/ReferenceNode/BattleAbilities/FinishButton".disabled = false
+		$"..".end_text = $"..".end_text_failure
+		$"../MissionEndTextWindow/MissionResultText".text = "FAILURE"
+		
+		for item in mission_expenses:
+			var label = Label.new()
+			label.text = item + " - $" + str(-mission_expenses[item])
+			$"../MissionResultsWindow/MoneyResults/ExpensesTable".add_child(label)
+		for item in mission_earnings:
+			var label = Label.new()
+			label.text = item + " - $" + str(mission_earnings[item])
+			$"../MissionResultsWindow/MoneyResults/EarningsTable".add_child(label)
 
+func calculate_patient_status():
+	print("PATIENT STATUS: " + str(patient_status))
+	if patient_status >= 90:
+		mission_earnings["Patient survived"] = 500
+		$"../MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP".text = "VIP - STABLE"
+	elif patient_status >= 70 and patient_status <= 89:
+		mission_earnings["Patient lightly wounded"] = 350
+		$"../MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP".text = "VIP - DECLINING"
+	elif patient_status >= 40 and patient_status <= 69:
+		mission_earnings["Patient seriously wounded"] = 150
+		$"../MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP".text = "VIP - SERIOUS"
+	elif patient_status >= 1 and patient_status <= 39:
+		mission_earnings["Patient status critical"] = 100
+		$"../MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP".text = "VIP - CRITICAL"
+	elif patient_status <= 0:
+		mission_earnings["Patient died"] = -300
+		$"../MissionResultsWindow/PersonnelStatusBG/VIPStatus/VIP".text = "VIP - DEAD"
 
+func get_net_earnings():
+	var total_earnings = 0
+	var total_expenses = 0
+	
+	for source: String in mission_earnings.keys():
+		total_earnings += mission_earnings[source]
+	for source: String in mission_expenses.keys():
+		total_expenses += mission_expenses[source]
+	$"../MissionResultsWindow/MoneyResults/Total".text = "TOTAL: $" + str((total_earnings - total_expenses))
 
 func _on_heal_button_pressed() -> void:
 	if friendly_combatants.is_empty() == true:
