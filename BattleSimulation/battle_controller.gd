@@ -44,6 +44,7 @@ var team_data: Dictionary
 var current_section: int = 0
 var patient_status: float = 100.0
 
+var quest_ended = false
 var battle_ended = false
 var battle_active = false
 
@@ -164,7 +165,7 @@ func _process(delta: float) -> void:
 		patient_status -= delta
 		update_status_labels()
 	
-	elif battle_ended == true and current_section != sections.size():
+	elif battle_ended == true and current_section != sections.size() and quest_ended == false:
 		$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = false
 		$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = false
 		
@@ -254,9 +255,13 @@ func update_status_labels():
 	$"../BattleUI/ReferenceNode/StatisticsTable/PatientStatus".text = "Patient status: " + str(patient_status_label)
 
 func on_final_section_reached():
+	quest_ended = true
 	calculate_patient_status()
 	get_net_earnings()
 	
+	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true
+	$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = true
+	$"../BattleUI/ReferenceNode/Choices/StabilizeButton".disabled = true
 	var assault_names: Array
 	var medic_names: Array
 	var overall_first_aid_stat
