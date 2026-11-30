@@ -7,4 +7,5 @@ script = ExtResource("1_3byec")
 weapon_name = "Shotgun"
 weapon_damage = 20
 weapon_cooldown = 8.0
+cost_per_round = 2.0
 metadata/_custom_type_script = "uid://c0ubga61b0k6j"
