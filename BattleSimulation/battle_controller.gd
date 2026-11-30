@@ -31,12 +31,14 @@ const BANDIT_NICKNAMES: Array[String] = [
 
 #the more - the less the negative effect of healing will be
 @export var patient_status_negative_modifier_on_heal = 100
+@export var difficulty_check_for_medics = 100
 
 var label_combatant: Dictionary = {}
 var combatants: Array = []
 var friendly_combatants: Array = []
 var enemy_combatants: Array = []
 var sections: Dictionary = {}
+var team_data: Dictionary
 var current_section: int = 0
 var patient_status: float = 100.0
 
@@ -92,6 +94,9 @@ func start_new_section():
 	if sections.has(next_section) == false:
 		queue_log_message("\n All sections cleared!", Color.GOLD)
 		battle_ended = true
+		$"../BattleUI/Choices/NextSection".disabled = true
+		$"../BattleUI/Choices/HealButton".disabled = true
+		on_final_section_reached()
 		return
 	
 	current_section = next_section
@@ -191,7 +196,7 @@ func check_if_alive():
 			elif combatant.side == &"enemy":
 				enemy_combatants.erase(combatant)
 
-func queue_log_message(message: String, color: Color):
+func queue_log_message(message: String, color):
 	log_queue.append({"message": message, "color": color})
 	
 	if log_timer.is_stopped() == true:
@@ -210,10 +215,13 @@ func show_next_log_message():
 func _on_log_timer_timeout():
 	show_next_log_message()
 
-func add_log_message(message: String, color: Color):
-	battle_log.push_color(color)
-	battle_log.add_text(message)
-	battle_log.pop()
+func add_log_message(message: String, color):
+	if color != null:
+		battle_log.push_color(color)
+		battle_log.add_text(message)
+		battle_log.pop()
+	elif color == null:
+		battle_log.append_text(message)
 	
 func update_status_labels():
 	for combatant in friendly_combatants:
@@ -241,6 +249,45 @@ func update_status_labels():
 	elif patient_status <= 100:
 		patient_status_label = "GUARDED"
 	$"../BattleUI/StatisticsTable/PatientStatus".text = "Patient status: " + str(patient_status_label)
+
+func on_final_section_reached():
+	var assault_names: Array
+	var medic_names: Array
+	var overall_first_aid_stat
+	if team_data.is_empty():
+		push_error("TEAM DATA NOT FOUND WHEN CALCULATING BATTLE RESULTS")
+		overall_first_aid_stat = 0
+	else:
+		overall_first_aid_stat = team_data["medic_first_aid"]
+	for combatant in friendly_combatants:
+		if combatant.role == "Assault":
+			assault_names.append(combatant.display_name)
+		elif combatant.role == "Medic":
+			medic_names.append(combatant.display_name)
+	
+	if assault_names.is_empty():
+		assault_names.append("Gaben")
+	if medic_names.is_empty():
+		medic_names.append("Gaben")
+	
+	queue_log_message(str(str("\n[color=#CD5C5C]" + assault_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Visuals on the patient, securing perimeter...[/color]"), null)
+	log_message_delay = 1.0
+	for i in range(3):
+		queue_log_message("\n...", Color.ALICE_BLUE)
+	queue_log_message(str(str("\n[color=#CD5C5C]" + assault_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Secured, area ready for medical procedures.[/color]"), null)
+	queue_log_message("\n...", Color.ALICE_BLUE)
+	queue_log_message(str(str("\n[color=#98FB98]" + medic_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Preparing for medical intrusion... Administering aid...[/color]"), null)
+	for i in range(2):
+		queue_log_message("\n...", Color.ALICE_BLUE)
+	var winning_score = overall_first_aid_stat + patient_status
+	if winning_score >= difficulty_check_for_medics:
+		queue_log_message(str(str("\n[color=#98FB98]" + medic_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Patient successfully stabilized and ready for transport, awaiting evac.[/color]"), null)
+		$"../BattleUI/BattleAbilities/FinishButton".disabled = false
+	elif  winning_score < difficulty_check_for_medics:
+		queue_log_message(str(str("\n[color=#98FB98]" + medic_names.pick_random() + "[/color] - ") + "[color=#F0F8FF]Shit! We lost him. Patient unresponsive to administered aid, declaring death on site.[/color]"), null)
+		$"../BattleUI/BattleAbilities/FinishButton".disabled = false
+
+
 
 func _on_heal_button_pressed() -> void:
 	if friendly_combatants.is_empty() == true:

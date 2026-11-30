@@ -8,6 +8,7 @@ var kill_count: int = 0
 var enemy_type = "default"
 
 var operative_list: Array[Dictionary] = []
+var team_data: Dictionary
 var combatant_list: Array[CombatantState] = []
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _ready() -> void:
 			continue
 		
 		
+	$BattleController.team_data = team_data
 	$BattleController.sections = sections_enemies
 	$BattleController.start_battle(combatant_list)
 
@@ -58,3 +60,20 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 #	pass
+
+
+func _on_finish_button_pressed() -> void:
+		var target_size = Vector2.ZERO
+		var target_larger_size = Vector2(1.1, 1.1)
+		var tween = get_tree().create_tween()
+		#quest window shrinks down to 0
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property($BattleUI, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+		#mission results window drops down off-screen
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.chain()
+		tween.tween_property($MissionResultsWindow, "global_position", Vector2($BattleUI/ReferenceNode.size.x, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		#mission end text window drops down
+		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 70), 0.2).set_trans(Tween.TRANS_EXPO)
+		tween.chain()
+		tween.tween_property($MissionEndTextWindow, "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

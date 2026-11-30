@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c4i7wlpg6rgan" path="res://BattleSimulation/battle_session.gd" id="1_1x0wo"]
 [ext_resource type="Script" uid="uid://dfsaav2bn2hcr" path="res://BattleSimulation/battle_controller.gd" id="2_whtjf"]
+[ext_resource type="PackedScene" uid="uid://dk0r0th0y5fb7" path="res://mission_results_window.tscn" id="3_thfsv"]
+[ext_resource type="PackedScene" uid="uid://t8aqy6j3g0v5" path="res://mission_end_text_window.tscn" id="4_fdxnl"]
 
 [node name="BattleSession" type="Node" unique_id=1361987580]
 script = ExtResource("1_1x0wo")
@@ -12,6 +14,13 @@ script = ExtResource("2_whtjf")
 [node name="LogTimer" type="Timer" parent="BattleController" unique_id=723370722]
 
 [node name="BattleUI" type="CanvasLayer" parent="." unique_id=522989650]
+
+[node name="ReferenceNode" type="Control" parent="BattleUI" unique_id=836776705]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="BG" type="Panel" parent="BattleUI" unique_id=406682550]
 offset_left = 21.0
@@ -56,14 +65,18 @@ offset_bottom = 609.0
 [node name="Button" type="Button" parent="BattleUI/BattleAbilities" unique_id=1929108963]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+disabled = true
 
 [node name="Button2" type="Button" parent="BattleUI/BattleAbilities" unique_id=1682242356]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+disabled = true
 
-[node name="Button3" type="Button" parent="BattleUI/BattleAbilities" unique_id=2069976260]
+[node name="FinishButton" type="Button" parent="BattleUI/BattleAbilities" unique_id=2069976260]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+disabled = true
+text = "FINISH"
 
 [node name="LogBG" type="Panel" parent="BattleUI" unique_id=1232345702]
 offset_left = 41.0
@@ -77,6 +90,7 @@ offset_left = 12.0
 offset_top = 8.0
 offset_right = 750.0
 offset_bottom = 369.0
+bbcode_enabled = true
 scroll_following = true
 vertical_alignment = 2
 
@@ -142,5 +156,18 @@ text = "Section:"
 layout_mode = 2
 text = "Enemies killed:"
 
+[node name="MissionResultsWindow" parent="." unique_id=2025563210 instance=ExtResource("3_thfsv")]
+offset_left = 1152.0
+offset_top = -510.0
+offset_right = 1149.0
+offset_bottom = -648.0
+
+[node name="MissionEndTextWindow" parent="." unique_id=1706864080 instance=ExtResource("4_fdxnl")]
+offset_left = 3.0
+offset_top = -510.0
+offset_right = 0.0
+offset_bottom = -648.0
+
 [connection signal="pressed" from="BattleUI/Choices/NextSection" to="BattleController" method="_on_next_section_pressed"]
 [connection signal="pressed" from="BattleUI/Choices/HealButton" to="BattleController" method="_on_heal_button_pressed"]
+[connection signal="pressed" from="BattleUI/BattleAbilities/FinishButton" to="." method="_on_finish_button_pressed"]
