@@ -259,6 +259,19 @@ func on_final_section_reached():
 	calculate_patient_status()
 	get_net_earnings()
 	
+	for combatant in friendly_combatants:
+		var label = Label.new()
+		if combatant.health < combatant.max_health:
+			label.text = str(combatant.display_name) + " - WOUNDED"
+		elif combatant.health >= combatant.max_health:
+			label.text = str(combatant.display_name) + " - STABLE"
+		
+		if combatant.role == "Assault":
+			$"../MissionResultsWindow/PersonnelStatusBG/AssaultStatus".add_child(label)
+		elif combatant.role == "Medic":
+			$"../MissionResultsWindow/PersonnelStatusBG/MedicStatus".add_child(label)
+	
+	
 	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true
 	$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = true
 	$"../BattleUI/ReferenceNode/Choices/StabilizeButton".disabled = true
