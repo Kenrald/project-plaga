@@ -261,6 +261,8 @@ func on_final_section_reached():
 	
 	for combatant in friendly_combatants:
 		var label = Label.new()
+		var exp_label = Label.new()
+		exp_label.text = "+" + str($"..".experience_gain)
 		if combatant.health < combatant.max_health:
 			label.text = str(combatant.display_name) + " - WOUNDED"
 		elif combatant.health >= combatant.max_health:
@@ -268,8 +270,13 @@ func on_final_section_reached():
 		
 		if combatant.role == "Assault":
 			$"../MissionResultsWindow/PersonnelStatusBG/AssaultStatus".add_child(label)
+			$"../MissionResultsWindow/PersonnelStatusBG/AssaultExperience".add_child(exp_label)
 		elif combatant.role == "Medic":
 			$"../MissionResultsWindow/PersonnelStatusBG/MedicStatus".add_child(label)
+			$"../MissionResultsWindow/PersonnelStatusBG/MedicExperience".add_child(exp_label)
+		
+		var node = combatant.node_id
+		node.update_experience($"..".experience_gain)
 	
 	
 	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true

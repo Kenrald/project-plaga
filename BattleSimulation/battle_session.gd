@@ -6,9 +6,10 @@ var patient_status: int = 100
 var enemy_count: int = 1
 var kill_count: int = 0
 var enemy_type = "default"
+var experience_gain: int = 250
 
 var end_text_success: String = "The team has successfully cleared the area and evacuated with the client"
-var end_text_failure: String = "Client deceased and rejuvenation attempts failed. We lost them"
+var end_text_failure: String = "Client has deceased and rejuvenation attempts failed. We lost them"
 var end_text: String = ""
 
 var operative_list: Array[Dictionary] = []
