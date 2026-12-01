@@ -275,6 +275,7 @@ func on_final_section_reached():
 			$"../MissionResultsWindow/PersonnelStatusBG/MedicStatus".add_child(label)
 			$"../MissionResultsWindow/PersonnelStatusBG/MedicExperience".add_child(exp_label)
 		
+		#updates experience of the selected operator
 		var node = combatant.node_id
 		node.update_experience($"..".experience_gain)
 	
