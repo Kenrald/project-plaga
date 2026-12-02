@@ -109,7 +109,7 @@ func start_new_section():
 		combatants.erase(combatant)
 	enemy_combatants.clear()
 	
-	spawn_enemies(sections[current_section], bandit)
+	spawn_enemies(sections[current_section], $"..".battle_definition.enemy_definition)
 	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true
 	$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = true
 
@@ -371,6 +371,11 @@ func get_net_earnings():
 	for source: String in mission_expenses.keys():
 		total_expenses += mission_expenses[source]
 	$"../MissionResultsWindow/MoneyResults/Total".text = "TOTAL: $" + str((total_earnings - total_expenses))
+	var world = get_tree().current_scene
+	if world.money != null:
+		world.money += (total_earnings - total_expenses)
+		world.update_money()
+
 
 func _on_heal_button_pressed() -> void:
 	if friendly_combatants.is_empty() == true:

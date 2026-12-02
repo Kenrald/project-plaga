@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://bg3enkuct7cix"]
 
 [ext_resource type="Script" uid="uid://c4i7wlpg6rgan" path="res://BattleSimulation/battle_session.gd" id="1_1x0wo"]
+[ext_resource type="Resource" uid="uid://bicv5pe7h7124" path="res://quest resources/Battles/battle_1.tres" id="2_fdxnl"]
 [ext_resource type="Script" uid="uid://dfsaav2bn2hcr" path="res://BattleSimulation/battle_controller.gd" id="2_whtjf"]
 [ext_resource type="PackedScene" uid="uid://dk0r0th0y5fb7" path="res://mission_results_window.tscn" id="3_thfsv"]
 [ext_resource type="PackedScene" uid="uid://t8aqy6j3g0v5" path="res://mission_end_text_window.tscn" id="4_fdxnl"]
 
 [node name="BattleSession" type="Node" unique_id=1361987580]
 script = ExtResource("1_1x0wo")
+battle_definition = ExtResource("2_fdxnl")
 
 [node name="BattleController" type="Node" parent="." unique_id=1568279482]
 script = ExtResource("2_whtjf")

@@ -1,8 +1,10 @@
 extends Node
 
+@export var battle_definition: BattleDefinition
+
 var sections: int = 1
 var sections_enemies: Dictionary[int, int] = {0: 0, 1: 3, 2: 5, 999: 0}
-var patient_status: int = 100
+var patient_status: float = 100
 var enemy_count: int = 1
 var kill_count: int = 0
 var enemy_type = "default"
@@ -21,6 +23,16 @@ signal battle_finished
 func _ready() -> void:
 	$BattleController.queue_log_message(str("\nInitiating battle session"), Color.ALICE_BLUE)
 	$BattleController.queue_log_message(str("\n------------------"), Color.ALICE_BLUE)
+	
+	if battle_definition == null:
+		push_error("BATTLE DEFINITION NOT FOUND")
+		return
+	
+	sections_enemies = battle_definition.section_enemies
+	patient_status = battle_definition.initial_patient_status
+	experience_gain = battle_definition.experience_gain
+	$BattleController.difficulty_check_for_medics = battle_definition.difficulty_check_for_medics
+	$BattleController.patient_status_negative_modifier_on_heal = battle_definition.patient_status_negative_modifier_on_heal
 	
 	for operative in operative_list:
 		if operative["name"] == null or operative == null:
