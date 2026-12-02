@@ -42,3 +42,6 @@ offset_top = 215.264
 offset_right = 150.12
 offset_bottom = 235.264
 text = "NEXT >"
+
+[connection signal="pressed" from="card_slot/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="card_slot/Next" to="." method="_on_next_pressed"]

@@ -2,8 +2,11 @@ extends Control
 
 var operatives_list: Dictionary[int, Node]
 var world_node
+var list_id = 0
 
 @onready var card_scene = preload("res://operative_card.tscn")
+
+var operative
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,8 +43,18 @@ func spawn_example_card():
 	new_operative.origin_point = slot_center
 	new_operative.absolute_origin_point = slot_center
 	
-
+	operative = new_operative
 	
+func change_operative():
+	var current_operative = operatives_list[list_id]
+	
+	operative.operator_name = current_operative.operator_name
+	operative.operative_class = current_operative.operative_class
+	operative.main_operative_stat = current_operative.main_operative_stat
+	operative.secondary_operative_stat = current_operative.secondary_operative_stat
+	operative.experience = current_operative.experience
+	operative.update_labels()
+	operative.change_bg_color()
 	
 func update_operatives_list():
 	operatives_list.clear()
@@ -49,3 +62,19 @@ func update_operatives_list():
 	for operative in %Cards.get_children():
 		operatives_list[place_id] = operative
 		place_id += 1
+
+
+func _on_back_pressed() -> void:
+	update_operatives_list()
+	list_id -= 1
+	if list_id < 0:
+		list_id = operatives_list.size() - 1
+	change_operative()
+
+
+func _on_next_pressed() -> void:
+	update_operatives_list()
+	list_id += 1
+	if list_id > operatives_list.size() - 1:
+		list_id = 0
+	change_operative()
