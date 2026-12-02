@@ -43,5 +43,13 @@ offset_right = 150.12
 offset_bottom = 235.264
 text = "NEXT >"
 
+[node name="Label" type="Label" parent="." unique_id=1384743280]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 86.0
+offset_right = 567.0
+offset_bottom = 153.0
+text = "123"
+
 [connection signal="pressed" from="card_slot/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="card_slot/Next" to="." method="_on_next_pressed"]

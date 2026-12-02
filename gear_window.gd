@@ -44,6 +44,7 @@ func spawn_example_card():
 	new_operative.absolute_origin_point = slot_center
 	
 	operative = new_operative
+	$Label.text = operative.operative_weapon.weapon_name
 	
 func change_operative():
 	var current_operative = operatives_list[list_id]
@@ -53,8 +54,11 @@ func change_operative():
 	operative.main_operative_stat = current_operative.main_operative_stat
 	operative.secondary_operative_stat = current_operative.secondary_operative_stat
 	operative.experience = current_operative.experience
+	operative.operative_weapon = current_operative.operative_weapon
 	operative.update_labels()
 	operative.change_bg_color()
+	
+	$Label.text = operative.operative_weapon.weapon_name
 	
 func update_operatives_list():
 	operatives_list.clear()
