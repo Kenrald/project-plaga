@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bqv38o6aax3fd"]
+
+[ext_resource type="Script" uid="uid://db121y18kfktc" path="res://gear_window.gd" id="1_xfbch"]
+[ext_resource type="PackedScene" uid="uid://ddb4jm63sn1r" path="res://card_slot.tscn" id="2_512eo"]
+
+[node name="GearWindow" type="Control" unique_id=1325993604]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xfbch")
+
+[node name="BG" type="Panel" parent="." unique_id=635603152]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 41.0
+offset_right = 1047.0
+offset_bottom = 483.0
+
+[node name="card_slot" parent="." unique_id=2075680984 instance=ExtResource("2_512eo")]
+layout_mode = 1
+offset_left = 195.76001
+offset_top = 178.472
+offset_right = 196.0
+offset_bottom = 178.70398
+card_slot_status = "inactive"
+
+[node name="Back" type="Button" parent="card_slot" unique_id=1654954775]
+layout_mode = 0
+offset_left = 0.11999512
+offset_top = 215.264
+offset_right = 71.119995
+offset_bottom = 235.264
+text = "< BACK"
+
+[node name="Next" type="Button" parent="card_slot" unique_id=2047657016]
+layout_mode = 0
+offset_left = 79.119995
+offset_top = 215.264
+offset_right = 150.12
+offset_bottom = 235.264
+text = "NEXT >"

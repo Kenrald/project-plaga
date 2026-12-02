@@ -263,6 +263,7 @@ func update_experience(amount):
 		$SecondaryStatHbox/UpgradeSecondaryStatButtonPlus.disabled = true
 	
 func update_labels():
+	$Name.text = operator_name
 	if operative_class == "Assault":
 		$MainStatHbox/MainSkill.text = "Attack - " + str(main_operative_stat)
 		$SecondaryStatHbox/SecondarySkill.text = "Defence - " + str(secondary_operative_stat)

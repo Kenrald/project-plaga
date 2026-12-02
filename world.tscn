@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://brdarrknjbpo1" path="res://call_handler.gd" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="8_ioo17"]
 [ext_resource type="Resource" uid="uid://l5llpmpx8quq" path="res://Items/Weapons/shotgun.tres" id="8_k3n1d"]
+[ext_resource type="PackedScene" uid="uid://bqv38o6aax3fd" path="res://quest resources/Battles/gear_window.tscn" id="9_2o6r5"]
 [ext_resource type="Resource" uid="uid://dpbd4y6cosfrb" path="res://quest resources/FirstQuest/first_rescue_new.tres" id="9_wse8f"]
 [ext_resource type="Resource" uid="uid://b6on22e8ugla3" path="res://quest resources/FirstQuest/second_rescue.tres" id="10_wse8f"]
 
@@ -138,6 +139,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Cards" type="Node" parent="UI Scene/CanvasLayer/MainUI" unique_id=2033459791]
+unique_name_in_owner = true
 process_mode = 3
 
 [node name="operative_card0" parent="UI Scene/CanvasLayer/MainUI/Cards" unique_id=1033567160 instance=ExtResource("6_pkg7o")]
@@ -228,6 +230,13 @@ offset_top = 6.0
 offset_right = 188.0
 offset_bottom = 33.0
 text = "STORE"
+
+[node name="GearWindow" parent="UI Scene/CanvasLayer/MainUI" unique_id=1325993604 instance=ExtResource("9_2o6r5")]
+layout_mode = 1
+offset_left = -11.0
+offset_top = 22.0
+offset_right = -11.0
+offset_bottom = 22.0
 
 [node name="Cards" type="Node" parent="UI Scene" unique_id=1755910406]
 
