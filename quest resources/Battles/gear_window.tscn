@@ -23,7 +23,7 @@ offset_bottom = 483.0
 layout_mode = 1
 offset_left = 195.76001
 offset_top = 178.472
-offset_right = 196.0
+offset_right = 196.00002
 offset_bottom = 178.70398
 card_slot_status = "inactive"
 
@@ -43,13 +43,59 @@ offset_right = 150.12
 offset_bottom = 235.264
 text = "NEXT >"
 
-[node name="Label" type="Label" parent="." unique_id=1384743280]
+[node name="WeaponButton" type="Button" parent="." unique_id=1940619255]
 layout_mode = 0
-offset_left = 322.0
-offset_top = 86.0
-offset_right = 567.0
-offset_bottom = 153.0
-text = "123"
+offset_left = 317.0
+offset_top = 107.0
+offset_right = 556.0
+offset_bottom = 137.0
+text = "Pistol"
+alignment = 0
+
+[node name="Label" type="Label" parent="WeaponButton" unique_id=1953401481]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 239.0
+offset_bottom = -7.0
+text = "Weapon"
+
+[node name="WeaponDropDown" type="VBoxContainer" parent="WeaponButton" unique_id=272444069]
+visible = false
+layout_mode = 0
+offset_top = 35.0
+offset_right = 239.0
+offset_bottom = 229.0
+
+[node name="PistolButton" type="Button" parent="WeaponButton/WeaponDropDown" unique_id=1099336371]
+custom_minimum_size = Vector2(239, 31)
+layout_mode = 2
+text = "Pistol"
+alignment = 0
+
+[node name="ShotgunButton" type="Button" parent="WeaponButton/WeaponDropDown" unique_id=1380871518]
+custom_minimum_size = Vector2(239, 31)
+layout_mode = 2
+text = "Shotgun"
+alignment = 0
+
+[node name="ARButton" type="Button" parent="WeaponButton/WeaponDropDown" unique_id=2010339557]
+custom_minimum_size = Vector2(239, 31)
+layout_mode = 2
+text = "Assault Rifle"
+alignment = 0
+
+[node name="Button" type="Button" parent="." unique_id=1560932511]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 240.0
+offset_right = 939.0
+offset_bottom = 362.0
+text = "KILL ME"
 
 [connection signal="pressed" from="card_slot/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="card_slot/Next" to="." method="_on_next_pressed"]
+[connection signal="mouse_exited" from="WeaponButton" to="." method="_on_weapon_button_mouse_exited"]
+[connection signal="pressed" from="WeaponButton" to="." method="_on_weapon_button_pressed"]
+[connection signal="pressed" from="WeaponButton/WeaponDropDown/PistolButton" to="." method="_on_pistol_button_pressed"]
+[connection signal="pressed" from="WeaponButton/WeaponDropDown/ShotgunButton" to="." method="_on_shotgun_button_pressed"]
+[connection signal="pressed" from="WeaponButton/WeaponDropDown/ARButton" to="." method="_on_ar_button_pressed"]

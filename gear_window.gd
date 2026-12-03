@@ -4,12 +4,17 @@ var operatives_list: Dictionary[int, Node]
 var world_node
 var list_id = 0
 
+const ASSAULT_RIFLE: WeaponDefiniton = preload("res://Items/Weapons/assault_rifle.tres")
+const SHOTGUN: WeaponDefiniton = preload("res://Items/Weapons/shotgun.tres")
+const PISTOL: WeaponDefiniton = preload("res://Items/Weapons/pistol.tres")
+
 @onready var card_scene = preload("res://operative_card.tscn")
 
 var operative
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	world_node = get_tree().current_scene
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -47,7 +52,6 @@ func spawn_example_card():
 	new_operative.absolute_origin_point = slot_center
 	
 	operative = new_operative
-	$Label.text = operative.operative_weapon.weapon_name
 	
 func change_operative():
 	var current_operative = operatives_list[list_id]
@@ -65,21 +69,17 @@ func change_operative():
 	operative.update_labels()
 	operative.change_bg_color()
 	
-	$Label.text = operative.operative_weapon.weapon_name
+	$WeaponButton.text = operative.operative_weapon.weapon_name
 	
 func update_operatives_list():
 	operatives_list.clear()
 	var place_id = 0
 	for card_slot in $"../Hand/HBoxContainer".get_children():
-		print("SLOT INFO: " + str(card_slot.operative_info))
 		if card_slot.operative_info.is_empty() == true:
-			print("OPERATIVE INFO DICTIONARY IS EMPTY")
 			continue
 		if card_slot.operative_info["node"] == null or card_slot.operative_info == null:
-			print("SLOT INFO NOT FOUND " + str(card_slot.operative_info))
 			continue
 		operatives_list[place_id] = card_slot.operative_info["node"]
-		print("ADDED " + str(operatives_list))
 		place_id += 1
 
 func _on_back_pressed() -> void:
@@ -96,3 +96,35 @@ func _on_next_pressed() -> void:
 	if list_id > operatives_list.size() - 1:
 		list_id = 0
 	change_operative()
+
+
+func _on_weapon_button_pressed() -> void:
+	$WeaponButton/WeaponDropDown.visible = !$WeaponButton/WeaponDropDown.visible
+
+
+func _on_weapon_button_mouse_exited() -> void:
+	pass
+
+
+func _on_pistol_button_pressed() -> void:
+	$WeaponButton.text = str("Pistol")
+	operatives_list[list_id].operative_weapon = PISTOL
+	print(operatives_list[list_id].operative_weapon)
+	$WeaponButton/WeaponDropDown.visible = false
+
+
+func _on_shotgun_button_pressed() -> void:
+	$WeaponButton.text = str("Shotgun")
+	operatives_list[list_id].operative_weapon = SHOTGUN
+	print(operatives_list[list_id].operative_weapon)
+	$WeaponButton/WeaponDropDown.visible = false
+
+func _on_ar_button_pressed() -> void:
+	$WeaponButton.text = str("Assault Rifle")
+	operatives_list[list_id].operative_weapon = ASSAULT_RIFLE
+	print(operatives_list[list_id].operative_weapon)
+	$WeaponButton/WeaponDropDown.visible = false
+
+
+func _on_button_pressed() -> void:
+	queue_free()
