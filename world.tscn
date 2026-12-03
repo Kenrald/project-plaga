@@ -231,12 +231,18 @@ offset_right = 188.0
 offset_bottom = 33.0
 text = "STORE"
 
+[node name="GearButton" type="Button" parent="UI Scene/CanvasLayer/MainUI" unique_id=989206832]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 6.0
+offset_right = 385.0
+offset_bottom = 37.0
+text = "GEAR"
+
 [node name="GearWindow" parent="UI Scene/CanvasLayer/MainUI" unique_id=1325993604 instance=ExtResource("9_2o6r5")]
 layout_mode = 1
-offset_left = -11.0
-offset_top = 22.0
-offset_right = -11.0
-offset_bottom = 22.0
+offset_left = -1152.0
+offset_right = -1152.0
 
 [node name="Cards" type="Node" parent="UI Scene" unique_id=1755910406]
 
@@ -248,6 +254,9 @@ call_pool = Array[ExtResource("8_ioo17")]([ExtResource("9_wse8f"), ExtResource("
 
 [connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/ShopWindow/CloseButton" to="." method="_on_store_close_button_pressed"]
 [connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/StoreButton" to="." method="_on_store_button_pressed"]
+[connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/GearButton" to="." method="_on_gear_button_pressed"]
+[connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/GearWindow/Button" to="." method="_on_gear_close_button_pressed"]
 
 [editable path="UI Scene/CanvasLayer/MainUI/ShopWindow"]
 [editable path="UI Scene/CanvasLayer/MainUI/Hand"]
+[editable path="UI Scene/CanvasLayer/MainUI/GearWindow"]
