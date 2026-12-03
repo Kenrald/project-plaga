@@ -51,6 +51,13 @@ func spawn_example_card():
 	new_operative.origin_point = slot_center
 	new_operative.absolute_origin_point = slot_center
 	
+	if new_operative.operative_weapon == PISTOL:
+		_on_pistol_button_pressed()
+	elif new_operative.operative_weapon == SHOTGUN:
+		_on_shotgun_button_pressed()
+	elif new_operative.operative_weapon == ASSAULT_RIFLE:
+		_on_ar_button_pressed()
+	
 	operative = new_operative
 	
 func change_operative():

@@ -173,7 +173,6 @@ text = "CLOSE"
 [connection signal="pressed" from="WeaponButton/WeaponDropDown/ShotgunButton" to="." method="_on_shotgun_button_pressed"]
 [connection signal="pressed" from="WeaponButton/WeaponDropDown/ARButton" to="." method="_on_ar_button_pressed"]
 [connection signal="mouse_exited" from="ArmorButton" to="." method="_on_weapon_button_mouse_exited"]
-[connection signal="pressed" from="ArmorButton" to="." method="_on_weapon_button_pressed"]
 [connection signal="pressed" from="ArmorButton/ArmorDropDown/LightArmorButton" to="." method="_on_light_armor_button_pressed"]
 [connection signal="pressed" from="ArmorButton/ArmorDropDown/MediumArmorButton" to="." method="_on_medium_armor_button_pressed"]
 [connection signal="pressed" from="ArmorButton/ArmorDropDown/HeavyArmorButton" to="." method="_on_heavy_armor_button_pressed"]
