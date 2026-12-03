@@ -389,18 +389,21 @@ func _input(_event: InputEvent) -> void:
 		#$".".scale = Vector2(base_scale, base_scale)
 		target_scale = Vector2(base_scale, base_scale)
 		#checks if the slot is static and updates absolute origin point if it is
+		
+		candidate_slot.operative_info = {
+		"name": operator_name,
+		"role": operative_class,
+		"health": health,
+		"main_skill": main_operative_stat,
+		"secondary_skill": secondary_operative_stat,
+		"weapon": operative_weapon,
+		"node": self
+		}
+		
 		if candidate_slot.card_slot_status == "mission" and is_totally_blocked == false:
 			add_to_group("operatives_selected_for_mission")
 			#print("added to mission group")
-			candidate_slot.operative_info = {
-			"name": operator_name,
-			"role": operative_class,
-			"health": health,
-			"main_skill": main_operative_stat,
-			"secondary_skill": secondary_operative_stat,
-			"weapon": operative_weapon,
-			"node": self
-			}
+			
 			#print("Информация об оперативнике добавлена " + str(candidate_slot.operative_info))
 			
 		elif candidate_slot.card_slot_status == "static" and is_totally_blocked == false:

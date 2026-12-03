@@ -11,6 +11,9 @@ var operative
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	world_node = get_tree().current_scene
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	update_operatives_list()
 	spawn_example_card()
 	
@@ -49,6 +52,10 @@ func spawn_example_card():
 func change_operative():
 	var current_operative = operatives_list[list_id]
 	
+	if operative == null:
+		push_error("OPERATIVE NOT FOUND")
+		return
+	
 	operative.operator_name = current_operative.operator_name
 	operative.operative_class = current_operative.operative_class
 	operative.main_operative_stat = current_operative.main_operative_stat
@@ -63,10 +70,17 @@ func change_operative():
 func update_operatives_list():
 	operatives_list.clear()
 	var place_id = 0
-	for operative in %Cards.get_children():
-		operatives_list[place_id] = operative
+	for card_slot in $"../Hand/HBoxContainer".get_children():
+		print("SLOT INFO: " + str(card_slot.operative_info))
+		if card_slot.operative_info.is_empty() == true:
+			print("OPERATIVE INFO DICTIONARY IS EMPTY")
+			continue
+		if card_slot.operative_info["node"] == null or card_slot.operative_info == null:
+			print("SLOT INFO NOT FOUND " + str(card_slot.operative_info))
+			continue
+		operatives_list[place_id] = card_slot.operative_info["node"]
+		print("ADDED " + str(operatives_list))
 		place_id += 1
-
 
 func _on_back_pressed() -> void:
 	update_operatives_list()

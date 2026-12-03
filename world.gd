@@ -29,7 +29,15 @@ func spawn_cards_in_slots():
 	for child in $"UI Scene/CanvasLayer/MainUI/Cards".get_children():
 		if child is OperativeCard:
 			child.assign_starter_slot($"UI Scene/CanvasLayer/MainUI/Hand/HBoxContainer".get_child(selected_slot_id))
-			
+			$"UI Scene/CanvasLayer/MainUI/Hand/HBoxContainer".get_child(selected_slot_id).operative_info = {
+			"name": child.operator_name,
+			"role": child.operative_class,
+			"health": child.health,
+			"main_skill": child.main_operative_stat,
+			"secondary_skill": child.secondary_operative_stat,
+			"weapon": child.operative_weapon,
+			"node": child
+			}
 			selected_slot_id += 1
 
 
