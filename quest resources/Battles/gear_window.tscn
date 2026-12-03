@@ -47,8 +47,8 @@ text = "NEXT >"
 layout_mode = 0
 offset_left = 317.0
 offset_top = 107.0
-offset_right = 556.0
-offset_bottom = 137.0
+offset_right = 492.0
+offset_bottom = 138.0
 text = "Pistol"
 alignment = 0
 
@@ -59,38 +59,111 @@ offset_right = 239.0
 offset_bottom = -7.0
 text = "Weapon"
 
+[node name="WeaponStats" type="VBoxContainer" parent="WeaponButton" unique_id=921782647]
+layout_mode = 0
+offset_top = 159.0
+offset_right = 239.0
+offset_bottom = 317.0
+
+[node name="Damage" type="Label" parent="WeaponButton/WeaponStats" unique_id=2081840706]
+layout_mode = 2
+text = "Damage - 100"
+
+[node name="AttackSpeed" type="Label" parent="WeaponButton/WeaponStats" unique_id=1859275228]
+layout_mode = 2
+text = "Attack speed - 100"
+
+[node name="CostPerRound" type="Label" parent="WeaponButton/WeaponStats" unique_id=755382603]
+layout_mode = 2
+text = "Cost per round - 0.1$"
+
 [node name="WeaponDropDown" type="VBoxContainer" parent="WeaponButton" unique_id=272444069]
 visible = false
 layout_mode = 0
 offset_top = 35.0
-offset_right = 239.0
+offset_right = 175.0
 offset_bottom = 229.0
 
 [node name="PistolButton" type="Button" parent="WeaponButton/WeaponDropDown" unique_id=1099336371]
-custom_minimum_size = Vector2(239, 31)
+custom_minimum_size = Vector2(175, 31)
 layout_mode = 2
 text = "Pistol"
 alignment = 0
 
 [node name="ShotgunButton" type="Button" parent="WeaponButton/WeaponDropDown" unique_id=1380871518]
-custom_minimum_size = Vector2(239, 31)
+custom_minimum_size = Vector2(175, 31)
 layout_mode = 2
 text = "Shotgun"
 alignment = 0
 
 [node name="ARButton" type="Button" parent="WeaponButton/WeaponDropDown" unique_id=2010339557]
-custom_minimum_size = Vector2(239, 31)
+custom_minimum_size = Vector2(175, 31)
 layout_mode = 2
 text = "Assault Rifle"
 alignment = 0
 
+[node name="ArmorButton" type="Button" parent="." unique_id=627936906]
+layout_mode = 0
+offset_left = 556.0
+offset_top = 107.0
+offset_right = 731.0
+offset_bottom = 138.0
+text = "Light Armor"
+alignment = 0
+
+[node name="Label" type="Label" parent="ArmorButton" unique_id=1355537599]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 239.0
+offset_bottom = -7.0
+text = "Armor"
+
+[node name="ArmorStats" type="VBoxContainer" parent="ArmorButton" unique_id=1687741927]
+layout_mode = 0
+offset_top = 159.0
+offset_right = 239.0
+offset_bottom = 317.0
+
+[node name="Armor" type="Label" parent="ArmorButton/ArmorStats" unique_id=182377504]
+layout_mode = 2
+text = "Damage reduction - 100"
+
+[node name="Encumbrance" type="Label" parent="ArmorButton/ArmorStats" unique_id=163776157]
+layout_mode = 2
+text = "Encumbrance - 100"
+
+[node name="ArmorDropDown" type="VBoxContainer" parent="ArmorButton" unique_id=300810677]
+visible = false
+layout_mode = 0
+offset_top = 35.0
+offset_right = 175.0
+offset_bottom = 229.0
+
+[node name="LightArmorButton" type="Button" parent="ArmorButton/ArmorDropDown" unique_id=90492865]
+custom_minimum_size = Vector2(175, 31)
+layout_mode = 2
+text = "Light Armor"
+alignment = 0
+
+[node name="MediumArmorButton" type="Button" parent="ArmorButton/ArmorDropDown" unique_id=708318791]
+custom_minimum_size = Vector2(175, 31)
+layout_mode = 2
+text = "Flak Armor"
+alignment = 0
+
+[node name="HeavyArmorButton" type="Button" parent="ArmorButton/ArmorDropDown" unique_id=1150928304]
+custom_minimum_size = Vector2(175, 31)
+layout_mode = 2
+text = "MetalGear Armor"
+alignment = 0
+
 [node name="Button" type="Button" parent="." unique_id=1560932511]
 layout_mode = 0
-offset_left = 509.0
-offset_top = 240.0
-offset_right = 939.0
-offset_bottom = 362.0
-text = "KILL ME"
+offset_left = 100.0
+offset_top = 429.0
+offset_right = 1036.0
+offset_bottom = 471.0
+text = "CLOSE"
 
 [connection signal="pressed" from="card_slot/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="card_slot/Next" to="." method="_on_next_pressed"]
@@ -99,3 +172,8 @@ text = "KILL ME"
 [connection signal="pressed" from="WeaponButton/WeaponDropDown/PistolButton" to="." method="_on_pistol_button_pressed"]
 [connection signal="pressed" from="WeaponButton/WeaponDropDown/ShotgunButton" to="." method="_on_shotgun_button_pressed"]
 [connection signal="pressed" from="WeaponButton/WeaponDropDown/ARButton" to="." method="_on_ar_button_pressed"]
+[connection signal="mouse_exited" from="ArmorButton" to="." method="_on_weapon_button_mouse_exited"]
+[connection signal="pressed" from="ArmorButton" to="." method="_on_weapon_button_pressed"]
+[connection signal="pressed" from="ArmorButton/ArmorDropDown/LightArmorButton" to="." method="_on_light_armor_button_pressed"]
+[connection signal="pressed" from="ArmorButton/ArmorDropDown/MediumArmorButton" to="." method="_on_medium_armor_button_pressed"]
+[connection signal="pressed" from="ArmorButton/ArmorDropDown/HeavyArmorButton" to="." method="_on_heavy_armor_button_pressed"]

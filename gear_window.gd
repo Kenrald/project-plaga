@@ -109,22 +109,49 @@ func _on_weapon_button_mouse_exited() -> void:
 func _on_pistol_button_pressed() -> void:
 	$WeaponButton.text = str("Pistol")
 	operatives_list[list_id].operative_weapon = PISTOL
-	print(operatives_list[list_id].operative_weapon)
 	$WeaponButton/WeaponDropDown.visible = false
+	
+	$WeaponButton/WeaponStats/Damage.text = "Damage - " + str(PISTOL.weapon_damage)
+	$WeaponButton/WeaponStats/AttackSpeed.text = "Attack speed - " + str(PISTOL.weapon_cooldown)
+	$WeaponButton/WeaponStats/CostPerRound.text = "Cost per round - $" + str(PISTOL.cost_per_round)
 
 
 func _on_shotgun_button_pressed() -> void:
 	$WeaponButton.text = str("Shotgun")
 	operatives_list[list_id].operative_weapon = SHOTGUN
-	print(operatives_list[list_id].operative_weapon)
 	$WeaponButton/WeaponDropDown.visible = false
+	
+	$WeaponButton/WeaponStats/Damage.text = "Damage - " + str(SHOTGUN.weapon_damage)
+	$WeaponButton/WeaponStats/AttackSpeed.text = "Attack speed - " + str(SHOTGUN.weapon_cooldown)
+	$WeaponButton/WeaponStats/CostPerRound.text = "Cost per round - $" + str(SHOTGUN.cost_per_round)
+
 
 func _on_ar_button_pressed() -> void:
 	$WeaponButton.text = str("Assault Rifle")
 	operatives_list[list_id].operative_weapon = ASSAULT_RIFLE
-	print(operatives_list[list_id].operative_weapon)
 	$WeaponButton/WeaponDropDown.visible = false
-
+	
+	$WeaponButton/WeaponStats/Damage.text = "Damage - " + str(ASSAULT_RIFLE.weapon_damage)
+	$WeaponButton/WeaponStats/AttackSpeed.text = "Attack speed - " + str(ASSAULT_RIFLE.weapon_cooldown)
+	$WeaponButton/WeaponStats/CostPerRound.text = "Cost per round - $" + str(ASSAULT_RIFLE.cost_per_round)
 
 func _on_button_pressed() -> void:
 	queue_free()
+
+
+func _on_light_armor_button_pressed() -> void:
+	$ArmorButton.text = str("Light Armor")
+	#operatives_list[list_id].operative_armor = LIGHT_ARMOR
+	$ArmorButton/ArmorDropDown.visible = false
+
+
+func _on_medium_armor_button_pressed() -> void:
+	$ArmorButton.text = str("Medium Armor")
+	#operatives_list[list_id].operative_armor = MEDIUM_ARMOR
+	$ArmorButton/ArmorDropDown.visible = false
+
+
+func _on_heavy_armor_button_pressed() -> void:
+	$ArmorButton.text = str("Heavy Armor")
+	#operatives_list[list_id].operative_armor = HEAVY_ARMOR
+	$ArmorButton/ArmorDropDown.visible = false
