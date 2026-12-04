@@ -11,8 +11,9 @@
 [ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="8_ioo17"]
 [ext_resource type="Resource" uid="uid://l5llpmpx8quq" path="res://Items/Weapons/shotgun.tres" id="8_k3n1d"]
 [ext_resource type="PackedScene" uid="uid://bqv38o6aax3fd" path="res://quest resources/Battles/gear_window.tscn" id="9_2o6r5"]
-[ext_resource type="Resource" uid="uid://dpbd4y6cosfrb" path="res://quest resources/FirstQuest/first_rescue_new.tres" id="9_wse8f"]
-[ext_resource type="Resource" uid="uid://b6on22e8ugla3" path="res://quest resources/FirstQuest/second_rescue.tres" id="10_wse8f"]
+[ext_resource type="Resource" uid="uid://c351c0o40mdm3" path="res://quest resources/Calls/Call1_Quest.tres" id="12_70uel"]
+[ext_resource type="Resource" uid="uid://be8swhvlsnegl" path="res://quest resources/Calls/Call2_StatCheck.tres" id="13_hiqwa"]
+[ext_resource type="Resource" uid="uid://cx2fscwkn8xv4" path="res://quest resources/Calls/Call3_Battle.tres" id="14_2u3nc"]
 
 [node name="world" type="Node" unique_id=376790456]
 script = ExtResource("1_dwbse")
@@ -248,7 +249,7 @@ offset_right = -1152.0
 
 [node name="CallHandler" type="Node" parent="." unique_id=379346188]
 script = ExtResource("7_pkg7o")
-call_pool = Array[ExtResource("8_ioo17")]([ExtResource("9_wse8f"), ExtResource("10_wse8f")])
+call_pool = Array[ExtResource("8_ioo17")]([ExtResource("12_70uel"), ExtResource("13_hiqwa"), ExtResource("14_2u3nc")])
 
 [node name="CallSpawnTimer" type="Timer" parent="CallHandler" unique_id=1221742236]
 

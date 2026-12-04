@@ -73,7 +73,7 @@ func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: 
 	if event is InputEventMouseButton \
 	and event.button_index == MOUSE_BUTTON_LEFT \
 	and event.pressed:
-		selected.emit("sosi", "bibu", image, self)
+		selected.emit(call_definition.description, call_definition.patient_status, call_definition.image, self)
 
 func dispatch_team(team_data: Dictionary, seats_data, av_data):
 	var hq_coordinates = $"../../other_marker_collection/HQ_Marker".global_position
@@ -128,6 +128,7 @@ func on_av_arrived(fly_time):
 			battle_window_instance.battle_finished.connect(on_finished_quest)
 			battle_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 			battle_window_instance.team_data = dispatched_team
+			battle_window_instance.battle_definition = call_definition.battle_definition
 			for operative in dispatched_team_info:
 				battle_window_instance.operative_list.append(dispatched_team_info[operative])
 			add_child(battle_window_instance)
@@ -135,13 +136,13 @@ func on_av_arrived(fly_time):
 
 
 func resolve_stat_call(fly_time):
-	var team_attack = dispatched_team.get("assault_attack_stat", 0)
-	var team_defence = dispatched_team.get("assault_defence_stat", 0)
-
-	var attack_passed = team_attack >= required_attack
-	var defence_passed = team_defence >= required_defence
+	#var team_attack = dispatched_team.get("assault_attack_stat", 0)
+	#var team_defence = dispatched_team.get("assault_defence_stat", 0)
+	#
+	#var attack_passed = team_attack >= required_attack
+	#var defence_passed = team_defence >= required_defence
 	
-	var success = attack_passed and defence_passed
+	var success := check_stat_requirement()
 	
 	var quest_window_instance = quest_window.instantiate()
 	quest_window_instance.quest_finished.connect(on_finished_quest)
@@ -158,6 +159,15 @@ func resolve_stat_call(fly_time):
 	
 	add_child(quest_window_instance)
 	quest_window_instance.quest_end(true)
+
+func check_stat_requirement() -> bool:
+	for requirement: StatCheck in call_definition.stat_requirements:
+		var actual_value: int = int(
+			dispatched_team.get(requirement.stat_key, 0)
+		)
+		if actual_value < requirement.minimum_value:
+			return false
+	return true
 
 func assign_stat_check_results(instance):
 	instance.mission_experience["pilot_xp"] = default_xp_gain

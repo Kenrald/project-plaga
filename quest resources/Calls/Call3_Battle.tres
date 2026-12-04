@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://cx2fscwkn8xv4"]
+
+[ext_resource type="Resource" uid="uid://bicv5pe7h7124" path="res://quest resources/Battles/battle_1.tres" id="1_lxkqq"]
+[ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="1_yolll"]
+[ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="2_lxkqq"]
+
+[resource]
+script = ExtResource("1_yolll")
+call_type = 2
+battle_definition = ExtResource("1_lxkqq")
+description = "This is a battle call"
+metadata/_custom_type_script = "uid://bbpgds0qojvj7"

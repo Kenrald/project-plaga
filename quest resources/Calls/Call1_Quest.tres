@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://c351c0o40mdm3"]
+
+[ext_resource type="Resource" uid="uid://bsrqmvbufj3xu" path="res://quest resources/FirstQuest/first_rescue.tres" id="1_5s8wg"]
+[ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="1_ikg87"]
+[ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="2_5s8wg"]
+
+[resource]
+script = ExtResource("1_ikg87")
+description = "This is a quest call"
+quest_definition = ExtResource("1_5s8wg")
+metadata/_custom_type_script = "uid://bbpgds0qojvj7"

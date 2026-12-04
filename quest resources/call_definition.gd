@@ -9,6 +9,8 @@ enum CallType {
 
 @export var call_type: CallType = CallType.QUEST
 
+@export var battle_definition: BattleDefinition
+
 @export_multiline var description: String = ""
 @export_multiline var patient_status: String = ""
 @export var image: Texture2D

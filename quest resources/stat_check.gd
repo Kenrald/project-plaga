@@ -2,11 +2,12 @@ class_name StatCheck
 extends Resource
 
 @export_enum(
-	"assault_attack_stat",
-	"assault_defence_stat",
-	"pilot_piloting_stat",
-	"medic_first_aid_stat"
+	"assault_attack",
+	"assault_defence",
+	"pilot_piloting",
+	"pilot_gunner",
+	"medic_first_aid"
 )
-var stat_key: String = "assault_attack_stat"
+var stat_key: String = "assault_attack"
 
 @export var minimum_value: int = 0

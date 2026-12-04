@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://be8swhvlsnegl"]
+
+[ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="1_lna0e"]
+[ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="2_p65s4"]
+
+[sub_resource type="Resource" id="Resource_10ajd"]
+script = ExtResource("2_p65s4")
+minimum_value = 200
+metadata/_custom_type_script = "uid://xnou20uri1et"
+
+[resource]
+script = ExtResource("1_lna0e")
+call_type = 1
+description = "This is a stat check call"
+stat_requirements = Array[ExtResource("2_p65s4")]([SubResource("Resource_10ajd")])
+stat_success_end_text = "Stat check success"
+stat_failure_end_text = "Stat check failure"
+metadata/_custom_type_script = "uid://bbpgds0qojvj7"

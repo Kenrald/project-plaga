@@ -51,9 +51,9 @@ func _on_call_marker_selected(description: String, patient_status: String, image
 	var call_window_instance = call_window.instantiate()
 	call_window_instance.close_requested.connect(on_call_window_close_requested.bind(call_window_instance))
 	call_window_instance.send_squad_requested.connect(on_send_squad_requested.bind(marker, call_window_instance))
-	call_window_instance.mission_debrief_text = chosen_call.description
-	call_window_instance.patient_status_text = chosen_call.patient_status
-	call_window_instance.call_sprite = chosen_call.image
+	call_window_instance.mission_debrief_text = description
+	call_window_instance.patient_status_text = patient_status
+	call_window_instance.call_sprite = image
 	call_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_child(call_window_instance)
 	get_tree().paused = true

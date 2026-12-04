@@ -3,15 +3,15 @@ extends Node
 @export var battle_definition: BattleDefinition
 
 var sections: int = 1
-var sections_enemies: Dictionary[int, int] = {0: 0, 1: 3, 2: 5, 999: 0}
+var sections_enemies: Dictionary = {0: 0, 1: 3, 2: 5}
 var patient_status: float = 100
 var enemy_count: int = 1
 var kill_count: int = 0
 var enemy_type = "default"
 var experience_gain: int = 250
 
-var end_text_success: String = "The team has successfully cleared the area and evacuated with the client"
-var end_text_failure: String = "Client has deceased and rejuvenation attempts failed. We lost them"
+var end_text_success
+var end_text_failure
 var end_text: String = ""
 
 var operative_list: Array[Dictionary] = []
@@ -21,6 +21,12 @@ var combatant_list: Array[CombatantState] = []
 signal battle_finished
 
 func _ready() -> void:
+	if battle_definition == null:
+		push_error("BATTLE DEFINITION NOT FOUND")
+	end_text_success = battle_definition.end_text_success
+	end_text_failure = battle_definition.end_text_failure
+	
+	
 	$BattleController.queue_log_message(str("\nInitiating battle session"), Color.ALICE_BLUE)
 	$BattleController.queue_log_message(str("\n------------------"), Color.ALICE_BLUE)
 	
