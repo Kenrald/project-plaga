@@ -146,6 +146,8 @@ func on_day_end():
 		key_id += 1
 	
 	$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/Total".text = "TOTAL: $" + str(total_incomes - total_expenses)
+	
+	$"UI Scene/CanvasLayer/MainUI/ShopWindow".spawn_cards()
 
 
 func _on_day_results_close_button_pressed() -> void:

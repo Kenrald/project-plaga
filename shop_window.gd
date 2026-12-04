@@ -39,6 +39,10 @@ func _process(delta: float) -> void:
 
 func spawn_cards():
 	await get_tree().process_frame
+	for child in $Cards.get_children():
+		if child == null:
+			return
+		child.queue_free()
 	for slot in card_slots:
 		var card = operator_card.instantiate() as OperativeCard
 		card.is_random_generated = true
