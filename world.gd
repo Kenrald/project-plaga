@@ -15,12 +15,14 @@ var display_time: String
 var hours: int
 var minutes: int
 var time_since_last_tick = 0.0
-@export var tick_time = 0.25
+@export var day_duration_in_minutes: int = 5
+var tick_time
 
 @export var money: int = 1000
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	tick_time = 1 / (1440 / (float(day_duration_in_minutes) * 60))
 	update_money()
 	await get_tree().process_frame
 	spawn_cards_in_slots()
