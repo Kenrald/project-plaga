@@ -47,7 +47,7 @@ func fly_to(mission_position: Vector3, floating_value):
 	var flight_target = mission_position + Vector3.UP * flight_height
 	var flight_time = global_position.distance_to(flight_target) / flight_speed
 	
-	#total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
+	total_fly_time = flight_time + ((takeoff_landing_time - pilot_experience_modifier) * 2)
 	
 	var tween = create_tween()
 	
@@ -79,7 +79,9 @@ func fly_to(mission_position: Vector3, floating_value):
 	tween.tween_property(self, "global_position", flight_target - floating_value - Vector3(0, flight_height, 0), float((takeoff_landing_time - pilot_experience_modifier) / av_maneuverability))
 	await tween.finished
 	
-	av_arrived.emit(total_fly_time)
+	var trip_cost = total_fly_time * av_stats["av_fuel_cost"]
+	
+	av_arrived.emit(total_fly_time, trip_cost)
 	
 func fly_back(hq_position, floating_value):
 	var direction = hq_position - global_position

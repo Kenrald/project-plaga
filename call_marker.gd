@@ -110,7 +110,7 @@ func dispatch_team(team_data: Dictionary, seats_data, av_data):
 	av_model_instance.fly_to(global_position, av_floating_value)
 	
 	
-func on_av_arrived(fly_time):
+func on_av_arrived(fly_time, trip_cost):
 	match call_definition.call_type:
 		CallDefinition.CallType.QUEST:
 			var quest_window_instance = quest_window.instantiate()
@@ -119,6 +119,7 @@ func on_av_arrived(fly_time):
 			quest_window_instance.seats_info = dispatched_team_info
 			quest_window_instance.patient_status -= fly_time + ($Timer.wait_time - $Timer.time_left)
 			quest_window_instance.quest_definition = call_definition.quest_definition
+			quest_window_instance.mission_expenses["Fuel"] = quest_window_instance.mission_expenses.get("Fuel", 0) + trip_cost
 			add_child(quest_window_instance)
 			get_tree().paused = true
 		CallDefinition.CallType.STAT_CHECK:
@@ -129,6 +130,7 @@ func on_av_arrived(fly_time):
 			battle_window_instance.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 			battle_window_instance.team_data = dispatched_team
 			battle_window_instance.battle_definition = call_definition.battle_definition
+			battle_window_instance.get_child(0).mission_expenses["Fuel"] = battle_window_instance.get_child(0).mission_expenses.get("Fuel", 0) + trip_cost
 			for operative in dispatched_team_info:
 				battle_window_instance.operative_list.append(dispatched_team_info[operative])
 			add_child(battle_window_instance)

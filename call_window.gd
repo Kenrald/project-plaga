@@ -252,6 +252,7 @@ func _on_av_1_button_pressed() -> void:
 	av_stats["av_maneuverability"] = 1
 	av_stats["av_speed"] = 1
 	av_stats["av_model"] = "AV-1"
+	av_stats["av_fuel_cost"] = 2
 	$AVList/AVLabel.text = "AV-1 \n\nWorker horse. Low maneuverability, low speed, low price."
 	$AVList/AVOptions.visible = false
 	_on_card_slot_update_stats()
@@ -266,6 +267,7 @@ func _on_av_2_button_pressed() -> void:
 	av_stats["av_maneuverability"] = 3
 	av_stats["av_speed"] = 2
 	av_stats["av_model"] = "AV-2"
+	av_stats["av_fuel_cost"] = 5
 	$AVList/AVLabel.text = "AV-2 \n\nA backbone of every military. Exceptional maneuverability paired with increased speed"
 	$AVList/AVOptions.visible = false
 	_on_card_slot_update_stats()
@@ -279,6 +281,7 @@ func _on_av_3_button_pressed() -> void:
 	av_stats["av_maneuverability"] = 1
 	av_stats["av_speed"] = 4
 	av_stats["av_model"] = "AV-3"
+	av_stats["av_fuel_cost"] = 10
 	$AVList/AVLabel.text = "AV-3 \n\nIt's called a rocket for a reason. Unmatched speed at a cost of low maneuverability"
 	$AVList/AVOptions.visible = false
 	_on_card_slot_update_stats()
