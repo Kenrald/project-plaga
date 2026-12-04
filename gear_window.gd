@@ -50,6 +50,7 @@ func spawn_example_card():
 	new_operative.snap_position = slot_center
 	new_operative.origin_point = slot_center
 	new_operative.absolute_origin_point = slot_center
+	new_operative.card_block()
 	
 	if new_operative.operative_weapon == PISTOL:
 		_on_pistol_button_pressed()
@@ -57,6 +58,13 @@ func spawn_example_card():
 		_on_shotgun_button_pressed()
 	elif new_operative.operative_weapon == ASSAULT_RIFLE:
 		_on_ar_button_pressed()
+	
+	if new_operative.operative_class == "Medic" or new_operative.operative_class == "Pilot":
+		$WeaponButton.disabled = true
+		$WeaponButton/WrongClass.visible = true
+	else:
+		$WeaponButton.disabled = false
+		$WeaponButton/WrongClass.visible = false
 	
 	operative = new_operative
 	
@@ -77,6 +85,13 @@ func change_operative():
 	operative.change_bg_color()
 	
 	$WeaponButton.text = operative.operative_weapon.weapon_name
+	
+	if operative.operative_class == "Medic" or operative.operative_class == "Pilot":
+		$WeaponButton.disabled = true
+		$WeaponButton/WrongClass.visible = true
+	else:
+		$WeaponButton.disabled = false
+		$WeaponButton/WrongClass.visible = false
 	
 func update_operatives_list():
 	operatives_list.clear()

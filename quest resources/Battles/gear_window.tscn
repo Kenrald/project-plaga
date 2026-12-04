@@ -102,12 +102,22 @@ layout_mode = 2
 text = "Assault Rifle"
 alignment = 0
 
+[node name="WrongClass" type="Label" parent="WeaponButton" unique_id=129955959]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 175.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 0.5793735, 0, 1)
+text = "Only Assault class can change weapons"
+autowrap_mode = 2
+
 [node name="ArmorButton" type="Button" parent="." unique_id=627936906]
 layout_mode = 0
 offset_left = 556.0
 offset_top = 107.0
 offset_right = 731.0
 offset_bottom = 138.0
+disabled = true
 text = "Light Armor"
 alignment = 0
 
@@ -116,7 +126,7 @@ layout_mode = 0
 offset_top = -30.0
 offset_right = 239.0
 offset_bottom = -7.0
-text = "Armor"
+text = "Armor - NOT AVAILABLE IN PROTOTYPE"
 
 [node name="ArmorStats" type="VBoxContainer" parent="ArmorButton" unique_id=1687741927]
 layout_mode = 0
