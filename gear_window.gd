@@ -36,6 +36,7 @@ func spawn_example_card():
 	new_operative.main_operative_stat = current_operative.main_operative_stat
 	new_operative.secondary_operative_stat = current_operative.secondary_operative_stat
 	new_operative.experience = current_operative.experience
+	new_operative.operative_weapon = current_operative.operative_weapon
 	
 	new_operative.update_labels()
 	
@@ -52,13 +53,6 @@ func spawn_example_card():
 	new_operative.absolute_origin_point = slot_center
 	new_operative.card_block()
 	
-	if new_operative.operative_weapon == PISTOL:
-		_on_pistol_button_pressed()
-	elif new_operative.operative_weapon == SHOTGUN:
-		_on_shotgun_button_pressed()
-	elif new_operative.operative_weapon == ASSAULT_RIFLE:
-		_on_ar_button_pressed()
-	
 	if new_operative.operative_class == "Medic" or new_operative.operative_class == "Pilot":
 		$WeaponButton.disabled = true
 		$WeaponButton/WrongClass.visible = true
@@ -67,8 +61,18 @@ func spawn_example_card():
 		$WeaponButton/WrongClass.visible = false
 	
 	operative = new_operative
+	update_weapon_display(operative.operative_weapon)
+	
+func update_weapon_display(weapon: WeaponDefiniton):
+	$WeaponButton.text = weapon.weapon_name
+	$WeaponButton/WeaponDropDown.hide()
+	$WeaponButton/WeaponStats/Damage.text = "Damage - " + str(weapon.weapon_damage)
+	$WeaponButton/WeaponStats/AttackSpeed.text = "Attack speed - " + str(weapon.weapon_cooldown)
+	$WeaponButton/WeaponStats/CostPerRound.text = "Cost per round - $" + str(weapon.cost_per_round)
 	
 func change_operative():
+	if operatives_list.is_empty():
+		return
 	var current_operative = operatives_list[list_id]
 	
 	if operative == null:
@@ -96,12 +100,30 @@ func change_operative():
 func update_operatives_list():
 	operatives_list.clear()
 	var place_id = 0
-	for card_slot in $"../Hand/HBoxContainer".get_children():
-		if card_slot.operative_info.is_empty() == true:
+	
+	for child in $"../Hand/HBoxContainer".get_children():
+		var hand_slot = child as OperativeSlotArea
+		if hand_slot == null:
 			continue
-		if card_slot.operative_info["node"] == null or card_slot.operative_info == null:
+		
+		var raw_card: Variant = hand_slot.operative_info.get("node")
+		
+		if raw_card == null:
 			continue
-		operatives_list[place_id] = card_slot.operative_info["node"]
+		
+		if not is_instance_valid(raw_card):
+			hand_slot.operative_info.clear()
+			hand_slot.is_occupied = false
+			hand_slot.occupied_card_id = null
+			hand_slot.main_stat = 0
+			hand_slot.secondary_stat = 0
+			continue
+		
+		var card = raw_card as OperativeCard
+		if card == null:
+			continue
+		
+		operatives_list[place_id] = card
 		place_id += 1
 
 func _on_back_pressed() -> void:
@@ -177,3 +199,65 @@ func _on_heavy_armor_button_pressed() -> void:
 	$ArmorButton.text = str("Heavy Armor")
 	#operatives_list[list_id].operative_armor = HEAVY_ARMOR
 	$ArmorButton/ArmorDropDown.visible = false
+
+
+func _on_fire_pressed() -> void:
+	$card_slot/Fire/BGBlock.visible = true
+
+
+func _on_back_button_pressed() -> void:
+	$card_slot/Fire/BGBlock.visible = false
+
+
+func _on_fire_button_pressed() -> void:
+	$card_slot/Fire/BGBlock.visible = false
+	
+	var raw_fired_operative = operatives_list.get(list_id)
+	
+	if not is_instance_valid(raw_fired_operative):
+		update_operatives_list()
+		
+		if operative != null and is_instance_valid(operative):
+			operative.queue_free()
+		operative == null
+		
+		if operatives_list.is_empty():
+			return
+	
+		list_id = 0
+		spawn_example_card()
+		return
+	
+	
+	var fired_operative := raw_fired_operative as OperativeCard
+	if fired_operative == null:
+		return
+	
+	var hand_slot := fired_operative.previous_candidate_slot
+	if is_instance_valid(hand_slot):
+		hand_slot.is_occupied = false
+		hand_slot.occupied_card_id = null
+		hand_slot.operative_info.clear()
+	
+	fired_operative.queue_free()
+	
+	if operative != null and is_instance_valid(operative):
+		operative.queue_free()
+	operative = null
+	
+	await get_tree().process_frame
+	update_operatives_list()
+	
+	if operatives_list.is_empty():
+		list_id = 0
+		return
+	
+	list_id = 0
+	spawn_example_card()
+	
+	#operatives_list[list_id].queue_free()
+	#operative.queue_free()
+	#operatives_list.clear()
+	#await get_tree().process_frame
+	#update_operatives_list()
+	#spawn_example_card()
