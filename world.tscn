@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="8_ioo17"]
 [ext_resource type="Resource" uid="uid://l5llpmpx8quq" path="res://Items/Weapons/shotgun.tres" id="8_k3n1d"]
 [ext_resource type="PackedScene" uid="uid://bqv38o6aax3fd" path="res://quest resources/Battles/gear_window.tscn" id="9_2o6r5"]
+[ext_resource type="PackedScene" uid="uid://opgg5dqup7sy" path="res://day_results.tscn" id="10_hiqwa"]
 [ext_resource type="Resource" uid="uid://c351c0o40mdm3" path="res://quest resources/Calls/Call1_Quest.tres" id="12_70uel"]
 [ext_resource type="Resource" uid="uid://be8swhvlsnegl" path="res://quest resources/Calls/Call2_StatCheck.tres" id="13_hiqwa"]
 [ext_resource type="Resource" uid="uid://cx2fscwkn8xv4" path="res://quest resources/Calls/Call3_Battle.tres" id="14_2u3nc"]
@@ -106,6 +107,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Time" type="Label" parent="UI Scene/CanvasLayer/MainUI" unique_id=1071672382]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 16.0
+offset_right = 717.0
+offset_bottom = 39.0
+text = "10:00"
+horizontal_alignment = 1
+
+[node name="Days" type="Label" parent="UI Scene/CanvasLayer/MainUI" unique_id=1066482687]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 37.0
+offset_right = 717.0
+offset_bottom = 60.0
+text = "Day 1"
+horizontal_alignment = 1
 
 [node name="MoneyCounter" type="Label" parent="UI Scene/CanvasLayer/MainUI" unique_id=649367260]
 layout_mode = 0
@@ -245,21 +264,10 @@ layout_mode = 1
 offset_left = -1152.0
 offset_right = -1152.0
 
-[node name="Time" type="Label" parent="UI Scene/CanvasLayer" unique_id=1071672382]
-offset_left = 469.0
-offset_top = 16.0
-offset_right = 717.0
-offset_bottom = 39.0
-text = "10:00"
-horizontal_alignment = 1
-
-[node name="Days" type="Label" parent="UI Scene/CanvasLayer" unique_id=1066482687]
-offset_left = 469.0
-offset_top = 37.0
-offset_right = 717.0
-offset_bottom = 60.0
-text = "Day 1"
-horizontal_alignment = 1
+[node name="DayResults" parent="UI Scene/CanvasLayer/MainUI" unique_id=517043194 instance=ExtResource("10_hiqwa")]
+layout_mode = 1
+offset_left = -1152.0
+offset_right = -1152.0
 
 [node name="Cards" type="Node" parent="UI Scene" unique_id=1755910406]
 
@@ -273,7 +281,9 @@ call_pool = Array[ExtResource("8_ioo17")]([ExtResource("12_70uel"), ExtResource(
 [connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/StoreButton" to="." method="_on_store_button_pressed"]
 [connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/GearButton" to="." method="_on_gear_button_pressed"]
 [connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/GearWindow/Button" to="." method="_on_gear_close_button_pressed"]
+[connection signal="pressed" from="UI Scene/CanvasLayer/MainUI/DayResults/Button" to="." method="_on_day_results_close_button_pressed"]
 
 [editable path="UI Scene/CanvasLayer/MainUI/ShopWindow"]
 [editable path="UI Scene/CanvasLayer/MainUI/Hand"]
 [editable path="UI Scene/CanvasLayer/MainUI/GearWindow"]
+[editable path="UI Scene/CanvasLayer/MainUI/DayResults"]

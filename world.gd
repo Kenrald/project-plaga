@@ -9,6 +9,13 @@ var avs_list: Dictionary[String, int] = {
 	"AV-3": 1
 }
 
+var finished_calls = 0
+var missed_calls = 0
+var enemies_killed = 0
+
+var incomes: Dictionary = {}
+var expenses: Dictionary = {}
+
 var days = 1
 var time = 0
 var display_time: String
@@ -40,22 +47,23 @@ func _process(delta: float) -> void:
 		hours += 1
 	
 	if hours < 10 and minutes < 10:
-		$"UI Scene/CanvasLayer/Time".text = "0" + str(hours) + ":" + "0" + str(minutes)
+		$"UI Scene/CanvasLayer/MainUI/Time".text = "0" + str(hours) + ":" + "0" + str(minutes)
 	elif hours < 10 and minutes >= 10:
-		$"UI Scene/CanvasLayer/Time".text = "0" + str(hours) + ":" + str(minutes)
+		$"UI Scene/CanvasLayer/MainUI/Time".text = "0" + str(hours) + ":" + str(minutes)
 	elif hours >= 10 and minutes >= 10:
-		$"UI Scene/CanvasLayer/Time".text = str(hours) + ":" + str(minutes)
+		$"UI Scene/CanvasLayer/MainUI/Time".text = str(hours) + ":" + str(minutes)
 	elif hours >= 10 and minutes < 10:
-		$"UI Scene/CanvasLayer/Time".text = str(hours) + ":" + "0" + str(minutes)
+		$"UI Scene/CanvasLayer/MainUI/Time".text = str(hours) + ":" + "0" + str(minutes)
 	else:
-		$"UI Scene/CanvasLayer/Time".text = str(hours) + ":" + str(minutes)
+		$"UI Scene/CanvasLayer/MainUI/Time".text = str(hours) + ":" + str(minutes)
 	
 	if time > 1439:
 		time = 0
 		hours = 0
 		minutes = 0
 		days += 1
-		$"UI Scene/CanvasLayer/Days".text = "Day " + str(days)
+		$"UI Scene/CanvasLayer/MainUI/Days".text = "Day " + str(days)
+		on_day_end()
 
 func update_money():
 	$"UI Scene/CanvasLayer/MainUI/MoneyCounter".text = "$" + str(money)
@@ -104,3 +112,45 @@ func _on_gear_close_button_pressed() -> void:
 	get_tree().paused = false
 	var tween = get_tree().create_tween()
 	tween.tween_property($"UI Scene/CanvasLayer/MainUI/GearWindow", "global_position", Vector2(-$"UI Scene/CanvasLayer/MainUI/GearWindow".size.x, 0), 0.4).set_trans(Tween.TRANS_EXPO)
+	
+
+func on_day_end():
+	get_tree().paused = true
+	var tween = get_tree().create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property($"UI Scene/CanvasLayer/MainUI/DayResults", "global_position", Vector2(70, 0), 0.4).set_trans(Tween.TRANS_EXPO)
+	tween.chain()
+	tween.tween_property($"UI Scene/CanvasLayer/MainUI/DayResults", "global_position", Vector2(0, 0), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+	$"UI Scene/CanvasLayer/MainUI/DayResults".process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	$"UI Scene/CanvasLayer/MainUI/DayResults/MiscStats/RespondedCalls".text = "Responded calls: " + str(finished_calls)
+	$"UI Scene/CanvasLayer/MainUI/DayResults/MiscStats/MissedCalls".text = "Missed calls: " + str(missed_calls)
+	
+	var total_expenses = 0
+	var total_incomes = 0
+	
+	var key_id = 0
+	for expense in expenses:
+		var label = Label.new()
+		label.text = str(expenses.keys()[key_id]) + ": $" + str(-expenses[expense])
+		$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/ExpensesTable".add_child(label)
+		total_expenses += expenses[expense]
+		key_id += 1
+	
+	key_id = 0
+	for income in incomes:
+		var label = Label.new()
+		label.text = str(incomes.keys()[key_id]) + ": $" + str(incomes[income])
+		$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/EarningsTable".add_child(label)
+		total_incomes += incomes[income]
+		key_id += 1
+	
+	$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/Total".text = "TOTAL: $" + str(total_incomes - total_expenses)
+
+
+func _on_day_results_close_button_pressed() -> void:
+	get_tree().paused = false
+	var tween = get_tree().create_tween()
+	tween.tween_property($"UI Scene/CanvasLayer/MainUI/DayResults", "global_position", Vector2(-$"UI Scene/CanvasLayer/MainUI/DayResults".size.x, 0), 0.4).set_trans(Tween.TRANS_EXPO)
+	incomes.clear()
+	expenses.clear()

@@ -172,6 +172,13 @@ func quest_end(is_stat_check):
 	else:
 		push_error("world scene not found when updating money counter")
 	
+	for income in mission_earnings.keys():
+		scene_tree.incomes[income] = mission_earnings.get(income, 0) + mission_earnings[income]
+	for expense in mission_expenses.keys():
+		scene_tree.expenses[expense] = mission_expenses.get(expense, 0) + mission_expenses[expense]
+	
+	
+	
 func get_net_earnings() -> int:
 	total_earnings = 0
 	total_expenses = 0

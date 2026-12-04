@@ -194,9 +194,12 @@ func on_finished_quest():
 	var hq_coordinates = $"../../other_marker_collection/HQ_Marker".global_position
 	$VisualAnchor.visible = false
 	av_model_child.fly_back(hq_coordinates, av_floating_value)
+	world.finished_calls += 1
 
 func _on_lifetime_out():
 	expired.emit(assigned_marker, self)
 	get_tree().current_scene.money -= 300
+	get_tree().current_scene.expenses["Missed calls"] = get_tree().current_scene.expenses.get("Missed calls", 0) + 300
 	get_tree().current_scene.update_money()
+	world.missed_calls += 1
 	queue_free()

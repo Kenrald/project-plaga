@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://opgg5dqup7sy"]
+
+[node name="DayResults" type="Control" unique_id=517043194]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1927280930]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 103.0
+offset_right = 402.0
+offset_bottom = 423.0
+
+[node name="BG" type="Panel" parent="." unique_id=1811780298]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 41.0
+offset_right = 1047.0
+offset_bottom = 483.0
+
+[node name="Header" type="Label" parent="BG" unique_id=2049083400]
+layout_mode = 0
+offset_left = 270.0
+offset_right = 689.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 24
+text = "END OF DAY RESULTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MiscStats" type="VBoxContainer" parent="." unique_id=657002711]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 118.0
+offset_right = 417.0
+offset_bottom = 283.0
+
+[node name="RespondedCalls" type="Label" parent="MiscStats" unique_id=543801775]
+layout_mode = 2
+text = "Responded calls: 0"
+
+[node name="MissedCalls" type="Label" parent="MiscStats" unique_id=2064833738]
+layout_mode = 2
+text = "Missed calls: 0"
+
+[node name="HostilesKilled" type="Label" parent="MiscStats" unique_id=410108854]
+layout_mode = 2
+text = "Hostiles neutralized: 0"
+
+[node name="MoneyResults" type="Panel" parent="." unique_id=1347618590]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 103.0
+offset_right = 1026.0
+offset_bottom = 423.0
+
+[node name="Total" type="Label" parent="MoneyResults" unique_id=321985473]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 277.0
+offset_right = 450.0
+offset_bottom = 310.0
+text = "TOTAL: -$40592395235"
+vertical_alignment = 1
+
+[node name="EarningsTable" type="VBoxContainer" parent="MoneyResults" unique_id=1959988473]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 15.0
+offset_right = 287.0
+offset_bottom = 277.0
+
+[node name="Earnings" type="Label" parent="MoneyResults/EarningsTable" unique_id=479639502]
+custom_minimum_size = Vector2(226, 23)
+layout_mode = 2
+text = "Income"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/EarningsTable" unique_id=288380223]
+custom_minimum_size = Vector2(224.99, 15)
+layout_mode = 2
+
+[node name="ExpensesTable" type="VBoxContainer" parent="MoneyResults" unique_id=668178202]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 15.0
+offset_right = 585.0
+offset_bottom = 277.0
+
+[node name="Expenses" type="Label" parent="MoneyResults/ExpensesTable" unique_id=979830951]
+custom_minimum_size = Vector2(226, 23)
+layout_mode = 2
+text = "Expenses"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/ExpensesTable" unique_id=2026981695]
+custom_minimum_size = Vector2(224.99, 15)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1024754323]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 437.0
+offset_right = 732.0
+offset_bottom = 470.0
+text = "CONTINUE"

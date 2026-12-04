@@ -50,6 +50,7 @@ var battle_active = false
 
 @onready var battle_log = $"../BattleUI/ReferenceNode/LogBG/Log"
 @onready var log_timer = $LogTimer
+@onready var world = get_tree().current_scene
 
 @export var log_message_delay = 0.05
 
@@ -343,6 +344,13 @@ func on_final_section_reached():
 			var label = Label.new()
 			label.text = item + " - $" + str(mission_earnings[item])
 			$"../MissionResultsWindow/MoneyResults/EarningsTable".add_child(label)
+	
+	for expense in mission_expenses:
+		world.expenses[expense] = world.expenses.get(expense, 0) + mission_expenses[expense]
+	
+	for income in mission_earnings:
+		world.incomes[income] = world.incomes.get(income, 0) + mission_earnings[income]
+
 
 func calculate_patient_status():
 	print("PATIENT STATUS: " + str(patient_status))
