@@ -9,6 +9,14 @@ var avs_list: Dictionary[String, int] = {
 	"AV-3": 1
 }
 
+var days = 1
+var time = 0
+var display_time: String
+var hours: int
+var minutes: int
+var time_since_last_tick = 0.0
+@export var tick_time = 0.25
+
 @export var money: int = 1000
 
 # Called when the node enters the scene tree for the first time.
@@ -20,7 +28,32 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	time_since_last_tick += delta
+	if time_since_last_tick > tick_time:
+		time += 1
+		time_since_last_tick -= tick_time
+	
+	minutes = time - (hours * 60)
+	if minutes > 59:
+		hours += 1
+	
+	if hours < 10 and minutes < 10:
+		$"UI Scene/CanvasLayer/Time".text = "0" + str(hours) + ":" + "0" + str(minutes)
+	elif hours < 10 and minutes >= 10:
+		$"UI Scene/CanvasLayer/Time".text = "0" + str(hours) + ":" + str(minutes)
+	elif hours >= 10 and minutes >= 10:
+		$"UI Scene/CanvasLayer/Time".text = str(hours) + ":" + str(minutes)
+	elif hours >= 10 and minutes < 10:
+		$"UI Scene/CanvasLayer/Time".text = str(hours) + ":" + "0" + str(minutes)
+	else:
+		$"UI Scene/CanvasLayer/Time".text = str(hours) + ":" + str(minutes)
+	
+	if time > 1439:
+		time = 0
+		hours = 0
+		minutes = 0
+		days += 1
+		$"UI Scene/CanvasLayer/Days".text = "Day " + str(days)
 
 func update_money():
 	$"UI Scene/CanvasLayer/MainUI/MoneyCounter".text = "$" + str(money)

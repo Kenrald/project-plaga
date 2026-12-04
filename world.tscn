@@ -245,6 +245,22 @@ layout_mode = 1
 offset_left = -1152.0
 offset_right = -1152.0
 
+[node name="Time" type="Label" parent="UI Scene/CanvasLayer" unique_id=1071672382]
+offset_left = 469.0
+offset_top = 16.0
+offset_right = 717.0
+offset_bottom = 39.0
+text = "10:00"
+horizontal_alignment = 1
+
+[node name="Days" type="Label" parent="UI Scene/CanvasLayer" unique_id=1066482687]
+offset_left = 469.0
+offset_top = 37.0
+offset_right = 717.0
+offset_bottom = 60.0
+text = "Day 1"
+horizontal_alignment = 1
+
 [node name="Cards" type="Node" parent="UI Scene" unique_id=1755910406]
 
 [node name="CallHandler" type="Node" parent="." unique_id=379346188]
