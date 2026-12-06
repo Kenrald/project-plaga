@@ -151,6 +151,15 @@ offset_bottom = 130.0
 theme_override_font_sizes/font_size = 12
 text = "EXP: 4000"
 
+[node name="HP" type="Label" parent="." unique_id=1051345307]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 128.0
+offset_right = 144.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 12
+text = "HP: 4000"
+
 [node name="MouseCollisionShape" type="Control" parent="." unique_id=1696943732]
 anchors_preset = 0
 offset_right = 150.0
