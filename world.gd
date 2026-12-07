@@ -161,8 +161,8 @@ func on_day_end():
 	
 	$"UI Scene/CanvasLayer/MainUI/ShopWindow".spawn_cards()
 	
-	subscriptions += subscriptions_gain_per_day
 	money += int(subscriptions * money_per_subscription)
+	subscriptions += subscriptions_gain_per_day
 	update_money()
 	update_subscriptions()
 

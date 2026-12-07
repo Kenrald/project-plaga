@@ -199,9 +199,12 @@ func on_finished_quest():
 	world.finished_calls += 1
 
 func _on_lifetime_out():
+	var world = get_tree().current_scene
 	expired.emit(assigned_marker, self)
-	get_tree().current_scene.money -= 300
-	get_tree().current_scene.expenses["Missed calls"] = get_tree().current_scene.expenses.get("Missed calls", 0) + 300
-	get_tree().current_scene.update_money()
+	world.money -= 300
+	world.expenses["Missed calls"] = get_tree().current_scene.expenses.get("Missed calls", 0) + 300
+	world.update_money()
+	world.subscriptions -= 1
+	world.update_subscriptions()
 	world.missed_calls += 1
 	queue_free()
