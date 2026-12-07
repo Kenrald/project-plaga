@@ -38,6 +38,8 @@ var mission_expenses: Dictionary[String, int] = {}
 var label_combatant: Dictionary = {}
 var combatants: Array = []
 var friendly_combatants: Array = []
+var downed_combatants: Array = []
+var stabilized_combatants: Array = []
 var enemy_combatants: Array = []
 var sections: Dictionary = {}
 var team_data: Dictionary
@@ -194,11 +196,14 @@ func check_if_alive():
 	for combatant in combatants:
 		var is_alive = combatant.is_alive()
 		if is_alive == false:
-			queue_log_message(str("\n" + combatant.display_name + " has died!"), Color.DARK_RED)
-			combatants.erase(combatant)
 			if combatant.side == &"player":
+				queue_log_message(str("\n" + combatant.display_name + " is unconscious!"), Color.DARK_RED)
 				friendly_combatants.erase(combatant)
+				combatants.erase(combatant)
+				downed_combatants.append(combatant)
 			elif combatant.side == &"enemy":
+				queue_log_message(str("\n" + combatant.display_name + " has died!"), Color.DARK_RED)
+				combatants.erase(combatant)
 				enemy_combatants.erase(combatant)
 
 func queue_log_message(message: String, color):
@@ -351,6 +356,33 @@ func on_final_section_reached():
 	for income in mission_earnings:
 		world.incomes[income] = world.incomes.get(income, 0) + mission_earnings[income]
 	
+	for operative in downed_combatants:
+		var dice = 10
+		var difficulty_check = 5
+		var success = 0
+		var failure = 0
+		var dice_result = randi_range(1, dice)
+		if dice_result >= difficulty_check:
+			success += 1
+		elif dice_result < difficulty_check:
+			failure += 1
+		
+		if success >= 3:
+			downed_combatants.erase(operative)
+			stabilized_combatants.append(operative)
+			print("OPERATIVE SURVIVED")
+		elif failure >= 3:
+			operative["is_dead"] = true
+			var operative_node = operative["node_id"]
+			operative_node.is_dead = operative["is_dead"]
+			operative_node.is_dead_check()
+			print("OPERATIVE DIED")
+	
+	
+	for operative in stabilized_combatants:
+		operative["health"] = 1
+		
+		
 	for operative in friendly_combatants:
 		if not "node_id" in operative:
 			continue
@@ -413,3 +445,12 @@ func _on_heal_button_pressed() -> void:
 		weakest_operator.health = weakest_operator.max_health
 	
 	patient_status -= (400 - medic_healing_stat) / patient_status_negative_modifier_on_heal
+
+
+func _on_stabilize_button_pressed() -> void:
+	if downed_combatants.is_empty():
+		return
+	var operative = downed_combatants.pick_random()
+	downed_combatants.erase(operative)
+	stabilized_combatants.append(operative)
+	operative["health"] = 1

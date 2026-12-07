@@ -17,6 +17,7 @@ var weapon: WeaponDefiniton
 var action_cooldown: float
 var cooldown_left: float
 var node_id: Node
+var is_dead: bool
 
 func _init(
 	p_name: String,
@@ -40,6 +41,7 @@ func _init(
 	defence = p_defence
 	action_cooldown = weapon.weapon_cooldown - (float(reflex) / 100)
 	cooldown_left = action_cooldown
+	is_dead = false
 	
 func is_alive() -> bool:
 	return health > 0

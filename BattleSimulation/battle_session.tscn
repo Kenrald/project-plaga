@@ -180,6 +180,7 @@ offset_bottom = -648.0
 
 [connection signal="pressed" from="BattleUI/ReferenceNode/Choices/NextSection" to="BattleController" method="_on_next_section_pressed"]
 [connection signal="pressed" from="BattleUI/ReferenceNode/Choices/HealButton" to="BattleController" method="_on_heal_button_pressed"]
+[connection signal="pressed" from="BattleUI/ReferenceNode/Choices/StabilizeButton" to="BattleController" method="_on_stabilize_button_pressed"]
 [connection signal="pressed" from="BattleUI/ReferenceNode/BattleAbilities/FinishButton" to="." method="_on_finish_button_pressed"]
 [connection signal="pressed" from="MissionResultsWindow/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="MissionEndTextWindow/NextButton" to="." method="_on_next_button_pressed"]

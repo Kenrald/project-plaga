@@ -129,6 +129,10 @@ func _process(delta: float) -> void:
 	else:
 		resize_tween(delta, Vector2(target_scale))
 
+func is_dead_check():
+	if is_dead == true:
+		queue_free()
+
 func card_block():
 	if is_dead == true:
 		queue_free()
