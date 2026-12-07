@@ -83,7 +83,7 @@ func _ready() -> void:
 		random_generation(random_generation_modifier)
 	add_to_group("operative_cards")
 	update_experience(0)
-	update_hp_value()
+	update_hp_value(false)
 	
 	
 	target_scale = Vector2(base_scale, base_scale)
@@ -510,8 +510,9 @@ func assign_starter_slot(starter_slot):
 			absolute_origin_point = starter_slot.global_position + starter_slot.size / 2
 			absolute_origin_point_scale = Vector2(starter_slot.slot_base_scale, starter_slot.slot_base_scale)
 
-func update_hp_value():
-	health += regen_rate
-	if health > max_health:
-		health = max_health
+func update_hp_value(regen: bool):
+	if regen == true:
+		health += regen_rate
+		if health > max_health:
+			health = max_health
 	$HP.text = "HP: " + str(health)

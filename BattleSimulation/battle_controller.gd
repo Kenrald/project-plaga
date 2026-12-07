@@ -350,6 +350,12 @@ func on_final_section_reached():
 	
 	for income in mission_earnings:
 		world.incomes[income] = world.incomes.get(income, 0) + mission_earnings[income]
+	
+	for operative in friendly_combatants:
+		if not "node_id" in operative:
+			continue
+		var operative_node = operative["node_id"]
+		operative_node.health = operative["health"]
 
 
 func calculate_patient_status():

@@ -45,8 +45,8 @@ func _process(delta: float) -> void:
 	minutes = time - (hours * 60)
 	if minutes > 59:
 		hours += 1
-		for card in $"UI Scene/CanvasLayer/MainUI/Hand/HBoxContainer".get_children():
-			card.update_hp_value()
+		for card in %Cards.get_children():
+			card.update_hp_value(true)
 	
 	if hours < 10 and minutes < 10:
 		$"UI Scene/CanvasLayer/MainUI/Time".text = "0" + str(hours) + ":" + "0" + str(minutes)
