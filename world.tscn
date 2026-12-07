@@ -128,12 +128,22 @@ horizontal_alignment = 1
 
 [node name="MoneyCounter" type="Label" parent="UI Scene/CanvasLayer/MainUI" unique_id=649367260]
 layout_mode = 0
-offset_left = 1008.0
-offset_top = 16.0
-offset_right = 1122.0
-offset_bottom = 46.0
+offset_left = 1017.0
+offset_top = 41.0
+offset_right = 1131.0
+offset_bottom = 71.0
 theme_override_font_sizes/font_size = 20
 text = "$5000"
+horizontal_alignment = 2
+
+[node name="SubscriptionsCounter" type="Label" parent="UI Scene/CanvasLayer/MainUI" unique_id=870615347]
+layout_mode = 0
+offset_left = 755.0
+offset_top = 6.0
+offset_right = 1129.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 20
+text = "Subscriptions: 1000 (1000)"
 horizontal_alignment = 2
 
 [node name="ShopWindow" parent="UI Scene/CanvasLayer/MainUI" unique_id=1611780898 instance=ExtResource("5_ic0uy")]

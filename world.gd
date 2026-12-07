@@ -25,6 +25,11 @@ var time_since_last_tick = 0.0
 @export var day_duration_in_minutes: int = 5
 var tick_time
 
+var subscriptions: int = 100
+var subscriptions_gain_per_day: int = 10
+var money_per_subscription: float = 20.0
+var reputation: int = 100
+
 @export var money: int = 1000
 
 # Called when the node enters the scene tree for the first time.
@@ -33,6 +38,7 @@ func _ready() -> void:
 	update_money()
 	await get_tree().process_frame
 	spawn_cards_in_slots()
+	update_subscriptions()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -116,6 +122,10 @@ func _on_gear_close_button_pressed() -> void:
 	tween.tween_property($"UI Scene/CanvasLayer/MainUI/GearWindow", "global_position", Vector2(-$"UI Scene/CanvasLayer/MainUI/GearWindow".size.x, 0), 0.4).set_trans(Tween.TRANS_EXPO)
 	
 
+func update_subscriptions():
+	$"UI Scene/CanvasLayer/MainUI/SubscriptionsCounter".text = "Subscriptions: " + str(subscriptions) + " (+$" + str(int(subscriptions * money_per_subscription)) + ")"
+	incomes["Subscriptions"] = incomes.get("Subscriptions", 0) + int(subscriptions * money_per_subscription)
+
 func on_day_end():
 	get_tree().paused = true
 	var tween = get_tree().create_tween()
@@ -150,6 +160,11 @@ func on_day_end():
 	$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/Total".text = "TOTAL: $" + str(total_incomes - total_expenses)
 	
 	$"UI Scene/CanvasLayer/MainUI/ShopWindow".spawn_cards()
+	
+	subscriptions += subscriptions_gain_per_day
+	money += int(subscriptions * money_per_subscription)
+	update_money()
+	update_subscriptions()
 
 
 func _on_day_results_close_button_pressed() -> void:
