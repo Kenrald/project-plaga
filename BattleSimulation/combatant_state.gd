@@ -18,6 +18,7 @@ var action_cooldown: float
 var cooldown_left: float
 var node_id: Node
 var is_dead: bool
+var is_stabilized: bool
 
 func _init(
 	p_name: String,

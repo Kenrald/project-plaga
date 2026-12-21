@@ -41,6 +41,7 @@ func _ready() -> void:
 	$BattleController.patient_status_negative_modifier_on_heal = battle_definition.patient_status_negative_modifier_on_heal
 	
 	for operative in operative_list:
+		print("CHECKING OPERATIVE - " + str(operative))
 		if operative == null or operative["name"] == null:
 			continue
 		

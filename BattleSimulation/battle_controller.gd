@@ -115,6 +115,7 @@ func start_new_section():
 	spawn_enemies(sections[current_section], $"..".battle_definition.enemy_definition)
 	$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = true
 	$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = true
+	$"../BattleUI/ReferenceNode/Choices/StabilizeButton".disabled = true
 
 func spawn_enemies(number: int, type: EnemyDefinition):
 	for i in range(number):
@@ -127,7 +128,7 @@ func _on_next_section_pressed() -> void:
 	
 func add_enemy(definition: EnemyDefinition) -> CombatantState:
 	var rolled_health = randi_range(definition.min_health, definition.max_health)
-	var rolled_attack = randi_range(definition.min_attack, definition.max_attack)
+	#var rolled_attack = randi_range(definition.min_attack, definition.max_attack)
 	var rolled_reflex = randi_range(definition.min_reflex, definition.max_reflex)
 	var enemy_state = CombatantState.new(BANDIT_NICKNAMES.pick_random(), "", &"enemy", rolled_health, 10, 10, rolled_reflex, definition.weapon)
 	return enemy_state
@@ -171,6 +172,8 @@ func _process(delta: float) -> void:
 	elif battle_ended == true and current_section != sections.size() and quest_ended == false:
 		$"../BattleUI/ReferenceNode/Choices/NextSection".disabled = false
 		$"../BattleUI/ReferenceNode/Choices/HealButton".disabled = false
+		if not downed_combatants.is_empty():
+			$"../BattleUI/ReferenceNode/Choices/StabilizeButton".disabled = false
 		
 	
 func find_target_for(combatant) -> CombatantState:
@@ -240,6 +243,11 @@ func update_status_labels():
 			label.text = str(combatant.display_name + " - " + combatant.role + " HP: " + str(combatant.health) + "/" + str(combatant.max_health))
 		elif combatant.health <= 0:
 			label.text = str(combatant.display_name + " - " + combatant.role + " UNCONSCIOUS")
+	
+	for combatant in stabilized_combatants:
+		var label = label_combatant[combatant.node_id]
+		label.text = str(combatant.display_name + " - " + combatant.role + " STABILIZED")
+	
 	
 	var enemy_count = 0
 	for combatant in enemy_combatants:
@@ -417,7 +425,6 @@ func get_net_earnings():
 	for source: String in mission_expenses.keys():
 		total_expenses += mission_expenses[source]
 	$"../MissionResultsWindow/MoneyResults/Total".text = "TOTAL: $" + str((total_earnings - total_expenses))
-	var world = get_tree().current_scene
 	if world.money != null:
 		world.money += (total_earnings - total_expenses)
 		world.update_money()
@@ -449,8 +456,20 @@ func _on_heal_button_pressed() -> void:
 
 func _on_stabilize_button_pressed() -> void:
 	if downed_combatants.is_empty():
+		$"../BattleUI/ReferenceNode/Choices/StabilizeButton".disabled = true
 		return
 	var operative = downed_combatants.pick_random()
 	downed_combatants.erase(operative)
 	stabilized_combatants.append(operative)
+	queue_log_message("\n" + str(operative.display_name) + " was stabilized!", Color.AQUAMARINE)
 	operative["health"] = 1
+	
+	var medic_healing_stat: int
+	for combatant in combatants:
+		if combatant.role == "Medic":
+			medic_healing_stat = combatant.main_stat
+	patient_status -= (400 - medic_healing_stat) / patient_status_negative_modifier_on_heal
+
+	update_status_labels()
+	if downed_combatants.is_empty():
+		$"../BattleUI/ReferenceNode/Choices/StabilizeButton".disabled = true
