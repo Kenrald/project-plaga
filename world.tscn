@@ -18,6 +18,7 @@
 
 [node name="world" type="Node" unique_id=376790456]
 script = ExtResource("1_dwbse")
+day_duration_in_minutes = 1
 
 [node name="city_layout" type="Node" parent="." unique_id=1964857048]
 

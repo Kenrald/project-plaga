@@ -173,3 +173,9 @@ func _on_day_results_close_button_pressed() -> void:
 	tween.tween_property($"UI Scene/CanvasLayer/MainUI/DayResults", "global_position", Vector2(-$"UI Scene/CanvasLayer/MainUI/DayResults".size.x, 0), 0.4).set_trans(Tween.TRANS_EXPO)
 	incomes.clear()
 	expenses.clear()
+	for child in $"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/ExpensesTable".get_children():
+		child.queue_free()
+		
+	for child in $"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/EarningsTable".get_children():
+		child.queue_free()
+	

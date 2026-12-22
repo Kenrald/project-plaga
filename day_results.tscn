@@ -67,37 +67,51 @@ offset_bottom = 310.0
 text = "TOTAL: -$40592395235"
 vertical_alignment = 1
 
-[node name="EarningsTable" type="VBoxContainer" parent="MoneyResults" unique_id=1959988473]
+[node name="EarningsHeader" type="VBoxContainer" parent="MoneyResults" unique_id=180272860]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 15.0
 offset_right = 287.0
 offset_bottom = 277.0
 
-[node name="Earnings" type="Label" parent="MoneyResults/EarningsTable" unique_id=479639502]
+[node name="Earnings" type="Label" parent="MoneyResults/EarningsHeader" unique_id=46856764]
 custom_minimum_size = Vector2(226, 23)
 layout_mode = 2
 text = "Income"
 
-[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/EarningsTable" unique_id=288380223]
+[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/EarningsHeader" unique_id=1000958094]
 custom_minimum_size = Vector2(224.99, 15)
 layout_mode = 2
 
-[node name="ExpensesTable" type="VBoxContainer" parent="MoneyResults" unique_id=668178202]
+[node name="EarningsTable" type="VBoxContainer" parent="MoneyResults" unique_id=1959988473]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 69.0
+offset_right = 287.0
+offset_bottom = 277.0
+
+[node name="ExpensesHeader" type="VBoxContainer" parent="MoneyResults" unique_id=668178202]
 layout_mode = 0
 offset_left = 306.0
 offset_top = 15.0
 offset_right = 585.0
 offset_bottom = 277.0
 
-[node name="Expenses" type="Label" parent="MoneyResults/ExpensesTable" unique_id=979830951]
+[node name="Expenses" type="Label" parent="MoneyResults/ExpensesHeader" unique_id=979830951]
 custom_minimum_size = Vector2(226, 23)
 layout_mode = 2
 text = "Expenses"
 
-[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/ExpensesTable" unique_id=2026981695]
+[node name="MarginContainer2" type="MarginContainer" parent="MoneyResults/ExpensesHeader" unique_id=2026981695]
 custom_minimum_size = Vector2(224.99, 15)
 layout_mode = 2
+
+[node name="ExpensesTable" type="VBoxContainer" parent="MoneyResults" unique_id=998905173]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 69.0
+offset_right = 585.0
+offset_bottom = 277.0
 
 [node name="Button" type="Button" parent="." unique_id=1024754323]
 layout_mode = 0
