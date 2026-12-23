@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleDefinition" format=3 uid="uid://ie0mc7pssqxh"]
+
+[ext_resource type="Resource" uid="uid://cytyoibv1frnh" path="res://BattleSimulation/enemies/bandit.tres" id="1_a6l51"]
+[ext_resource type="Script" uid="uid://bd3euowo8vh7e" path="res://BattleSimulation/battle_definition.gd" id="2_jkquv"]
+
+[resource]
+script = ExtResource("2_jkquv")
+section_enemies = Dictionary[int, int]({
+0: 0,
+1: 3,
+2: 2
+})
+enemy_definition = ExtResource("1_a6l51")
+initial_patient_status = 120.0
+experience_gain = 350
+end_text_success = "Local gangsters came in, expecting an easy target to rob. VIP gave them a fight, and got knocked out in the process. Thankfully, we showed up before they managed to deal any more harm to her."
+end_text_failure = "FAILURE on battle 1"
+metadata/_custom_type_script = "uid://bd3euowo8vh7e"

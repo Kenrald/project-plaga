@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://t8cx7j6ysv1e"]
+
+[ext_resource type="Resource" uid="uid://ie0mc7pssqxh" path="res://quest resources/Battles/battle_2.tres" id="1_d1vol"]
+[ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="1_n08b1"]
+[ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="2_d1vol"]
+
+[resource]
+script = ExtResource("1_n08b1")
+call_type = 2
+battle_definition = ExtResource("1_d1vol")
+description = "One of our client's biomon went off just moments ago. She's a freelance netrunner, works from home. She sustained physical injuries, so it's not a NET attack, and someone's in her house.
+
+She gave us access to one of her outside cameras when she signed the contract. 5 suspects, three went into her apartment, two are waiting outside. All of them are armed with pistols."
+patient_status = "BPM: 137
+Blood Pressure: LOW
+Overall Status: UNCONSCIOUS, DANGER"
+metadata/_custom_type_script = "uid://bbpgds0qojvj7"

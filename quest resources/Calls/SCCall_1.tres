@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CallDefinition" format=3 uid="uid://cuwmh7grpfi43"]
+
+[ext_resource type="Script" uid="uid://bbpgds0qojvj7" path="res://quest resources/call_definition.gd" id="1_q7aw3"]
+[ext_resource type="Script" uid="uid://xnou20uri1et" path="res://quest resources/stat_check.gd" id="2_quajj"]
+
+[sub_resource type="Resource" id="Resource_t3eeu"]
+script = ExtResource("2_quajj")
+minimum_value = 60
+metadata/_custom_type_script = "uid://xnou20uri1et"
+
+[resource]
+script = ExtResource("1_q7aw3")
+call_type = 1
+description = "Juan Mendez, a local pharmacist, is calling from a El Coyote Coho bathroom stall. He says that he is being kidnapped by some local gang members, but has barricaded himself and needs help.
+
+He says that there are 3 suspects with small arms."
+patient_status = "BPM: 149 - PANIC
+Blood Pressure: Normal
+Overall status: HEALTHY"
+stat_requirements = Array[ExtResource("2_quajj")]([SubResource("Resource_t3eeu")])
+stat_success_end_text = "The suspects left the scene the moment our AV touched the ground. VIP insisted on us taking him to the nearest hospital, for his own protection. He covered the fuel costs, of course."
+stat_failure_end_text = "Two suspects opened fire on us the moment we entered the scene. The team was not able to neutralize them in time, and they were able to flee with the VIP. The tracker went off several minutes after the firefight."
+metadata/_custom_type_script = "uid://bbpgds0qojvj7"

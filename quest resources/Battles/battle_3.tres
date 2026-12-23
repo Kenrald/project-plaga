@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleDefinition" format=3 uid="uid://gfu3tbwfal6h"]
+
+[ext_resource type="Resource" uid="uid://cytyoibv1frnh" path="res://BattleSimulation/enemies/bandit.tres" id="1_y7mwd"]
+[ext_resource type="Script" uid="uid://bd3euowo8vh7e" path="res://BattleSimulation/battle_definition.gd" id="2_vshyt"]
+
+[resource]
+script = ExtResource("2_vshyt")
+section_enemies = Dictionary[int, int]({
+0: 0,
+1: 5,
+2: 5
+})
+enemy_definition = ExtResource("1_y7mwd")
+initial_patient_status = 120.0
+experience_gain = 350
+end_text_success = "SUCCESS on battle 1	"
+end_text_failure = "FAILURE on battle 1"
+metadata/_custom_type_script = "uid://bd3euowo8vh7e"
