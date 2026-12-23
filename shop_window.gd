@@ -69,6 +69,7 @@ func spawn_cards():
 		card.is_totally_blocked = true
 		
 		slot.get_node("BuyButton").text = "BUY (" + str(card.cost) + ")"
+		slot.get_node("BuyButton").disabled = false
 
 		
 		cards_in_slots[slot] = card
