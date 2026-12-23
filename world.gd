@@ -38,6 +38,8 @@ func _ready() -> void:
 	update_money()
 	await get_tree().process_frame
 	spawn_cards_in_slots()
+	
+	update_subscriptions()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

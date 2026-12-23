@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqv38o6aax3fd"]
 
-[ext_resource type="Script" uid="uid://db121y18kfktc" path="res://gear_window.gd" id="1_xfbch"]
-[ext_resource type="PackedScene" uid="uid://ddb4jm63sn1r" path="res://card_slot.tscn" id="2_512eo"]
+[ext_resource type="Script" uid="uid://db121y18kfktc" path="res://gear_window.gd" id="1_qghw8"]
+[ext_resource type="PackedScene" uid="uid://ddb4jm63sn1r" path="res://card_slot.tscn" id="2_nn8ge"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.050708726, 0.050708726, 0.050708726, 0.92800003)
@@ -17,7 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_xfbch")
+script = ExtResource("1_qghw8")
 
 [node name="BG" type="Panel" parent="." unique_id=635603152]
 layout_mode = 0
@@ -158,7 +158,7 @@ offset_right = 1036.0
 offset_bottom = 471.0
 text = "CLOSE"
 
-[node name="card_slot" parent="." unique_id=2075680984 instance=ExtResource("2_512eo")]
+[node name="card_slot" parent="." unique_id=2075680984 instance=ExtResource("2_nn8ge")]
 layout_mode = 1
 offset_left = 195.76001
 offset_top = 178.472
