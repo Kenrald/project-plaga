@@ -38,7 +38,6 @@ func _ready() -> void:
 	update_money()
 	await get_tree().process_frame
 	spawn_cards_in_slots()
-	update_subscriptions()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -124,9 +123,9 @@ func _on_gear_close_button_pressed() -> void:
 
 func update_subscriptions():
 	$"UI Scene/CanvasLayer/MainUI/SubscriptionsCounter".text = "Subscriptions: " + str(subscriptions) + " (+$" + str(int(subscriptions * money_per_subscription)) + ")"
-	incomes["Subscriptions"] = incomes.get("Subscriptions", 0) + int(subscriptions * money_per_subscription)
 
 func on_day_end():
+	update_subscriptions()
 	get_tree().paused = true
 	var tween = get_tree().create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -141,6 +140,10 @@ func on_day_end():
 	var total_expenses = 0
 	var total_incomes = 0
 	
+	print(str(incomes))
+	
+	incomes["Subscriptions"] = incomes.get("Subscriptions", 0) + int(subscriptions * money_per_subscription)
+	
 	var key_id = 0
 	for expense in expenses:
 		var label = Label.new()
@@ -148,6 +151,7 @@ func on_day_end():
 		$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/ExpensesTable".add_child(label)
 		total_expenses += expenses[expense]
 		key_id += 1
+		print("ADDED EXPENSE: " + str(expense))
 	
 	key_id = 0
 	for income in incomes:
@@ -156,6 +160,10 @@ func on_day_end():
 		$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/EarningsTable".add_child(label)
 		total_incomes += incomes[income]
 		key_id += 1
+		print("ADDED INCOME: " + str(income))
+	
+	print(str(total_expenses))
+	print(str(total_incomes))
 	
 	$"UI Scene/CanvasLayer/MainUI/DayResults/MoneyResults/Total".text = "TOTAL: $" + str(total_incomes - total_expenses)
 	
@@ -164,7 +172,6 @@ func on_day_end():
 	money += int(subscriptions * money_per_subscription)
 	subscriptions += subscriptions_gain_per_day
 	update_money()
-	update_subscriptions()
 
 
 func _on_day_results_close_button_pressed() -> void:
